@@ -1,0 +1,17 @@
+{
+  "name": "Passion Education with Hasan Mathematics Bhagalpur",
+  "short_name": "Passion Edu",
+  "description": "CTET, BPSC TRE 4, Bihar Police, Bihar Daroga & 11th-12th Maths — Official Coaching Website & Installable Web App",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#061539",
+  "theme_color": "#061539",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "./icon_logo.jpg",
+      "sizes": "300x315",
+      "type": "image/jpeg"
+    }
+  ]
+}
