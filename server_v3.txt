@@ -1,0 +1,473 @@
+const express = require('express');
+const cors = require('cors');
+const multer = require('multer');
+const pdfParse = require('pdf-parse');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const ADMIN_PIN = process.env.ADMIN_PIN || '2026';
+const OWNER_EMAIL = (process.env.OWNER_EMAIL || '').trim().toLowerCase();
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || '';
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
+const MERCHANT_UPI_ID = process.env.MERCHANT_UPI_ID || '';
+
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+const PDF_DIR = path.join(__dirname, 'uploads', 'pdfs');
+const PHOTO_DIR = path.join(__dirname, 'uploads', 'photos');
+const QIMG_DIR = path.join(__dirname, 'uploads', 'question_images');
+
+[DATA_DIR, PDF_DIR, PHOTO_DIR, QIMG_DIR].forEach((dir) => {
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+});
+
+app.use(cors());
+app.use(express.json({ limit: '20mb' }));
+app.use(express.static(__dirname));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+const DEFAULT_DB = {
+  students: [],
+  courses: [],
+  bundles: [],
+  videos: [],
+  notices: [],
+  tests: [],
+  notes: [],
+  feedbacks: [],
+  doubts: [],
+  orders: [],
+  team: []
+};
+
+function readDB() {
+  if (!fs.existsSync(DB_FILE)) {
+    fs.writeFileSync(DB_FILE, JSON.stringify(DEFAULT_DB, null, 2), 'utf8');
+    return JSON.parse(JSON.stringify(DEFAULT_DB));
+  }
+  const db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+  for (const k of Object.keys(DEFAULT_DB)) {
+    if (!Array.isArray(db[k])) db[k] = [];
+  }
+  return db;
+}
+
+function writeDB(db) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
+}
+
+function getAdminRole(email, db) {
+  const em = String(email || '').trim().toLowerCase();
+  if (!em) return null;
+  if (!OWNER_EMAIL || em === OWNER_EMAIL) return 'owner';
+  const found = (db.team || []).find((m) => m.email.toLowerCase() === em);
+  return found ? found.role : null;
+}
+
+function requireAdmin(req, res, next) {
+  const pin = req.headers['x-admin-pin'] || (req.body && req.body.pin) || req.query.pin;
+  const email = req.headers['x-admin-email'] || (req.body && req.body.email) || req.query.email || OWNER_EMAIL;
+  if (String(pin) !== String(ADMIN_PIN)) {
+    return res.status(401).json({ error: 'अमान्य एडमिन PIN (Invalid Admin PIN)' });
+  }
+  const db = readDB();
+  const role = getAdminRole(email, db);
+  if (!role) {
+    return res.status(403).json({ error: 'इस Gmail आईडी को बैकएंड एक्सेस की अनुमति नहीं है।' });
+  }
+  req.adminRole = role;
+  req.adminEmail = String(email).trim().toLowerCase();
+  next();
+}
+
+// --- CSV MCQ PARSER (question,optionA,optionB,optionC,optionD,answer,explanation,imageUrl) ---
+function parseCsvMcqs(csvText) {
+  const lines = String(csvText || '').split(/\r?\n/).filter((l) => l.trim());
+  const questions = [];
+  for (let i = 0; i < lines.length; i++) {
+    const row = [];
+    let cur = '', inQ = false;
+    for (let ch of lines[i]) {
+      if (ch === '"') inQ = !inQ;
+      else if (ch === ',' && !inQ) { row.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    row.push(cur.trim());
+    if (i === 0 && /question/i.test(row[0])) continue;
+    if (row.length < 6 || !row[0]) continue;
+    const options = [row[1], row[2], row[3], row[4]].filter(Boolean);
+    const ansTok = (row[5] || 'A').trim().toUpperCase();
+    let answer = /[A-E]/.test(ansTok) ? ansTok.charCodeAt(0) - 65 : Math.max(0, Number(ansTok) - 1);
+    if (answer >= options.length) answer = 0;
+    questions.push({
+      q: row[0],
+      options,
+      answer,
+      explanation: row[6] || '',
+      imageUrl: row[7] || ''
+    });
+  }
+  return questions;
+}
+
+// --- PDF / TEXT MCQ PARSER ---
+function parseMcqText(rawText) {
+  const text = String(rawText || '').replace(/\r/g, '\n');
+  const blocks = text.split(/(?=(?:^|\n)\s*(?:Q\.?|प्र\.?)?\s*\d+[\.\)]\s+)/i).filter((b) => b.trim().length > 10);
+  const questions = [];
+  for (const block of blocks) {
+    const qMatch = block.match(/^\s*(?:Q\.?|प्र\.?)?\s*\d+[\.\)]\s*([\s\S]+?)(?=(?:\n|\s)\s*(?:\(?[Aअ]\)?[\.\)]))/i);
+    if (!qMatch) continue;
+    const qText = qMatch[1].replace(/\s+/g, ' ').trim();
+    const optRegex = /(?:\(?([A-Eअ-इ])\)?[\.\)])\s*([\s\S]+?)(?=(?:\s*\(?[A-Eअ-इ]\)?[\.\)]|\s*(?:Ans|Answer|उत्तर|Exp|व्याख्या)\s*[:\-]|$))/gi;
+    const options = [];
+    let m;
+    while ((m = optRegex.exec(block)) !== null) {
+      const val = m[2].replace(/\s+/g, ' ').trim();
+      if (val && options.length < 5) options.push(val);
+    }
+    if (options.length < 2) continue;
+    let answerIdx = 0;
+    const ansMatch = block.match(/(?:Ans|Answer|उत्तर)\s*[:\-]\s*\(?([A-E1-5])\)?/i);
+    if (ansMatch) {
+      const token = ansMatch[1].toUpperCase();
+      answerIdx = /[A-E]/.test(token) ? token.charCodeAt(0) - 65 : Math.max(0, Number(token) - 1);
+    }
+    const expMatch = block.match(/(?:Exp|Explanation|व्याख्या)\s*[:\-]\s*([\s\S]+)$/i);
+    questions.push({
+      q: qText,
+      options,
+      answer: answerIdx < options.length ? answerIdx : 0,
+      explanation: expMatch ? expMatch[1].replace(/\s+/g, ' ').trim() : '',
+      imageUrl: ''
+    });
+  }
+  return questions;
+}
+
+// --- GEMINI AI HELPER (EXPLAINER + DOUBT CHATBOT) ---
+async function callGeminiAI(prompt) {
+  if (!GEMINI_API_KEY) return null;
+  try {
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      }
+    );
+    const data = await resp.json();
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+const makeStorage = (dir, prefix) =>
+  multer.diskStorage({
+    destination: (req, file, cb) => cb(null, dir),
+    filename: (req, file, cb) => cb(null, `${prefix}_${Date.now()}_${file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')}`)
+  });
+
+const uploadPdf = multer({ storage: makeStorage(PDF_DIR, 'pdf'), limits: { fileSize: 25 * 1024 * 1024 } });
+const uploadPhoto = multer({ storage: makeStorage(PHOTO_DIR, 'student'), limits: { fileSize: 5 * 1024 * 1024 } });
+const uploadQImg = multer({ storage: makeStorage(QIMG_DIR, 'qimg'), limits: { fileSize: 5 * 1024 * 1024 } });
+
+// --- ROUTES ---
+app.get('/api/health', (req, res) => res.json({ ok: true, version: '3.0.0', aiEnabled: Boolean(GEMINI_API_KEY) }));
+
+// Question Image Upload
+app.post('/api/upload/question-image', requireAdmin, uploadQImg.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'इमेज फाइल नहीं मिली' });
+  res.json({ imageUrl: `/uploads/question_images/${req.file.filename}` });
+});
+
+// AI Question Explanation Generator
+app.post('/api/ai/explain', async (req, res) => {
+  const { question, options, correctOption } = req.body || {};
+  const prompt = `आप Passion Education Bhagalpur (CTET & BPSC TRE) के विशेषज्ञ शिक्षक हैं। नीचे दिए गए प्रश्न का सरल, सटीक हिंदी में 2-3 वाक्यों का एक्सप्लेनेशन लिखें:\nप्रश्न: ${question}\nसही उत्तर: ${correctOption}`;
+  const aiText = await callGeminiAI(prompt);
+  res.json({
+    explanation: aiText || `सही उत्तर "${correctOption}" है। यह तथ्य NCERT तथा BPSC/CTET पाठ्यक्रम के अनुसार परीक्षा में बार-बार पूछा जाता है।`
+  });
+});
+
+// AI Doubt Chatbot + WhatsApp Escalation Log
+app.post('/api/ai/chat', async (req, res) => {
+  const { message, studentName } = req.body || {};
+  const db = readDB();
+  db.doubts.unshift({ id: 'd_' + Date.now(), studentName: studentName || 'Student', message, at: new Date().toISOString() });
+  writeDB(db);
+
+  const prompt = `आप "Passion Education with Hasan Mathematics Bhagalpur" के AI स्टडी असिस्टेंट हैं। छात्र (${studentName || 'छात्र'}) का प्रश्न है: "${message}"। सरल, मददगार हिंदी में संक्षिप्त उत्तर दें। यदि यह फीस या बैच से जुड़ा हो तो ऑफिस नंबर 6202549337 बताएं।`;
+  const aiReply = await callGeminiAI(prompt);
+  res.json({
+    reply: aiReply || `आपके प्रश्न "${message}" को नोट कर लिया गया है। विस्तृत मार्गदर्शन या लाइव समाधान के लिए नीचे दिए WhatsApp बटन से सीधे सर (6202549337) को भेजें।`,
+    whatsappUrl: ''
+  });
+});
+
+// Multi-Subject Course Builder API
+app.get('/api/courses', (req, res) => res.json(readDB().courses));
+app.post('/api/courses', requireAdmin, (req, res) => {
+  const db = readDB();
+  const item = {
+    id: 'c_' + Date.now(),
+    status: req.body.status || 'current',
+    statusLabel: req.body.status === 'upcoming' ? 'नया बैच' : 'चल रहा है',
+    title: req.body.title,
+    fee: req.body.fee || 'ऑफिस में संपर्क करें',
+    schedule: req.body.schedule || 'नियमित बैच',
+    mode: req.body.mode || 'ऑफलाइन + ऑनलाइन',
+    curriculum: Array.isArray(req.body.curriculum) ? req.body.curriculum : [],
+    desc: req.body.desc || '',
+    poster: req.body.poster || '/assets/full_logo.jpg'
+  };
+  db.courses.unshift(item);
+  writeDB(db);
+  res.status(201).json(item);
+});
+
+// Book & PDF Combo Bundles API
+app.get('/api/bundles', (req, res) => res.json(readDB().bundles));
+app.post('/api/bundles', requireAdmin, (req, res) => {
+  const db = readDB();
+  const item = {
+    id: 'b_' + Date.now(),
+    title: req.body.title,
+    originalPrice: req.body.originalPrice || '₹299',
+    offerPrice: req.body.offerPrice || '₹149',
+    items: Array.isArray(req.body.items) ? req.body.items : [],
+    desc: req.body.desc || ''
+  };
+  db.bundles.unshift(item);
+  writeDB(db);
+  res.status(201).json(item);
+});
+
+// Tests: CSV + PDF + Manual with Images & Explanations
+app.get('/api/tests', (req, res) => res.json(readDB().tests));
+app.post('/api/tests/from-csv', requireAdmin, uploadPdf.single('csvFile'), (req, res) => {
+  let csvText = req.body.csvText || '';
+  if (req.file) csvText = fs.readFileSync(req.file.path, 'utf8');
+  const questions = parseCsvMcqs(csvText);
+  const db = readDB();
+  const item = {
+    id: 't_' + Date.now(),
+    title: req.body.title || 'नया CSV टेस्ट',
+    exam: req.body.exam || 'BPSC TRE 4',
+    mode: 'online',
+    durationMin: Number(req.body.durationMin) || Math.max(10, questions.length),
+    fee: req.body.fee || 'फ्री',
+    questions,
+    createdAt: new Date().toISOString().slice(0, 10)
+  };
+  db.tests.unshift(item);
+  writeDB(db);
+  res.status(201).json({ test: item, parsedCount: questions.length });
+});
+
+app.post('/api/tests/from-pdf', requireAdmin, uploadPdf.single('pdfFile'), async (req, res) => {
+  try {
+    let extractedText = req.body.rawText || '';
+    let pdfUrl = req.body.pdfUrl || '';
+    if (req.file) {
+      pdfUrl = `/uploads/pdfs/${req.file.filename}`;
+      const parsed = await pdfParse(fs.readFileSync(req.file.path));
+      extractedText = parsed.text || extractedText;
+    }
+    const questions = parseMcqText(extractedText);
+    const db = readDB();
+    const item = {
+      id: 't_' + Date.now(),
+      title: req.body.title || 'नया PDF टेस्ट',
+      exam: req.body.exam || 'BPSC TRE 4',
+      mode: questions.length > 0 ? 'online' : 'pdf',
+      durationMin: Number(req.body.durationMin) || Math.max(10, questions.length),
+      fee: req.body.fee || 'फ्री',
+      pdfUrl,
+      questions,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+    db.tests.unshift(item);
+    writeDB(db);
+    res.status(201).json({ test: item, parsedCount: questions.length });
+  } catch (err) {
+    res.status(500).json({ error: 'PDF प्रोसेस करने में त्रुटि हुई', details: err.message });
+  }
+});
+
+// Students, Notices, Notes, Videos, Feedbacks
+app.post('/api/students', (req, res) => {
+  const { name, age, mobile, email, targetExam } = req.body || {};
+  if (!name || (!mobile && !email)) return res.status(400).json({ error: 'Name and Mobile/Email required' });
+  const db = readDB();
+  const idx = db.students.findIndex((s) => (mobile && s.mobile === mobile) || (email && s.email && s.email.toLowerCase() === email.toLowerCase()));
+  const rec = { id: idx >= 0 ? db.students[idx].id : 'st_' + Date.now(), name, age: age || '', mobile: mobile || '', email: email || '', targetExam: targetExam || 'CTET', registeredAt: new Date().toLocaleDateString('hi-IN') };
+  if (idx >= 0) db.students[idx] = rec; else db.students.unshift(rec);
+  writeDB(db);
+  res.status(201).json(rec);
+});
+app.get('/api/students', requireAdmin, (req, res) => res.json(readDB().students));
+app.get('/api/students/export.csv', requireAdmin, (req, res) => {
+  const rows = readDB().students.map((s) => [s.name, s.age, s.mobile, s.email, s.targetExam, s.registeredAt].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="passion_education_students.csv"');
+  res.send('\uFEFFName,Age,Mobile,Email,TargetExam,RegisteredAt\n' + rows);
+});
+
+app.get('/api/notices', (req, res) => res.json(readDB().notices));
+app.post('/api/notices', requireAdmin, (req, res) => {
+  const db = readDB();
+  const item = { id: 'n_' + Date.now(), category: req.body.category || 'general', badge: req.body.badge || 'सूचना', date: req.body.date || 'आज', title: req.body.title, desc: req.body.desc, pinned: true };
+  db.notices.unshift(item); writeDB(db); res.status(201).json(item);
+});
+
+app.get('/api/notes', (req, res) => res.json(readDB().notes));
+app.post('/api/notes', requireAdmin, uploadPdf.single('pdfFile'), (req, res) => {
+  const db = readDB();
+  const pdfUrl = req.file ? `/uploads/pdfs/${req.file.filename}` : (req.body.pdfUrl || '');
+  const item = { id: 'pdf_' + Date.now(), examCat: req.body.examCat || 'BPSC', paper: req.body.paper || 'All', subject: req.body.subject || 'सामान्य', type: req.body.type === 'paid' ? 'paid' : 'free', priceLabel: req.body.priceLabel || 'फ्री', title: req.body.title, meta: req.body.meta || 'Notes by Anand Arya', desc: req.body.desc || '', pdfUrl };
+  db.notes.unshift(item); writeDB(db); res.status(201).json(item);
+});
+
+app.get('/api/videos', (req, res) => res.json(readDB().videos));
+app.post('/api/videos', requireAdmin, (req, res) => {
+  const db = readDB();
+  const item = { id: 'v_' + Date.now(), subject: req.body.subject || 'Orientation', title: req.body.title, teacher: req.body.teacher || 'Anand Arya', url: req.body.url || 'https://www.youtube.com/@passionedu_bgp' };
+  db.videos.unshift(item); writeDB(db); res.status(201).json(item);
+});
+
+app.get('/api/feedback', (req, res) => res.json(readDB().feedbacks));
+app.post('/api/feedback', uploadPhoto.single('photo'), (req, res) => {
+  const db = readDB();
+  const photo = req.file ? `/uploads/photos/${req.file.filename}` : (req.body.photo || '');
+  const item = { id: 'fb_' + Date.now(), name: req.body.name, batch: req.body.batch || 'CTET बैच', rating: Number(req.body.rating) || 5, message: req.body.message, photo, date: new Date().toLocaleDateString('hi-IN') };
+  db.feedbacks.unshift(item); writeDB(db); res.status(201).json(item);
+});
+
+
+// --- SECURE PAYMENT GATEWAY (RAZORPAY + UPI UTR VERIFICATION) ---
+// Note: Link your Primary SBI Account securely inside Razorpay Dashboard KYC (never hardcode bank/CIF numbers in code).
+app.get('/api/payments/config', (req, res) => {
+  res.json({
+    razorpayEnabled: Boolean(RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET),
+    razorpayKeyId: RAZORPAY_KEY_ID || '',
+    merchantUpiId: MERCHANT_UPI_ID || '',
+    settlementAccountLabel: 'Primary SBI Account (Linked via Gateway)'
+  });
+});
+
+app.post('/api/payments/create-order', async (req, res) => {
+  const { itemId, itemTitle, amountInr, studentName, studentMobile } = req.body || {};
+  const amount = Math.max(1, Number(amountInr) || 100);
+  const db = readDB();
+  const orderId = 'ORD_' + Date.now();
+
+  let razorpayOrderId = '';
+  if (RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET) {
+    try {
+      const auth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
+      const r = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Basic ${auth}` },
+        body: JSON.stringify({ amount: amount * 100, currency: 'INR', receipt: orderId })
+      });
+      const rData = await r.json();
+      if (rData && rData.id) razorpayOrderId = rData.id;
+    } catch (e) {}
+  }
+
+  const order = {
+    id: orderId,
+    razorpayOrderId,
+    itemId: itemId || '',
+    itemTitle: itemTitle || 'Course / PDF',
+    amount,
+    studentName: studentName || 'Student',
+    studentMobile: studentMobile || '',
+    utr: '',
+    method: razorpayOrderId ? 'razorpay' : 'upi',
+    status: 'PENDING',
+    createdAt: new Date().toLocaleDateString('hi-IN')
+  };
+  db.orders.unshift(order);
+  writeDB(db);
+  res.status(201).json(order);
+});
+
+app.post('/api/payments/verify', (req, res) => {
+  const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature, utr } = req.body || {};
+  const db = readDB();
+  const order = db.orders.find((o) => o.id === orderId || (razorpay_order_id && o.razorpayOrderId === razorpay_order_id));
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+
+  if (razorpay_signature && RAZORPAY_KEY_SECRET) {
+    const expected = crypto.createHmac('sha256', RAZORPAY_KEY_SECRET).update(`${razorpay_order_id}|${razorpay_payment_id}`).digest('hex');
+    if (expected !== razorpay_signature) return res.status(400).json({ error: 'Invalid payment signature' });
+    order.status = 'PAID';
+    order.utr = razorpay_payment_id;
+  } else if (utr) {
+    order.utr = String(utr).trim();
+    order.status = 'UTR_SUBMITTED';
+  }
+  writeDB(db);
+  res.json({ verified: true, order });
+});
+
+app.get('/api/payments/orders', requireAdmin, (req, res) => res.json(readDB().orders));
+app.post('/api/payments/orders/:id/approve', requireAdmin, (req, res) => {
+  const db = readDB();
+  const order = db.orders.find((o) => o.id === req.params.id);
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  order.status = 'PAID';
+  writeDB(db);
+  res.json({ approved: true, order });
+});
+
+
+// --- GMAIL OWNER & TEAM ACCESS CONTROL ---
+app.post('/api/admin/verify', (req, res) => {
+  const { email, pin } = req.body || {};
+  if (String(pin) !== String(ADMIN_PIN)) return res.status(401).json({ error: 'गलत एडमिन PIN' });
+  const db = readDB();
+  const role = getAdminRole(email, db);
+  if (!role) return res.status(403).json({ error: 'यह Gmail आईडी अधिकृत नहीं है। केवल Owner या उनके द्वारा जोड़े गए सदस्य लॉगिन कर सकते हैं।' });
+  res.json({ verified: true, role, email });
+});
+
+app.get('/api/admin/team', requireAdmin, (req, res) => {
+  const db = readDB();
+  const ownerRow = { email: OWNER_EMAIL || req.adminEmail, role: 'owner' };
+  res.json([ownerRow, ...(db.team || [])]);
+});
+
+app.post('/api/admin/team', requireAdmin, (req, res) => {
+  if (req.adminRole !== 'owner') return res.status(403).json({ error: 'केवल मुख्य Owner ही नई Gmail आईडी जोड़ सकते हैं।' });
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const role = req.body.role || 'editor';
+  if (!email) return res.status(400).json({ error: 'Gmail आईडी आवश्यक है।' });
+  const db = readDB();
+  if (!db.team.some((m) => m.email === email)) db.team.push({ email, role });
+  writeDB(db);
+  res.status(201).json({ added: true, email, role });
+});
+
+app.delete('/api/admin/team/:email', requireAdmin, (req, res) => {
+  if (req.adminRole !== 'owner') return res.status(403).json({ error: 'केवल मुख्य Owner ही एक्सेस हटा सकते हैं।' });
+  const target = decodeURIComponent(req.params.email).toLowerCase();
+  const db = readDB();
+  db.team = db.team.filter((m) => m.email !== target);
+  writeDB(db);
+  res.json({ removed: true });
+});
+
+app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
+app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+
+app.listen(PORT, () => console.log(`Passion Education Full-Stack PWA v3 (AI + CSV + Bundles + Multi-Subject) running on port ${PORT}`));
