@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passion Education — Backend Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>body { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <!-- Top Admin Header -->
+  <header class="bg-[#061539] text-white px-4 sm:px-6 h-16 flex items-center justify-between shadow">
+    <div class="flex items-center gap-3">
+      <img src="./icon_logo.jpg" alt="Logo" class="w-9 h-9 rounded-lg ring-2 ring-yellow-400" />
+      <div>
+        <h1 class="font-extrabold text-sm sm:text-base">Passion Education — बैकएंड एडमिन पोर्टल</h1>
+        <p id="adminRoleBadge" class="text-[11px] text-yellow-300">केवल अधिकृत Gmail आईडी के लिए</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="/" class="bg-white/10 hover:bg-white/20 text-xs font-bold px-3 py-1.5 rounded-lg">वेबसाइट देखें ↗</a>
+      <button id="logoutBtn" type="button" class="hidden bg-red-600 hover:bg-red-700 text-xs font-bold px-3 py-1.5 rounded-lg">लॉगआउट</button>
+    </div>
+  </header>
+
+  <!-- LOGIN GATE (GMAIL + PIN) -->
+  <main id="loginGate" class="max-w-md mx-auto mt-12 px-4">
+    <form id="adminLoginForm" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 space-y-4">
+      <div class="text-center">
+        <p class="text-xs font-extrabold text-red-600 uppercase">सुरक्षित बैकएंड लॉगिन</p>
+        <h2 class="text-xl font-extrabold text-[#061539] mt-1">Gmail आईडी से एडमिन लॉगिन</h2>
+        <p class="text-xs text-slate-500 mt-1">केवल मुख्य मालिक (Owner) की Gmail आईडी या उनके द्वारा जोड़े गए टीम मेंबर्स ही प्रवेश कर सकते हैं।</p>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">अधिकृत Gmail आईडी *</label>
+        <input id="loginEmail" type="email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">एडमिन PIN *</label>
+        <input id="loginPin" type="password" required placeholder="डिफ़ॉल्ट PIN: 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+      </div>
+      <p id="loginErr" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2"></p>
+      <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-3 rounded-xl transition">बैकएंड डैशबोर्ड खोलें →</button>
+    </form>
+  </main>
+
+  <!-- AUTHENTICATED BACKEND DASHBOARD -->
+  <main id="dashboardWrap" class="hidden max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Quick Action Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <p class="text-xs text-slate-500">रजिस्टर्ड छात्र</p>
+        <p id="statStudents" class="text-2xl font-extrabold text-[#061539] mt-1">0</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <p class="text-xs text-slate-500">कुल टेस्ट सीरीज</p>
+        <p id="statTests" class="text-2xl font-extrabold text-teal-700 mt-1">0</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <p class="text-xs text-slate-500">पेमेंट ऑर्डर</p>
+        <p id="statOrders" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <p class="text-xs text-slate-500">अधिकृत टीम मेंबर</p>
+        <p id="statTeam" class="text-2xl font-extrabold text-indigo-700 mt-1">1</p>
+      </div>
+    </div>
+
+    <!-- SECTION 1: UPLOAD TEST SERIES (CSV / PDF) -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+      <h2 class="font-extrabold text-[#061539] text-base">⚡ 1. नया टेस्ट सीरीज अपलोड करें (CSV या PDF से ऑटो-जनरेट)</h2>
+      <form id="beTestForm" class="grid sm:grid-cols-2 gap-3 text-sm">
+        <input id="beTestTitle" type="text" required placeholder="टेस्ट का नाम *" class="px-3 py-2 rounded-xl border border-slate-300" />
+        <select id="beTestExam" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+          <option value="BPSC TRE 4">BPSC TRE 4</option>
+          <option value="CTET July 2027">CTET July 2027</option>
+          <option value="बिहार पुलिस / दरोगा">बिहार पुलिस / दरोगा</option>
+        </select>
+        <input id="beTestFile" type="file" accept=".csv,.pdf" required class="sm:col-span-2 text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:font-bold file:bg-[#061539] file:text-white" />
+        <button type="submit" class="sm:col-span-2 bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-2.5 rounded-xl">CSV / PDF अपलोड करें और लाइव टेस्ट बनाएं</button>
+      </form>
+      <p id="beTestStatus" class="text-xs font-bold text-emerald-700"></p>
+    </section>
+
+    <!-- SECTION 2: TEAM GMAIL ACCESS CONTROL (OWNER ONLY) -->
+    <section id="teamAccessSection" class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+      <div>
+        <h2 class="font-extrabold text-[#061539] text-base">👥 2. टीम एक्सेस कंट्रोल (केवल मुख्य Gmail Owner के लिए)</h2>
+        <p class="text-xs text-slate-500">यहाँ से आप अन्य शिक्षकों की Gmail आईडी को प्रश्न और कोर्स अपलोड करने का एक्सेस दे या हटा सकते हैं।</p>
+      </div>
+      <form id="addTeamForm" class="flex flex-wrap gap-2 text-sm">
+        <input id="teamEmail" type="email" required placeholder="शिक्षक की Gmail आईडी (teacher@gmail.com)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300" />
+        <select id="teamRole" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+          <option value="editor">क्वेश्चन व कोर्स एडिटर</option>
+          <option value="manager">कोर्स मैनेजर</option>
+        </select>
+        <button type="submit" class="bg-[#061539] hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded-xl">+ एक्सेस दें</button>
+      </form>
+      <div id="teamList" class="space-y-2 text-xs"></div>
+    </section>
+
+    <!-- SECTION 3: STUDENTS CSV & ORDERS -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-extrabold text-[#061539] text-base">👨‍🎓 3. छात्र डेटा (Excel / CSV)</h2>
+        <p class="text-xs text-slate-500">वेबसाइट पर लॉगिन करने वाले सभी छात्रों का मोबाइल व ईमेल डेटा डाउनलोड करें।</p>
+      </div>
+      <button id="beExportCsv" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl">📥 छात्र लिस्ट CSV डाउनलोड करें</button>
+    </section>
+  </main>
+
+  <script>
+    let authEmail = '', authPin = '', authRole = '';
+
+    async function api(url, opts = {}) {
+      const headers = Object.assign({ 'x-admin-email': authEmail, 'x-admin-pin': authPin }, opts.headers || {});
+      const res = await fetch(url, { ...opts, headers });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function loadDashboard() {
+      const [students, tests, orders, team] = await Promise.all([
+        api('/api/students'), api('/api/tests'), api('/api/payments/orders'), api('/api/admin/team')
+      ]);
+      document.getElementById('statStudents').textContent = students.length;
+      document.getElementById('statTests').textContent = tests.length;
+      document.getElementById('statOrders').textContent = orders.length;
+      document.getElementById('statTeam').textContent = team.length;
+
+      const list = document.getElementById('teamList');
+      list.innerHTML = team.map(m => `
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <div><strong class="text-[#061539]">${m.email}</strong> <span class="ml-2 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">${m.role}</span></div>
+          ${m.role !== 'owner' && authRole === 'owner' ? `<button type="button" data-del-email="${m.email}" class="del-team-btn text-red-600 font-bold hover:underline">हटाएँ</button>` : '<span class="text-emerald-700 font-bold">मुख्य Owner</span>'}
+        </div>
+      `).join('');
+      list.querySelectorAll('.del-team-btn').forEach(b => {
+        b.addEventListener('click', async () => {
+          await api('/api/admin/team/' + encodeURIComponent(b.getAttribute('data-del-email')), { method: 'DELETE' });
+          loadDashboard();
+        });
+      });
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      authEmail = document.getElementById('loginEmail').value.trim().toLowerCase();
+      authPin = document.getElementById('loginPin').value.trim();
+      const err = document.getElementById('loginErr');
+      try {
+        const r = await api('/api/admin/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: authEmail, pin: authPin }) });
+        authRole = r.role;
+        err.classList.add('hidden');
+        document.getElementById('loginGate').classList.add('hidden');
+        document.getElementById('dashboardWrap').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('adminRoleBadge').textContent = `${authEmail} (${authRole === 'owner' ? 'Super Admin Owner' : 'Authorized Editor'})`;
+        if (authRole !== 'owner') document.getElementById('teamAccessSection').classList.add('hidden');
+        await loadDashboard();
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+
+    document.getElementById('addTeamForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      await api('/api/admin/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('teamEmail').value.trim(), role: document.getElementById('teamRole').value })
+      });
+      e.target.reset();
+      loadDashboard();
+    });
+
+    document.getElementById('beTestForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const file = document.getElementById('beTestFile').files[0];
+      const fd = new FormData();
+      fd.append('title', document.getElementById('beTestTitle').value.trim());
+      fd.append('exam', document.getElementById('beTestExam').value);
+      const isCsv = file.name.toLowerCase().endsWith('.csv');
+      fd.append(isCsv ? 'csvFile' : 'pdfFile', file);
+      const res = await api(isCsv ? '/api/tests/from-csv' : '/api/tests/from-pdf', { method: 'POST', body: fd });
+      document.getElementById('beTestStatus').textContent = `✓ टेस्ट अपलोड सफल! कुल ${res.parsedCount} प्रश्न ऑटो-जनरेट हुए।`;
+      e.target.reset();
+      loadDashboard();
+    });
+
+    document.getElementById('beExportCsv').addEventListener('click', () => {
+      window.open(`/api/students/export.csv?email=${encodeURIComponent(authEmail)}&pin=${encodeURIComponent(authPin)}`, '_blank');
+    });
+  </script>
+</body>
+</html>

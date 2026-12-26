@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: passion-education-bhagalpur
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OWNER_EMAIL
+        value: "Passioneducationtech@gmail.com"
+      - key: ADMIN_PIN
+        value: "2026"
+      - key: MERCHANT_UPI_ID
+        value: ""
+      - key: RAZORPAY_KEY_ID
+        value: ""
+      - key: RAZORPAY_KEY_SECRET
+        value: ""
+      - key: GEMINI_API_KEY
+        value: ""

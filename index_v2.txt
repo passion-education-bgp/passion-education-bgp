@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061539" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon_logo.jpg" />
+  <title>Passion Education with Hasan Mathematics | भागलपुर</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      padding-bottom: 76px;
+    }
+    .tricolor-bar {
+      background: linear-gradient(90deg, #f97316 0%, #f97316 33.3%, #ffffff 33.3%, #ffffff 66.6%, #16a34a 66.6%, #16a34a 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .slide-track {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .slide-item {
+      scroll-snap-align: start;
+    }
+    .bottom-nav-shadow {
+      box-shadow: 0 -4px 20px rgba(6, 21, 57, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen">
+
+  <!-- Top Tricolor Accent -->
+  <div class="tricolor-bar h-1 w-full fixed top-0 left-0 z-50"></div>
+
+  <!-- COMPACT EDTECH TOP APP BAR -->
+  <header class="sticky top-1 z-40 bg-[#061539] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Left: 3-Dot / Menu Drawer Trigger + Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="openDrawerBtn" type="button" aria-label="मेनू और NCERT खोलें" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition shrink-0">
+          <i data-lucide="more-vertical" class="w-5 h-5 text-yellow-300"></i>
+        </button>
+        <button type="button" data-view-target="home" class="view-nav-trigger flex items-center gap-2 text-left min-w-0">
+          <img src="./icon_logo.jpg" alt="Logo" class="w-8 h-8 rounded-lg object-cover ring-1 ring-yellow-400 shrink-0" />
+          <div class="truncate">
+            <p class="font-extrabold text-xs sm:text-sm leading-tight tracking-tight truncate">PASSION EDUCATION</p>
+            <p class="text-[10px] sm:text-[11px] text-yellow-300 font-medium truncate">Hasan Mathematics • भागलपुर</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right: Clean Minimal Actions (Login only when logged out + Notification Bell) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="studentProfileBtn" type="button" class="inline-flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-300 text-[#061539] px-3 py-1.5 rounded-full text-xs font-extrabold transition shadow-sm">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span id="studentHeaderLabel">लॉगिन</span>
+        </button>
+        <button type="button" data-view-target="updates" aria-label="सूचनाएँ" class="view-nav-trigger relative p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-[#061539]"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT 3-DOT MENU DRAWER (NCERT 1-12, VIDEOS, FEEDBACK, ADMIN, PWA, SOCIAL) -->
+  <div id="sideDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs">
+    <aside class="w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-[#061539] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./icon_logo.jpg" alt="Logo" class="w-10 h-10 rounded-xl ring-2 ring-yellow-400" />
+          <div>
+            <p id="drawerStudentName" class="font-extrabold text-sm leading-tight">Passion Education</p>
+            <p id="drawerStudentGoal" class="text-[11px] text-yellow-300">भागलपुर • सभी प्रतियोगी परीक्षाएँ</p>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm font-semibold text-slate-700">
+        <p class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">स्टडी सेक्शन</p>
+        <button type="button" data-view-target="ncert" class="drawer-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="book-marked" class="w-4 h-4 text-emerald-600"></i> फ्री NCERT किताबें (कक्षा 1–12)</span>
+          <span class="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">FREE</span>
+        </button>
+        <button type="button" data-view-target="videos" class="drawer-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 transition">
+          <i data-lucide="play-circle" class="w-4 h-4 text-red-600"></i> रिकॉर्डेड वीडियो लेक्चर
+        </button>
+
+        <button type="button" data-view-target="feedback" class="drawer-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 transition">
+          <i data-lucide="message-square-heart" class="w-4 h-4 text-pink-600"></i> छात्र फीडबैक (फोटो सहित)
+        </button>
+
+        <p class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">एडमिन एवं ऐप</p>
+        <button id="drawerAdminBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-yellow-50 text-[#061539] transition">
+          <i data-lucide="shield-check" class="w-4 h-4 text-yellow-600"></i> शिक्षक एडमिन पैनल (Upload / Data)
+        </button>
+        <button id="drawerInstallBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-emerald-800 transition">
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-600"></i> मोबाइल में इंस्टॉल करें (PWA)
+        </button>
+        <button id="drawerProfileBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 transition">
+          <i data-lucide="user-cog" class="w-4 h-4 text-blue-700"></i> मेरा प्रोफाइल (Profile)
+        </button>
+        <button id="langToggleBtn" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#061539] transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="languages" class="w-4 h-4 text-indigo-600"></i> भाषा बदलें (Language)</span>
+          <span id="langBadgeText" class="text-[11px] font-extrabold bg-[#061539] text-yellow-300 px-2 py-0.5 rounded-md">EN</span>
+        </button>
+
+      </nav>
+    </aside>
+  </div>
+
+  <!-- MAIN APP VIEWPORT CONTAINER -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-6">
+
+    <!-- ==================== VIEW 1: CLEAN APP HOME ==================== -->
+    <section id="view-home" class="app-view space-y-5">
+
+      <!-- 1. TOP SWIPEABLE RUNNING COURSES CAROUSEL -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <h2 data-i18n="home_courses_heading" class="font-extrabold text-[#061539] text-sm sm:text-base">चल रहे एवं आगामी प्रमुख कोर्स</h2>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="slidePrevBtn" type="button" aria-label="पिछला स्लाइड" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[#061539]">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="slideNextBtn" type="button" aria-label="अगला स्लाइड" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[#061539]">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="courseCarousel" class="slide-track flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <!-- 2. COMPACT LIVE NOTICE STRIP (1-Line Tap to Open) -->
+      <button type="button" data-view-target="updates" class="view-nav-trigger w-full bg-amber-50 hover:bg-amber-100/80 border border-amber-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shrink-0">अपडेट</span>
+          <p id="homeLatestNotice" class="text-xs sm:text-sm font-bold text-[#061539] truncate">BPSC TRE 4 टेस्ट सीरीज दोपहर 2:30 बजे • CTET July 2027 बैच 2 फरवरी से</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-amber-700 shrink-0"></i>
+      </button>
+
+      <!-- 3. CLEAN 6-BOX DASHBOARD GRID (PW / KGS STYLE) -->
+      <div>
+        <h2 data-i18n="home_start_heading" class="font-extrabold text-[#061539] text-sm sm:text-base mb-3">तैयारी शुरू करें</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button type="button" data-view-target="courses" class="view-nav-trigger bg-white hover:border-[#061539] border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_courses" class="font-extrabold text-[#061539] text-sm">मेरे कोर्स / बैच</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">BPSC, CTET, 11th–12th</p>
+            </div>
+          </button>
+
+          <button type="button" data-view-target="tests" class="view-nav-trigger bg-white hover:border-red-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+              <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_tests" class="font-extrabold text-[#061539] text-sm">टेस्ट सीरीज</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">ऑनलाइन CBT व PDF टेस्ट</p>
+            </div>
+          </button>
+
+          <button type="button" data-view-target="pdfs" class="view-nav-trigger bg-white hover:border-amber-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_pdfs" class="font-extrabold text-[#061539] text-sm">बुक्स एवं PDF नोट्स</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">फ्री व पेड प्रिंट नोट्स</p>
+            </div>
+          </button>
+
+          <button type="button" data-view-target="videos" class="view-nav-trigger bg-white hover:border-rose-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+              <i data-lucide="play-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_videos" class="font-extrabold text-[#061539] text-sm">YouTube व ओरिएंटेशन</p>
+              <p data-i18n="box_videos_sub" class="text-[11px] text-slate-500 mt-0.5">ओरिएंटेशन व रिकॉर्डेड क्लास</p>
+            </div>
+          </button>
+
+          <button type="button" data-view-target="feedback" class="view-nav-trigger bg-white hover:border-purple-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+              <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_feedback" class="font-extrabold text-[#061539] text-sm">छात्र फीडबैक</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">फोटो सहित अनुभव लिखें</p>
+            </div>
+          </button>
+
+          <button id="homeInstallBox" type="button" class="bg-gradient-to-br from-[#061539] to-[#122e6e] text-white rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-yellow-400 text-[#061539] flex items-center justify-center">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p data-i18n="box_install" class="font-extrabold text-white text-sm">ऐप इंस्टॉल करें</p>
+              <p class="text-[11px] text-yellow-200 mt-0.5">सीधे होम स्क्रीन पर (PWA)</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. HOME SWIPEABLE STUDENT SUCCESS STORIES & FEEDBACK CAROUSEL -->
+      <div class="pt-1">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <h2 data-i18n="home_stories_heading" class="font-extrabold text-[#061539] text-sm sm:text-base truncate">🏆 छात्रों की सफलता एवं फीडबैक (Success Stories)</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="openStoryModalBtn" type="button" class="inline-flex items-center gap-1 bg-[#061539] hover:bg-red-600 text-yellow-300 font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span data-i18n="write_story_btn">अपनी बात लिखें</span>
+            </button>
+            <button id="fbPrevBtn" type="button" aria-label="पिछला फीडबैक" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[#061539]">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="fbNextBtn" type="button" aria-label="अगला फीडबैक" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[#061539]">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="homeFeedbackCarousel" class="slide-track flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <!-- 5. PROFESSIONAL BLACK WEBSITE FOOTER (CONTACT US, SOCIAL MEDIA & COPYRIGHT) -->
+      <footer class="bg-neutral-950 text-neutral-300 rounded-3xl overflow-hidden border border-neutral-800 shadow-xl mt-4">
+        <div class="p-6 sm:p-8 grid sm:grid-cols-2 lg:grid-cols-12 gap-7">
+          <!-- Brand Column -->
+          <div class="lg:col-span-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <img src="./icon_logo.jpg" alt="Passion Education" class="w-11 h-11 rounded-xl ring-2 ring-yellow-400/80 object-cover shrink-0" />
+              <div>
+                <p class="font-extrabold text-white text-base leading-tight">PASSION EDUCATION</p>
+                <p class="text-xs text-yellow-400 font-semibold">with Hasan Mathematics • भागलपुर</p>
+              </div>
+            </div>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              आपकी सफलता हमारा वादा। 2022 से भागलपुर में CTET, BPSC TRE, बिहार पुलिस, दरोगा एवं 11th–12th गणित में सर्वाधिक रिजल्ट देने वाला विश्वसनीय संस्थान।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-blue-600 border border-neutral-800 text-white flex items-center justify-center transition">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.instagram.com/passionedu_bgp?dmpr=MXF6bXJlMXB4eXB4eQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-pink-600 border border-neutral-800 text-white flex items-center justify-center transition">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a href="https://wa.me/916202549337" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-emerald-600 border border-neutral-800 text-white flex items-center justify-center transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.youtube.com/@passionedu_bgp" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-red-600 border border-neutral-800 text-white flex items-center justify-center transition">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+              </a>
+              <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-sky-500 border border-neutral-800 text-white flex items-center justify-center transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="lg:col-span-3 space-y-2.5">
+            <h3 data-i18n="footer_links" class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">त्वरित लिंक (Quick Links)</h3>
+            <ul class="space-y-1.5 text-xs text-neutral-400">
+              <li><button type="button" data-view-target="courses" class="view-nav-trigger hover:text-white transition">→ मेरे कोर्स एवं नए बैच</button></li>
+              <li><button type="button" data-view-target="tests" class="view-nav-trigger hover:text-white transition">→ ऑनलाइन टेस्ट सीरीज (CBT)</button></li>
+              <li><button type="button" data-view-target="pdfs" class="view-nav-trigger hover:text-white transition">→ फ्री एवं पेड PDF नोट्स</button></li>
+              <li><button type="button" data-view-target="ncert" class="view-nav-trigger hover:text-white transition">→ फ्री NCERT किताबें (1–12)</button></li>
+              <li><button type="button" data-view-target="videos" class="view-nav-trigger hover:text-white transition">→ YouTube ओरिएंटेशन क्लासेस</button></li>
+            </ul>
+          </div>
+
+          <!-- Contact Us Column -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <h3 data-i18n="footer_contact" class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">संपर्क करें (Contact Us)</h3>
+            <div class="space-y-2.5 text-xs text-neutral-300">
+              <p class="flex items-start gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-yellow-400 shrink-0 mt-0.5"></i>
+                <span><strong>मुख्य शाखा:</strong> शीतला मंदिर, लाल कोठी, आसानंदपुर, भागलपुर, बिहार<br/><span class="text-neutral-400">द्वितीय शाखा: नवगछिया, भागलपुर</span></span>
+              </p>
+              <p class="flex items-center gap-2.5">
+                <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>
+                  <a href="tel:6202549337" class="hover:text-yellow-300 font-semibold">6202549337</a>,
+                  <a href="tel:8051902336" class="hover:text-yellow-300 font-semibold">8051902336</a>
+                  <span class="text-neutral-400">(ऑनलाइन: <a href="tel:8651087563" class="hover:text-yellow-300">8651087563</a>)</span>
+                </span>
+              </p>
+              <p class="flex items-center gap-2.5">
+                <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <a href="mailto:Passioneducationtech@gmail.com" class="hover:text-yellow-300 font-semibold">Passioneducationtech@gmail.com</a>
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="https://wa.me/916202549337?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Passion%20Education%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg transition">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp पर बात करें
+                </a>
+                <a href="https://www.instagram.com/passionedu_bgp?dmpr=MXF6bXJlMXB4eXB4eQ==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-pink-600 hover:bg-pink-500 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg transition">
+                  <i data-lucide="instagram" class="w-3.5 h-3.5"></i> @passionedu_bgp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Black Copyright End Bar -->
+        <div class="bg-black border-t border-neutral-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-400">
+          <p class="font-semibold text-neutral-300">© 2026 All copyright reserved to Passion Education Bhagalpur.</p>
+          <p>Official Coaching Website &amp; Installable Web App</p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: MY COURSES & BATCHES ==================== -->
+    <section id="view-courses" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">मेरे कोर्स एवं कोचिंग बैच</h2>
+          <p class="text-xs text-slate-500">चल रहे व आगामी बैच देखें और अपने कोर्स में जोड़ें।</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-filter="all" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी</button>
+          <button type="button" data-filter="enrolled" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">मेरे बैच</button>
+          <button type="button" data-filter="current" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">चल रहे</button>
+          <button type="button" data-filter="upcoming" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">आगामी</button>
+        </div>
+      </div>
+      <div id="courseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: TEST SERIES ==================== -->
+    <section id="view-tests" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">टेस्ट सीरीज (Online CBT &amp; PDF)</h2>
+          <p class="text-xs text-slate-500">ऑनलाइन टाइमर के साथ टेस्ट दें या PDF टेस्ट पेपर खोलें।</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="test-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी</button>
+          <button type="button" data-filter="online" class="test-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">ऑनलाइन CBT</button>
+          <button type="button" data-filter="pdf" class="test-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">PDF पेपर</button>
+          <button type="button" data-filter="pyq" class="test-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 border border-amber-300 text-amber-900">📜 PYQ पेपर</button>
+          <button id="openUploadTestBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white hover:bg-red-700">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> अपलोड
+          </button>
+        </div>
+      </div>
+      <!-- TEST FOLDERS BAR (EDTECH STYLE) -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">📁 टेस्ट फ़ोल्डर्स (Folder-Wise)</p>
+        <div id="testFoldersBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="testGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: BOOKS & PDF NOTES ==================== -->
+    <section id="view-pdfs" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">बुक्स एवं PDF नोट्स स्टोर</h2>
+          <p class="text-xs text-slate-500">Notes by Anand Arya — फ्री सैंपल और पेड प्रिंट-रेडी PDF नोट्स।</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="notes-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी</button>
+          <button type="button" data-filter="free" class="notes-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">फ्री PDF</button>
+          <button type="button" data-filter="paid" class="notes-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">पेड नोट्स</button>
+          <button type="button" data-filter="pyq" class="notes-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 border border-amber-300 text-amber-900">📜 PYQ PDF</button>
+          <button type="button" data-view-target="ncert" class="view-nav-trigger inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
+            <i data-lucide="book-marked" class="w-3.5 h-3.5"></i> NCERT (1–12)
+          </button>
+          <button id="openUploadPdfBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-yellow-400 text-[#061539] hover:bg-yellow-300">
+            <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> PDF जोड़ें
+          </button>
+        </div>
+      </div>
+      <!-- BOOK & NOTES COMBO BUNDLES -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[#061539] flex items-center gap-1.5">🎁 किताबें एवं नोट्स कॉम्बो बंडल (Save up to 50%)</h3>
+        </div>
+        <div id="bundleGrid" class="grid sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <div class="pt-2 space-y-2">
+        <h3 class="text-sm font-extrabold text-[#061539]">📁 PDF एवं PYQ फ़ोल्डर्स</h3>
+        <div id="pdfFoldersBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="notesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: FREE NCERT LIBRARY (HIDDEN IN 3-DOT MENU) ==================== -->
+    <section id="view-ncert" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100">
+            <i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i>
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#061539]">फ्री NCERT किताबें (कक्षा 1 से 12)</h2>
+            <p class="text-xs text-slate-500">CTET व BPSC के लिए EVS, विज्ञान (Science) और सामाजिक विज्ञान (SST)</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-nsub="all" class="ncert-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी विषय</button>
+          <button type="button" data-nsub="EVS" class="ncert-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">EVS</button>
+          <button type="button" data-nsub="Science" class="ncert-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">विज्ञान</button>
+          <button type="button" data-nsub="SST" class="ncert-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">सामाजिक विज्ञान</button>
+        </div>
+      </div>
+
+      <div id="ncertClassTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="ncertBooksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: RECORDED VIDEOS ==================== -->
+    <section id="view-videos" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100">
+            <i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i>
+          </button>
+          <div>
+            <h2 data-i18n="yt_heading" class="text-xl font-extrabold text-[#061539]">YouTube एवं ओरिएंटेशन क्लासेस</h2>
+            <p class="text-xs text-slate-500">YouTube (@passionedu_bgp) ओरिएंटेशन डेमो व विषयवार क्लासेस</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी</button>
+          <button type="button" data-filter="Orientation" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">🎯 ओरिएंटेशन</button>
+          <button type="button" data-filter="EVS" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">EVS</button>
+          <button type="button" data-filter="Geography" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">भूगोल</button>
+          <button type="button" data-filter="Maths" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">गणित</button>
+          <button type="button" data-filter="Polity" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">संविधान</button>
+        </div>
+      </div>
+      <div id="videoGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 7: LIVE NOTICE BOARD ==================== -->
+    <section id="view-updates" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100">
+            <i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i>
+          </button>
+          <div>
+            <h2 class="text-xl font-extrabold text-[#061539]">सूचना पट्ट (कब क्या हो रहा है)</h2>
+            <p class="text-xs text-slate-500">कोचिंग की सभी ताज़ा सूचनाएँ और टाइमिंग</p>
+          </div>
+        </div>
+        <button id="openAddNoticeBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-yellow-400 text-[#061539]">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> नई सूचना जोड़ें
+        </button>
+      </div>
+      <div id="noticeList" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 8: STUDENT FEEDBACK WITH PHOTO ==================== -->
+    <section id="view-feedback" class="app-view hidden space-y-5">
+      <div class="flex items-center gap-2">
+        <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i>
+        </button>
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">छात्र फीडबैक (फोटो सहित)</h2>
+          <p class="text-xs text-slate-500">सर ने आपको कैसा पढ़ाया — अपने मन की बात लिखें</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5 items-start">
+        <form id="feedbackForm" class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 space-y-3.5 text-sm">
+          <h3 class="font-extrabold text-[#061539]">🏆 अपनी सक्सेस स्टोरी व फीडबैक लिखें</h3>
+          <!-- Step 1: Photo First -->
+          <div class="flex items-center gap-3.5 bg-slate-50 border border-dashed border-[#061539]/30 rounded-2xl p-3">
+            <div id="fbPhotoPreviewWrap" class="w-16 h-16 rounded-full bg-[#061539] text-yellow-400 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-yellow-400">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <label for="fbPhoto" class="block text-xs font-extrabold text-[#061539] mb-1">1. पहले अपनी फोटो डालें *</label>
+              <input id="fbPhoto" type="file" accept="image/*" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#061539] file:text-white cursor-pointer" />
+            </div>
+          </div>
+          <!-- Step 2: Story & Details -->
+          <input id="fbName" type="text" required placeholder="2. आपका पूरा नाम *" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="fbBatch" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="CTET सफलता / बैच">CTET सफलता / बैच</option>
+              <option value="BPSC TRE चयनित / बैच">BPSC TRE चयनित / बैच</option>
+              <option value="बिहार पुलिस / दरोगा">बिहार पुलिस / दरोगा</option>
+              <option value="11th–12th गणित टॉपर">11th–12th गणित टॉपर</option>
+            </select>
+            <select id="fbRating" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+              <option value="4">⭐⭐⭐⭐ (4/5)</option>
+              <option value="3">⭐⭐⭐ (3/5)</option>
+            </select>
+          </div>
+          <textarea id="fbMessage" rows="3" required placeholder="3. अपनी सफलता की कहानी या सर के पढ़ाने का अनुभव लिखें..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+          <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-2.5 rounded-xl transition">सक्सेस स्टोरी / फीडबैक पोस्ट करें</button>
+        </form>
+
+        <div class="lg:col-span-7 space-y-3">
+          <h3 class="font-extrabold text-[#061539] text-sm">छात्रों के विचार (<span id="feedbackCount">0</span>)</h3>
+          <div id="feedbackWall" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FIXED BOTTOM NAVIGATION BAR WITH CIRCULAR STUDENT PROFILE ON RIGHT CORNER -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 bottom-nav-shadow">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+      <button type="button" data-view-target="home" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#061539] font-extrabold text-[10px] sm:text-[11px] border-t-2 border-[#061539]">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span data-i18n="nav_home">होम</span>
+      </button>
+      <button type="button" data-view-target="courses" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent">
+        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        <span data-i18n="nav_courses">मेरे कोर्स</span>
+      </button>
+      <button type="button" data-view-target="tests" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent">
+        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        <span data-i18n="nav_tests">टेस्ट सीरीज</span>
+      </button>
+      <button type="button" data-view-target="pdfs" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent">
+        <i data-lucide="book-open-text" class="w-5 h-5"></i>
+        <span data-i18n="nav_pdfs">PDF / बुक्स</span>
+      </button>
+      <button id="bottomProfileBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent hover:text-[#061539] transition">
+        <span id="bottomProfileAvatar" class="w-6 h-6 rounded-full bg-[#061539] text-yellow-400 text-[11px] font-extrabold flex items-center justify-center ring-2 ring-yellow-400/70">👤</span>
+        <span id="bottomProfileLabel" class="max-w-[60px] truncate">प्रोफाइल</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- COURSE DETAIL MODAL (WHEN CLICKING ANY CAROUSEL SLIDE OR COURSE) -->
+  <div id="courseDetailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#061539] text-white shrink-0">
+        <h3 id="cdTitle" class="font-bold text-sm sm:text-base truncate">कोर्स विवरण</h3>
+        <button id="closeCourseDetailModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cdBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- LIVE CBT ONLINE TEST PLAYER MODAL -->
+  <div id="testPlayerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#061539] text-white shrink-0">
+        <div class="min-w-0">
+          <h3 id="tpTitle" class="font-bold text-sm sm:text-base truncate">ऑनलाइन टेस्ट</h3>
+          <p id="tpSubtitle" class="text-xs text-yellow-300">प्रश्न 1 / 5</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="tpTimer" class="bg-red-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg">10:00</span>
+          <button id="closeTestPlayer" type="button" class="p-1 rounded-lg hover:bg-white/15">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="tpBody" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+      <div id="tpFooter" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- TEACHER ADMIN DASHBOARD MODAL (4 TABS: TEST, PDF, NOTICE, STUDENTS CSV) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 bg-[#061539] text-white shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-yellow-400"></i>
+          <h3 class="font-extrabold text-sm sm:text-base">शिक्षक एडमिन पैनल</h3>
+        </div>
+        <button id="closeAdminModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-100 px-3 pt-2.5 flex flex-wrap gap-1 border-b border-slate-200 shrink-0">
+        <button type="button" data-admin-tab="test" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold bg-white text-[#061539] border-t border-x border-slate-200">⚡ PDF→टेस्ट</button>
+        <button type="button" data-admin-tab="course" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">📚 नया कोर्स</button>
+        <button type="button" data-admin-tab="video" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">▶️ YouTube क्लास</button>
+        <button type="button" data-admin-tab="pdf" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">📄 PDF नोट्स</button>
+        <button type="button" data-admin-tab="notice" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">📢 सूचना</button>
+        <button type="button" data-admin-tab="students" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">👨‍🎓 छात्र (<span id="adminStudentCount">0</span>)</button>
+        <button type="button" data-admin-tab="payments" class="admin-tab-btn px-2.5 py-2 rounded-t-xl text-[11px] sm:text-xs font-bold text-slate-600">💳 पेमेंट (<span id="adminOrderCount">0</span>)</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1">
+        <!-- TAB 1: CLEAN TEST BUILDER (CSV + PDF + QUESTION IMAGE + AI EXPLANATION) -->
+        <form id="adminTestForm" class="admin-panel space-y-3 text-sm">
+          <div class="grid sm:grid-cols-3 gap-2">
+            <input id="atTitle" type="text" required placeholder="टेस्ट का नाम *" class="sm:col-span-2 w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <select id="atExam" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="BPSC TRE 4">BPSC TRE 4</option>
+              <option value="CTET July 2027">CTET July 2027</option>
+              <option value="बिहार पुलिस / दरोगा">बिहार पुलिस / दरोगा</option>
+              <option value="11th–12th गणित">11th–12th गणित</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <input id="atDuration" type="number" min="5" max="180" value="15" placeholder="समय (मिनट)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <input id="atFee" type="text" value="फ्री ऑनलाइन टेस्ट" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <button id="downloadCsvTplBtn" type="button" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs">📥 CSV टेम्पलेट</button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <select id="atFolder" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></select>
+            <div class="flex gap-1.5">
+              <input id="newTestFolderInput" type="text" placeholder="नया टेस्ट फ़ोल्डर (उदा. BPSC PYQ)" class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+              <button id="createTestFolderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#061539] text-yellow-300 font-bold text-xs shrink-0">+ फ़ोल्डर</button>
+            </div>
+          </div>
+
+          <!-- Bulk Upload: CSV or PDF -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="atPdfFile" class="text-xs font-extrabold text-[#061539]">1. बल्क अपलोड: CSV या PDF फाइल चुनें</label>
+              <button id="loadSampleMcqBtn" type="button" class="px-2.5 py-1 rounded-lg bg-yellow-100 hover:bg-yellow-200 text-[#061539] font-bold text-[11px] border border-yellow-300">डेमो प्रश्न भरें</button>
+            </div>
+            <input id="atPdfFile" type="file" accept=".csv,.pdf,.txt" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#061539] file:text-white" />
+            <input id="atPdfLink" type="url" placeholder="या Google Drive PDF लिंक (वैकल्पिक)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <textarea id="atRawQuestions" rows="2" placeholder="या प्रश्न टेक्स्ट/CSV पेस्ट करें..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"></textarea>
+          </div>
+
+          <!-- Single Question + Image Upload + AI Explanation -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold text-[#061539]">2. प्रश्न + इमेज + AI एक्सप्लेनेशन जोड़ें (<span id="draftQCount">0</span> जुड़े)</p>
+              <button id="aiExplainBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px]">✨ AI एक्सप्लेनेशन</button>
+            </div>
+            <input id="sqText" type="text" placeholder="प्रश्न लिखें (वैकल्पिक यदि CSV/PDF अपलोड कर रहे हैं)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <input id="sqImgFile" type="file" accept="image/*" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-600 file:text-white" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="sqOptA" type="text" placeholder="विकल्प A" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input id="sqOptB" type="text" placeholder="विकल्प B" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input id="sqOptC" type="text" placeholder="विकल्प C" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input id="sqOptD" type="text" placeholder="विकल्प D" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <div class="grid sm:grid-cols-3 gap-1.5">
+              <select id="sqAns" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                <option value="0">सही उत्तर: A</option>
+                <option value="1">सही उत्तर: B</option>
+                <option value="2">सही उत्तर: C</option>
+                <option value="3">सही उत्तर: D</option>
+              </select>
+              <input id="sqExp" type="text" placeholder="एक्सप्लेनेशन लिखें या ✨ AI दबाएँ" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <button id="addDraftQBtn" type="button" class="w-full bg-white hover:bg-slate-100 text-[#061539] border border-[#061539]/30 font-bold text-xs py-1.5 rounded-lg">+ इस प्रश्न को टेस्ट में जोड़ें</button>
+          </div>
+
+          <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-2.5 rounded-xl shadow-xs">⚡ पूरा टेस्ट सीरीज प्रकाशित करें</button>
+        </form>
+
+        <!-- TAB 2: COURSE BUILDER (WITH SUBJECTS, PRICING, MODE & ORIENTATION VIDEO) -->
+        <form id="adminCourseForm" class="admin-panel hidden space-y-3 text-sm">
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <input id="acTitle" type="text" required placeholder="कोर्स का नाम * (उदा. BPSC TRE 4 फाउंडेशन)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <select id="acStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="current">चल रहा है (Current)</option>
+              <option value="upcoming">आगामी नया बैच (Upcoming)</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            <input id="acFee" type="text" required placeholder="शुल्क * (उदा. ₹999)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <input id="acSchedule" type="text" required placeholder="समय / वैधता * (6 माह)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <select id="acMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="ऑफलाइन + ऑनलाइन">ऑफलाइन + ऑनलाइन</option>
+              <option value="केवल ऑनलाइन">केवल ऑनलाइन</option>
+              <option value="केवल ऑफलाइन">केवल ऑफलाइन</option>
+            </select>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-1.5">कोर्स में शामिल विषय चुनें (Subjects):</p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="EVS" checked class="hidden" />पर्यावरण (EVS)</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="विज्ञान" checked class="hidden" />विज्ञान</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="सामाजिक विज्ञान" checked class="hidden" />सामाजिक विज्ञान</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="गणित" class="hidden" />गणित</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="CDP" class="hidden" />बाल विकास (CDP)</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="संविधान" class="hidden" />संविधान</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="भूगोल" class="hidden" />भूगोल</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="इतिहास" class="hidden" />इतिहास</label>
+              <label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="checkbox" name="acSub" value="हिंदी/अंग्रेज़ी" class="hidden" />हिंदी/अंग्रेज़ी</label>
+            </div>
+          </div>
+          <input id="acOrientUrl" type="url" placeholder="ओरिएंटेशन YouTube वीडियो लिंक (वैकल्पिक)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold text-[#061539]">मल्टी-सब्जेक्ट मॉड्यूल (विषय + वीडियो + PDF)</p>
+              <button id="addSubModuleBtn" type="button" class="text-[11px] font-bold bg-[#061539] text-yellow-300 px-2.5 py-1 rounded-lg">+ विषय जोड़ें</button>
+            </div>
+            <div id="courseModulesWrap" class="space-y-1.5"></div>
+          </div>
+          <textarea id="acDesc" rows="2" required placeholder="कोर्स का संक्षिप्त विवरण और विशेषताएँ *" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+          <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-2.5 rounded-xl">कोर्स वेबसाइट और स्लाइडर में लॉन्च करें</button>
+        </form>
+
+        <!-- TAB 3: ADD YOUTUBE / ORIENTATION CLASS -->
+        <form id="adminVideoForm" class="admin-panel hidden space-y-3 text-sm">
+          <input id="avTitle" type="text" required placeholder="क्लास का शीर्षक * (उदा. CTET 2027 ओरिएंटेशन क्लास)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <select id="avSub" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="Orientation">🎯 ओरिएंटेशन क्लास (Orientation)</option>
+              <option value="EVS">पर्यावरण (EVS)</option>
+              <option value="Geography">भूगोल</option>
+              <option value="Maths">गणित</option>
+              <option value="Polity">संविधान</option>
+            </select>
+            <input id="avTeacher" type="text" value="Anand Arya" placeholder="शिक्षक का नाम" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <input id="avUrl" type="url" required placeholder="YouTube वीडियो लिंक * (https://youtu.be/...)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 rounded-xl">YouTube क्लास जोड़ें</button>
+        </form>
+
+        <form id="adminPdfForm" class="admin-panel hidden space-y-3 text-sm">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="apTitle" type="text" required placeholder="PDF नोट्स का शीर्षक *" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <select id="apType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="free">फ्री PDF</option>
+              <option value="paid">पेड PDF</option>
+              <option value="pyq">📜 PYQ पेपर (PDF)</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="apPrice" type="text" placeholder="कीमत (उदा. ₹49 या फ्री)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            <input id="apLink" type="url" placeholder="Google Drive PDF लिंक" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <select id="apFolder" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></select>
+            <div class="flex gap-1.5">
+              <input id="newPdfFolderInput" type="text" placeholder="नया PDF फ़ोल्डर बनाएं..." class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+              <button id="createPdfFolderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#061539] text-yellow-300 font-bold text-xs shrink-0">+ फ़ोल्डर</button>
+            </div>
+          </div>
+          <textarea id="apDesc" rows="2" required placeholder="संक्षिप्त विवरण *" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+          <button type="submit" class="w-full bg-[#061539] hover:bg-[#0f2b66] text-white font-bold py-2.5 rounded-xl">सिंगल PDF नोट्स जोड़ें</button>
+          <div class="pt-3 mt-3 border-t border-slate-200 space-y-2">
+            <p class="text-xs font-extrabold text-amber-800">🎁 या किताबों / नोट्स का कॉम्बो बंडल बनाएं:</p>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <input id="abTitle" type="text" placeholder="बंडल नाम (उदा. CTET ऑल-इन-वन बंडल)" class="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input id="abOffer" type="text" placeholder="ऑफर कीमत (₹149)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <input id="abItems" type="text" placeholder="शामिल किताबें (कॉमा से लिखें: EVS, CDP, SST, विज्ञान)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <button id="createBundleBtn" type="button" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs py-2 rounded-xl">🎁 नया बुक्स बंडल लॉन्च करें</button>
+          </div>
+        </form>
+
+        <form id="adminNoticeForm" class="admin-panel hidden space-y-3 text-sm">
+          <input id="anTitle" type="text" required placeholder="सूचना का शीर्षक *" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <div class="grid grid-cols-2 gap-3">
+            <select id="anCat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="test">टेस्ट सीरीज</option>
+              <option value="batch">नया बैच</option>
+              <option value="general">सामान्य सूचना</option>
+            </select>
+            <input id="anDate" type="text" required value="आज" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <textarea id="anDesc" rows="3" required placeholder="सूचना का विवरण *" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl">सूचना प्रकाशित करें</button>
+        </form>
+
+        <div id="adminStudentsPanel" class="admin-panel hidden space-y-3 text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-[#061539] text-xs sm:text-sm">रजिस्टर्ड छात्र डेटा (मोबाइल / ईमेल / लक्ष्य)</p>
+            <button id="exportStudentsCsvBtn" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Excel / CSV डाउनलोड
+            </button>
+          </div>
+          <div id="adminStudentsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+
+        <!-- TAB 7: PAYMENT GATEWAY SETTINGS & ORDERS -->
+        <div id="adminPaymentsPanel" class="admin-panel hidden space-y-4 text-sm">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 space-y-1">
+            <p class="font-extrabold">🏦 प्राइमरी सेटलमेंट अकाउंट: SBI (सुरक्षित रूप से गेटवे से लिंक)</p>
+            <p class="text-[11px]">बैंक सुरक्षा के लिए खाता संख्या व CIF कोड सार्वजनिक कोड में नहीं डाले गए हैं। Razorpay / Cashfree KYC में अपना SBI खाता जोड़ें या नीचे अपनी SBI-लिंक्ड UPI ID सेव करें।</p>
+          </div>
+          <form id="adminUpiForm" class="flex flex-wrap gap-2">
+            <input id="adminUpiInput" type="text" placeholder="अपनी SBI UPI ID डालें (उदा. yourname@oksbi)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <button type="submit" class="bg-[#061539] hover:bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-xl">UPI सेव करें</button>
+          </form>
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-[#061539]">प्राप्त पेमेंट ऑर्डर एवं UTR सूची:</p>
+            <div id="adminOrdersList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT LOGIN & PROFILE DATA COLLECTION MODAL -->
+  <div id="studentAuthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <img src="./icon_logo.jpg" alt="Logo" class="w-9 h-9 rounded-lg object-cover ring-1 ring-yellow-400" />
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight">छात्र लॉगिन एवं प्रोफाइल</h3>
+            <p class="text-[11px] text-yellow-300">Passion Education • भागलपुर</p>
+          </div>
+        </div>
+        <button id="closeStudentAuthModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="studentAuthForm" class="p-5 space-y-3.5 overflow-y-auto text-sm">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label for="stName" class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
+            <input id="stName" type="text" required placeholder="अपना नाम लिखें" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label for="stAge" class="block text-xs font-bold text-slate-700 mb-1">उम्र *</label>
+            <input id="stAge" type="number" min="10" max="65" required placeholder="22" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div>
+          <label for="stMobile" class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (WhatsApp)</label>
+          <input id="stMobile" type="tel" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label for="stEmail" class="block text-xs font-bold text-slate-700 mb-1">ईमेल आईडी (Email ID)</label>
+          <input id="stEmail" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <p class="text-[11px] text-slate-500 mt-0.5">मोबाइल नंबर या ईमेल आईडी में से कम से कम एक अनिवार्य है।</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">आप किस परीक्षा की तैयारी कर रहे हैं? *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer border border-slate-300 rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white">
+              <input type="radio" name="stExam" value="CTET" checked class="accent-yellow-400" />
+              <span class="text-xs font-bold">CTET</span>
+            </label>
+            <label class="cursor-pointer border border-slate-300 rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white">
+              <input type="radio" name="stExam" value="BPSC TRE 4" class="accent-yellow-400" />
+              <span class="text-xs font-bold">BPSC TRE 4</span>
+            </label>
+            <label class="cursor-pointer border border-slate-300 rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white">
+              <input type="radio" name="stExam" value="CTET + BPSC दोनों" class="accent-yellow-400" />
+              <span class="text-xs font-bold">CTET + BPSC</span>
+            </label>
+            <label class="cursor-pointer border border-slate-300 rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white">
+              <input type="radio" name="stExam" value="बिहार पुलिस / दरोगा" class="accent-yellow-400" />
+              <span class="text-xs font-bold">बिहार पुलिस / दरोगा</span>
+            </label>
+          </div>
+        </div>
+        <p id="stAuthError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2"></p>
+        <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-3 rounded-xl transition">प्रोफाइल सेव करें और प्रवेश करें →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAID NOTES / UPI MODAL -->
+  <div id="noteModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 bg-[#061539] text-white">
+        <h3 id="noteModalTitle" class="font-bold text-sm sm:text-base truncate">PDF नोट्स</h3>
+        <button id="closeNoteModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="noteModalBody" class="p-5 space-y-4 text-sm text-slate-700"></div>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL MODAL -->
+  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 bg-[#061539] text-white">
+        <h3 class="font-bold text-sm sm:text-base">📲 मोबाइल में इंस्टॉल करें (PWA)</h3>
+        <button id="closePwaModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-sm text-slate-700">
+        <p>बिना Play Store के इस वेबसाइट को अपने मोबाइल की होम स्क्रीन पर ऐप की तरह इंस्टॉल करें:</p>
+        <ol class="list-decimal list-inside space-y-1.5 text-slate-600 text-xs sm:text-sm">
+          <li><strong>Android (Chrome):</strong> ऊपर 3 डॉट्स (⋮) → <strong>"Install app" / "Add to Home screen"</strong>।</li>
+          <li><strong>iPhone (Safari):</strong> नीचे Share बटन → <strong>"Add to Home Screen"</strong>।</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO-FIRST SUCCESS STORY / FEEDBACK MODAL (FROM HOME PAGE) -->
+  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base">🏆 अपनी सक्सेस स्टोरी लिखें</h3>
+          <p class="text-[11px] text-yellow-300">पहले अपनी फोटो डालें, फिर अपना अनुभव लिखें</p>
+        </div>
+        <button id="closeStoryModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="storyModalForm" class="p-5 space-y-3.5 overflow-y-auto text-sm">
+        <div class="flex items-center gap-3.5 bg-amber-50 border border-dashed border-amber-400 rounded-2xl p-3">
+          <div id="smPhotoPreview" class="w-16 h-16 rounded-full bg-[#061539] text-yellow-400 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-yellow-400">
+            <i data-lucide="camera" class="w-6 h-6"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <label for="smPhoto" class="block text-xs font-extrabold text-[#061539] mb-1">स्टेप 1: अपनी फोटो अपलोड करें *</label>
+            <input id="smPhoto" type="file" accept="image/*" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#061539] file:text-white cursor-pointer" />
+          </div>
+        </div>
+        <div>
+          <label for="smName" class="block text-xs font-bold text-slate-700 mb-1">स्टेप 2: आपका नाम *</label>
+          <input id="smName" type="text" required placeholder="अपना पूरा नाम लिखें" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="smBatch" class="block text-xs font-bold text-slate-700 mb-1">सफलता / बैच</label>
+            <select id="smBatch" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="CTET उत्तीर्ण / बैच">CTET उत्तीर्ण / बैच</option>
+              <option value="BPSC TRE चयनित / बैच">BPSC TRE चयनित / बैच</option>
+              <option value="बिहार पुलिस / दरोगा">बिहार पुलिस / दरोगा</option>
+              <option value="11th–12th गणित">11th–12th गणित</option>
+            </select>
+          </div>
+          <div>
+            <label for="smRating" class="block text-xs font-bold text-slate-700 mb-1">रेटिंग</label>
+            <select id="smRating" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+              <option value="4">⭐⭐⭐⭐ (4/5)</option>
+              <option value="3">⭐⭐⭐ (3/5)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="smMessage" class="block text-xs font-bold text-slate-700 mb-1">स्टेप 3: आपकी सक्सेस स्टोरी / मन की बात *</label>
+          <textarea id="smMessage" rows="3" required placeholder="सर ने आपको कैसा पढ़ाया और आपकी तैयारी का अनुभव कैसा रहा..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-3 rounded-xl transition shadow">होम पेज पर प्रकाशित करें →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING AI DOUBT SOLVER CHATBOT BUTTON -->
+  <button id="openAiChatBtn" type="button" aria-label="AI डाउट असिस्टेंट" class="fixed bottom-20 right-4 z-40 bg-gradient-to-r from-[#061539] to-indigo-700 hover:from-indigo-700 hover:to-[#061539] text-white px-4 py-2.5 rounded-full shadow-xl border border-yellow-400/60 flex items-center gap-2 text-xs font-extrabold transition">
+    <span>🤖</span>
+    <span>AI सहायक</span>
+  </button>
+
+  <!-- AI DOUBT SOLVER CHATBOT MODAL (WITH WHATSAPP ESCALATION) -->
+  <div id="aiChatModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full h-[80vh] sm:h-[540px] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#061539] text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-yellow-400 text-[#061539] flex items-center justify-center font-extrabold text-lg">🤖</span>
+          <div>
+            <h3 class="font-extrabold text-sm leading-tight">Passion Education AI सहायक</h3>
+            <p class="text-[11px] text-emerald-300">● तुरंत उत्तर + सीधा WhatsApp सपोर्ट</p>
+          </div>
+        </div>
+        <button id="closeAiChatModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 text-xs sm:text-sm"></div>
+      <form id="aiChatForm" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <input id="aiChatInput" type="text" required placeholder="अपना सवाल पूछें (जैसे: CTET बैच, चिपको आंदोलन...)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#061539]" />
+        <button type="submit" class="bg-[#061539] hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs">भेजें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SECURE PAYMENT GATEWAY CHECKOUT MODAL (UPI + RAZORPAY + UTR VERIFICATION) -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <p class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">🔒 100% सुरक्षित पेमेंट गेटवे</p>
+          <h3 id="ckItemTitle" class="font-extrabold text-sm sm:text-base truncate max-w-[260px]">कोर्स / PDF चेकआउट</h3>
+        </div>
+        <button id="closeCheckoutModal" type="button" class="p-1 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-slate-500">कुल देय राशि (Total Amount)</p>
+            <p id="ckAmountDisplay" class="text-2xl font-extrabold text-[#061539]">₹400</p>
+          </div>
+          <div class="text-right">
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">SBI Primary Settlement</span>
+            <p class="text-[10px] text-slate-500 mt-1">Passion Education Bhagalpur</p>
+          </div>
+        </div>
+
+        <!-- Payment Method 1: UPI Apps -->
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-[#061539] text-xs sm:text-sm">1. UPI से तुरंत पेमेंट करें (PhonePe / GPay / Paytm)</p>
+          </div>
+          <p class="text-xs text-slate-600">UPI ID: <strong id="ckUpiDisplay" class="text-[#061539]">एडमिन पैनल में UPI ID सेट करें</strong></p>
+          <a id="ckUpiIntentBtn" href="#" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition">📲 UPI ऐप खोलकर पेमेंट करें</a>
+        </div>
+
+        <!-- UTR Confirmation Form -->
+        <form id="ckUtrForm" class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+          <p class="font-extrabold text-[#061539] text-xs">2. पेमेंट के बाद 12-अंकीय UTR / Transaction ID डालें:</p>
+          <input id="ckUtrInput" type="text" required minlength="6" placeholder="उदा. 436128901234 (UTR नंबर)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold text-xs py-2.5 rounded-xl transition">✓ पेमेंट कन्फर्म करें और एक्सेस पाएँ</button>
+        </form>
+
+        <!-- Payment Method 2: Razorpay Info -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+          <span>💳 कार्ड / नेटबैंकिंग (Razorpay Gateway)</span>
+          <a id="ckWaFallback" href="https://wa.me/918651087563" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline shrink-0">WhatsApp सहायता →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-20 right-4 z-50 bg-[#061539] text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold border border-yellow-400/50"></div>
+
+  <script>
+    const NCERT_OFFICIAL_URL = 'https://ncert.nic.in/textbook.php';
+
+    const DEFAULT_COURSES = [
+      {
+        id: 'c1', status: 'current', statusLabel: 'चल रहा है',
+        title: 'BPSC TRE 4 टेस्ट सीरीज (Class 1 to 5)', fee: '₹400 / माह',
+        schedule: '22 दिसंबर 2026 से • दोपहर 2:30 बजे',
+        desc: 'नवीनतम BPSC पैटर्न पर आधारित संपूर्ण टेस्ट सीरीज, OMR अभ्यास और विस्तृत डिस्कशन। स्थान: शीतला मंदिर, लाल कोठी, भागलपुर।',
+        poster: './bpsc_tre4_square.jpg',
+        tags: ['BPSC TRE 4', 'Class 1–5', 'टेस्ट सीरीज'], curriculum: [{ subject: '📁 सामान्य अध्ययन (GS) + संविधान', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 भूगोल एवं पर्यावरण (EVS)', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 गणित एवं रीजनिंग (Hasan Sir)', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 BPSC TRE PYQ हल प्रश्न-पत्र', videoUrl: '', pdfUrl: '' }]
+      },
+      {
+        id: 'c2', status: 'upcoming', statusLabel: 'नया बैच',
+        title: 'CTET JULY 2027 — न्यू फाउंडेशन बैच', fee: 'एडमिशन ओपन',
+        schedule: '2 फरवरी 2027 से प्रारंभ',
+        desc: 'पेपर-1 एवं पेपर-2 की संपूर्ण तैयारी — NCERT EVS, विज्ञान, SST, CDP और गणित बेस्ट फैकल्टी के साथ।',
+        poster: './ctet_2027_dark.jpg',
+        tags: ['CTET 2027', 'Paper 1 & 2', 'ऑफलाइन + ऑनलाइन'], curriculum: [{ subject: '📁 बाल विकास एवं शिक्षाशास्त्र (CDP)', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 NCERT पर्यावरण (EVS 3–5)', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 NCERT विज्ञान व SST (6–8)', videoUrl: 'https://www.youtube.com/@passionedu_bgp', pdfUrl: '' }, { subject: '📁 CTET PYQ (2021–2025)', videoUrl: '', pdfUrl: '' }]
+      },
+      {
+        id: 'c3', status: 'current', statusLabel: 'चल रहा है',
+        title: '11th & 12th Mathematics (Hasan Mathematics)', fee: 'ऑफिस में संपर्क करें',
+        schedule: 'नियमित ऑफलाइन बैच • भागलपुर',
+        desc: 'कक्षा 11वीं व 12वीं गणित की संपूर्ण बोर्ड + फाउंडेशन तैयारी Hasan Sir के मार्गदर्शन में।',
+        poster: './hero_banner.jpg',
+        tags: ['11th–12th', 'Mathematics', 'Hasan Sir']
+      },
+      {
+        id: 'c4', status: 'current', statusLabel: 'चल रहा है',
+        title: 'बिहार पुलिस एवं बिहार दरोगा स्पेशल बैच', fee: 'ऑफिस में संपर्क करें',
+        schedule: 'लाल कोठी एवं नवगछिया शाखा',
+        desc: 'GK/GS, संविधान, भूगोल, विज्ञान एवं गणित की पूर्ण तैयारी और नियमित प्रैक्टिस सेट।',
+        poster: './bpsc_tre4_vertical.jpg',
+        tags: ['बिहार पुलिस', 'बिहार दरोगा', 'BSSC / SSC']
+      }
+    ];
+
+    const DEFAULT_NOTICES = [
+      { id: 'n1', category: 'test', badge: 'टेस्ट सीरीज', date: '22 दिसंबर 2026 से', title: 'BPSC TRE 4 टेस्ट सीरीज (Class 1 to 5) प्रारंभ', desc: 'प्रतिदिन दोपहर 2:30 बजे • शुल्क ₹400/माह • शीतला मंदिर, लाल कोठी, भागलपुर।', pinned: true },
+      { id: 'n2', category: 'batch', badge: 'नया बैच', date: '2 फरवरी 2027 से', title: 'CTET JULY 2027 — नया बैच जल्द शुरू', desc: 'बेस्ट फैकल्टी के साथ नया बैच 2 फरवरी 2027 से प्रारंभ। एडमिशन के लिए 6202549337 पर संपर्क करें।', pinned: true },
+      { id: 'n3', category: 'general', badge: 'ऑनलाइन', date: 'निरंतर उपलब्ध', title: 'NCERT नोट्स व ऑनलाइन बैच हेल्पलाइन', desc: 'ऑनलाइन बैच व PDF नोट्स के लिए 8651087563 पर WhatsApp करें।', pinned: false }
+    ];
+
+    const DEFAULT_TESTS = [
+      {
+        id: 't1', mode: 'online', exam: 'BPSC TRE 4', folder: 'BPSC TRE 4 टेस्ट सीरीज',
+        title: 'BPSC TRE 4 — सामान्य अध्ययन एवं पर्यावरण डेमो टेस्ट',
+        fee: 'फ्री ऑनलाइन टेस्ट', durationMin: 10, pdfUrl: '',
+        questions: [
+          { q: 'भारत में "चिपको आंदोलन" का नेतृत्व किसने किया था?', options: ['सुंदरलाल बहुगुणा', 'मेधा पाटकर', 'सलीम अली', 'राजेंद्र सिंह'], answer: 0, explanation: '1973 में उत्तराखंड के चमोली जिले में वनों की कटाई रोकने हेतु सुंदरलाल बहुगुणा ने चिपको आंदोलन का नेतृत्व किया था।' },
+          { q: 'भारतीय संविधान सभा की प्रथम बैठक कब हुई थी?', options: ['15 अगस्त 1947', '9 दिसंबर 1946', '26 नवंबर 1949', '26 जनवरी 1950'], answer: 1 },
+          { q: 'बिहार का शोक किस नदी को कहा जाता है?', options: ['गंगा', 'सोन', 'कोसी', 'गंडक'], answer: 2 },
+          { q: 'NCERT के अनुसार पर्यावरण अध्ययन (EVS) में कुल कितनी मुख्य थीम हैं?', options: ['4', '5', '6', '8'], answer: 2 },
+          { q: 'वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन सी है?', options: ['ऑक्सीजन', 'नाइट्रोजन', 'कार्बन डाइऑक्साइड', 'आर्गन'], answer: 1 }
+        ]
+      },
+      { id: 't2', mode: 'pdf', exam: 'BPSC TRE 4', folder: 'BPSC TRE 4 टेस्ट सीरीज', title: 'BPSC TRE 4 फुल लेंथ टेस्ट सीरीज (150 प्रश्न + OMR PDF)', fee: '₹400 / माह', durationMin: 150, pdfUrl: '', questions: [] },
+      { id: 't3', mode: 'pdf', exam: 'CTET July 2027', folder: 'CTET मॉक टेस्ट', title: 'CTET पेपर-1 एवं पेपर-2 मॉडल प्रैक्टिस सेट (PDF)', fee: 'फ्री डेमो सैंपल', durationMin: 150, pdfUrl: '', questions: [] },
+      { id: 't4', mode: 'pyq', exam: 'BPSC TRE PYQ', folder: 'PYQ पिछले वर्षों के पेपर', title: 'BPSC TRE 1.0, 2.0 एवं 3.0 PYQ टेस्ट (Class 1–5)', fee: 'फ्री PYQ टेस्ट', durationMin: 15, pdfUrl: '', questions: [
+        { q: 'BPSC TRE PYQ: बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?', options: ['वीर कुँवर सिंह', 'नाना साहेब', 'तात्या टोपे', 'रानी लक्ष्मीबाई'], answer: 0, explanation: 'जगदीशपुर (आरा) के बाबू वीर कुँवर सिंह ने बिहार में 1857 के स्वतंत्रता संग्राम का नेतृत्व किया था।' },
+        { q: 'BPSC TRE PYQ: भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता का अंत करता है?', options: ['अनुच्छेद 14', 'अनुच्छेद 15', 'अनुच्छेद 17', 'अनुच्छेद 21'], answer: 2, explanation: 'अनुच्छेद 17 के अंतर्गत अस्पृश्यता (छुआछूत) का उन्मूलन किया गया है।' },
+        { q: 'CTET PYQ: निम्नलिखित में से कौन सा पर्यावरण अध्ययन (EVS) का एक प्रमुख विषय (Theme) है?', options: ['सौरमंडल', 'भोजन (Food)', 'मौसम', 'ऊर्जा'], answer: 1, explanation: 'NCERT के अनुसार EVS के 6 मुख्य थीम हैं: परिवार एवं मित्र, भोजन, पानी, आवास, यात्रा और चीजें जो हम बनाते हैं।' }
+      ] }
+    ];
+
+    const DEFAULT_NOTES = [
+      { id: 'pdf1', type: 'free', priceLabel: 'फ्री सैंपल', title: 'NCERT पर्यावरण एवं पारिस्थितिकी (EVS Class 3–5)', meta: 'प्रिंट-रेडी A4 • Notes by Anand Arya', desc: 'CTET पेपर-1 एवं BPSC TRE के लिए संक्षिप्त NCERT सारांश।', pdfUrl: '' },
+      { id: 'pdf2', type: 'paid', priceLabel: 'पेड PDF', title: 'भारतीय संवैधानिक इतिहास (1600–1947) व संविधान निर्माण', meta: 'कंप्लीट प्रिंट-रेडी PDF', desc: 'BPSC TRE 4, बिहार दरोगा व बिहार पुलिस के लिए संपूर्ण संविधान नोट्स।', pdfUrl: '' },
+      { id: 'pdf3', type: 'paid', priceLabel: 'पेड PDF', title: 'भूगोल (Geography with Anand Arya) + 122 MCQ सेट', meta: 'थ्योरी + 5-विकल्प BPSC प्रश्न', desc: 'भारत की मिट्टियाँ एवं प्रमुख भूगोल अध्याय, उत्तर कुंजी सहित।', pdfUrl: '' },
+      { id: 'pdf4', type: 'paid', priceLabel: 'पेड PDF', title: 'रसायन विज्ञान (Chemistry) हस्तलिखित प्रिंट-रेडी नोट्स', meta: '36 पेज क्लीन स्कैन A4 PDF', desc: 'आसान भाषा में तैयार हस्तलिखित रसायन विज्ञान नोट्स।', pdfUrl: '' },
+      { id: 'pdf5', type: 'free', folder: 'NCERT नोट्स', priceLabel: 'फ्री सैंपल', title: 'बाल विकास एवं शिक्षाशास्त्र (CDP) प्रमुख बिंदु', meta: 'CTET स्पेशल सैंपल PDF', desc: 'CTET के लिए महत्वपूर्ण सिद्धांत और अभ्यास प्रश्न।', pdfUrl: '' },
+      { id: 'pdf6', type: 'pyq', folder: 'PYQ पेपर संग्रह', priceLabel: 'फ्री PYQ PDF', title: 'BPSC TRE 1.0, 2.0 व 3.0 हल प्रश्न-पत्र (Class 1–5 PYQ)', meta: 'आधिकारिक उत्तर कुंजी सहित • Passion Education', desc: 'पिछले सभी BPSC शिक्षक भर्ती परीक्षाओं के प्रश्न-पत्र व व्याख्या सहित PDF।', pdfUrl: '' },
+      { id: 'pdf7', type: 'pyq', folder: 'PYQ पेपर संग्रह', priceLabel: 'फ्री PYQ PDF', title: 'CTET पेपर-1 एवं पेपर-2 पिछले 5 वर्षों के PYQ (2021–2025)', meta: 'EVS, विज्ञान, SST व CDP • हिंदी माध्यम', desc: 'CTET में बार-बार पूछे जाने वाले पिछले वर्षों के सभी प्रश्नों का संकलन।', pdfUrl: '' }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      { id: 'v0', subject: 'Orientation', title: '🎯 CTET July 2027 & BPSC TRE 4 — संपूर्ण रणनीति एवं ओरिएंटेशन क्लास', teacher: 'Anand Arya & Hasan Sir', url: 'https://www.youtube.com/@passionedu_bgp' },
+      { id: 'v1', subject: 'EVS', title: 'NCERT पर्यावरण अध्ययन (कक्षा 3–5) मैराथन रिवीजन', teacher: 'Anand Arya', url: 'https://www.youtube.com/@passionedu_bgp' },
+      { id: 'v2', subject: 'Geography', title: 'भूगोल (भारत की मिट्टियाँ एवं प्रमुख प्रश्न) — BPSC TRE 4', teacher: 'Anand Arya', url: 'https://www.youtube.com/@passionedu_bgp' },
+      { id: 'v3', subject: 'Maths', title: 'गणित शॉर्ट ट्रिक्स एवं 11th–12th कॉन्सेप्ट क्लास', teacher: 'Hasan Sir', url: 'https://www.youtube.com/@passionedu_bgp' },
+      { id: 'v4', subject: 'Polity', title: 'भारतीय संवैधानिक इतिहास (1600–1947) व संविधान निर्माण', teacher: 'Anand Arya', url: 'https://www.youtube.com/@passionedu_bgp' }
+    ];
+
+    const NCERT_BOOKS = [
+      { cls: 1, subject: 'EVS', title: 'कक्षा 1 — प्रारंभिक पर्यावरण एवं परिवेश समझ (NEP आधार)', tag: 'CTET आधारभूत' },
+      { cls: 2, subject: 'EVS', title: 'कक्षा 2 — प्रारंभिक पर्यावरण एवं परिवेश समझ (NEP आधार)', tag: 'CTET आधारभूत' },
+      { cls: 3, subject: 'EVS', title: 'कक्षा 3 — पर्यावरण अध्ययन (आसपास)', tag: '⭐ CTET पेपर-1 अनिवार्य' },
+      { cls: 4, subject: 'EVS', title: 'कक्षा 4 — पर्यावरण अध्ययन (आसपास)', tag: '⭐ CTET पेपर-1 अनिवार्य' },
+      { cls: 5, subject: 'EVS', title: 'कक्षा 5 — पर्यावरण अध्ययन (आसपास)', tag: '⭐ CTET पेपर-1 अनिवार्य' },
+      { cls: 6, subject: 'Science', title: 'कक्षा 6 — विज्ञान (NCERT Science)', tag: '⭐ CTET पेपर-2 व BPSC' },
+      { cls: 6, subject: 'SST', title: 'कक्षा 6 — इतिहास (हमारे अतीत-1), भूगोल (पृथ्वी हमारा आवास) व नागरिक शास्त्र', tag: '⭐ CTET SST व BPSC' },
+      { cls: 7, subject: 'Science', title: 'कक्षा 7 — विज्ञान (NCERT Science)', tag: '⭐ CTET पेपर-2 व BPSC' },
+      { cls: 7, subject: 'SST', title: 'कक्षा 7 — इतिहास (हमारे अतीत-2), भूगोल (हमारा पर्यावरण) व नागरिक शास्त्र', tag: '⭐ CTET SST व BPSC' },
+      { cls: 8, subject: 'Science', title: 'कक्षा 8 — विज्ञान (NCERT Science)', tag: '⭐ CTET पेपर-2 व BPSC' },
+      { cls: 8, subject: 'SST', title: 'कक्षा 8 — इतिहास (हमारे अतीत-3), भूगोल (संसाधन एवं विकास) व नागरिक शास्त्र', tag: '⭐ CTET SST व BPSC' },
+      { cls: 9, subject: 'Science', title: 'कक्षा 9 — विज्ञान (NCERT Class 9 Science)', tag: 'BPSC TRE व दरोगा' },
+      { cls: 9, subject: 'SST', title: 'कक्षा 9 — इतिहास, भूगोल (समकालीन भारत-1), लोकतांत्रिक राजनीति व अर्थशास्त्र', tag: 'BPSC TRE SST' },
+      { cls: 10, subject: 'Science', title: 'कक्षा 10 — विज्ञान (NCERT Class 10 Science)', tag: 'BPSC TRE अनिवार्य' },
+      { cls: 10, subject: 'SST', title: 'कक्षा 10 — इतिहास, भूगोल (समकालीन भारत-2), राजनीति विज्ञान व अर्थशास्त्र', tag: 'BPSC TRE अनिवार्य' },
+      { cls: 11, subject: 'Science', title: 'कक्षा 11 — भौतिकी, रसायन विज्ञान व जीव विज्ञान (भाग 1 व 2)', tag: 'BPSC 11–12 Science' },
+      { cls: 11, subject: 'SST', title: 'कक्षा 11 — भारतीय संविधान, भौतिक भूगोल, इतिहास व अर्थशास्त्र', tag: '⭐ BPSC व दरोगा' },
+      { cls: 12, subject: 'Science', title: 'कक्षा 12 — भौतिकी, रसायन विज्ञान व जीव विज्ञान (भाग 1 व 2)', tag: 'BPSC 11–12 Science' },
+      { cls: 12, subject: 'SST', title: 'कक्षा 12 — भारतीय इतिहास (भाग 1–3), मानव भूगोल, राजनीति विज्ञान व अर्थशास्त्र', tag: '⭐ BPSC 11–12 SST' }
+    ];
+
+    const DEFAULT_BUNDLES = [
+      {
+        id: 'b1',
+        title: 'CTET पेपर-1 + पेपर-2 संपूर्ण NCERT नोट्स बंडल',
+        originalPrice: '₹299',
+        offerPrice: '₹149',
+        items: ['EVS (कक्षा 3–5)', 'विज्ञान (6–8)', 'सामाजिक विज्ञान (6–8)', 'CDP नोट्स', '5 मॉडल सेट + OMR'],
+        desc: 'Notes by Anand Arya — सभी विषय एक ही कॉम्बो पैक में प्रिंट-रेडी PDF रूप में।'
+      },
+      {
+        id: 'b2',
+        title: 'BPSC TRE 4 महा-कॉम्बो पैक (GS + भूगोल + संविधान + टेस्ट)',
+        originalPrice: '₹399',
+        offerPrice: '₹199',
+        items: ['संवैधानिक इतिहास (1600–1947)', 'Geography 122 MCQ', 'रसायन विज्ञान नोट्स', '150-प्रश्न टेस्ट सेट'],
+        desc: 'BPSC TRE 4, बिहार पुलिस और दरोगा के लिए कंप्लीट स्टडी मटेरियल बंडल।'
+      }
+    ];
+
+    // --- STATE ---
+    let courses = [], bundles = [], orders = [], merchantUpi = '', activeCheckout = null, draftQuestions = [], videos = [], notices = [], tests = [], notes = [], feedbacks = [], students = [], enrolledIds = [];
+    let currentLang = 'hi';
+    let currentStudent = null;
+    let activeView = 'home';
+    let activeCourseFilter = 'all', activeTestFilter = 'all', activeNotesFilter = 'all', activeVideoFilter = 'all';
+    let testFolders = ['BPSC TRE 4 टेस्ट सीरीज', 'CTET मॉक टेस्ट', 'PYQ पिछले वर्षों के पेपर', 'बिहार पुलिस / दरोगा'];
+    let pdfFolders = ['NCERT नोट्स', 'PYQ पेपर संग्रह', 'प्रैक्टिस सेट & OMR'];
+    let activeTestFolder = 'all', activePdfFolder = 'all';
+    let activeNcertClass = 'all', activeNcertSubject = 'all';
+    let deferredInstallPrompt = null;
+    let currentTest = null, currentQIdx = 0, userAnswers = {}, testSubmitted = false, timerInterval = null, timeLeftSec = 0;
+
+    function loadState() {
+      try {
+        courses = JSON.parse(localStorage.getItem('pe_courses_v4')) || [...DEFAULT_COURSES];
+        bundles = JSON.parse(localStorage.getItem('pe_bundles_v5')) || [...DEFAULT_BUNDLES];
+        orders = JSON.parse(localStorage.getItem('pe_orders_v6')) || [];
+        merchantUpi = localStorage.getItem('pe_upi_v6') || '';
+        testFolders = JSON.parse(localStorage.getItem('pe_tfolders_v7')) || testFolders;
+        pdfFolders = JSON.parse(localStorage.getItem('pe_pfolders_v7')) || pdfFolders;
+        videos = JSON.parse(localStorage.getItem('pe_videos_v4')) || [...DEFAULT_VIDEOS];
+        currentLang = localStorage.getItem('pe_lang_v4') || 'hi';
+        notices = JSON.parse(localStorage.getItem('pe_notices_v3')) || [...DEFAULT_NOTICES];
+        tests = JSON.parse(localStorage.getItem('pe_tests_v3')) || [...DEFAULT_TESTS];
+        notes = JSON.parse(localStorage.getItem('pe_notes_v3')) || [...DEFAULT_NOTES];
+        feedbacks = JSON.parse(localStorage.getItem('pe_feedbacks_v3')) || [];
+        students = JSON.parse(localStorage.getItem('pe_students_v3')) || [];
+        enrolledIds = JSON.parse(localStorage.getItem('pe_enrolled_v3')) || ['c1'];
+        currentStudent = JSON.parse(localStorage.getItem('pe_current_student_v3')) || null;
+      } catch (e) {
+        courses = [...DEFAULT_COURSES]; bundles = [...DEFAULT_BUNDLES]; videos = [...DEFAULT_VIDEOS]; notices = [...DEFAULT_NOTICES]; tests = [...DEFAULT_TESTS]; notes = [...DEFAULT_NOTES];
+        feedbacks = []; students = []; enrolledIds = ['c1']; currentStudent = null;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('pe_courses_v4', JSON.stringify(courses));
+        localStorage.setItem('pe_bundles_v5', JSON.stringify(bundles));
+        localStorage.setItem('pe_orders_v6', JSON.stringify(orders));
+        localStorage.setItem('pe_upi_v6', merchantUpi);
+        localStorage.setItem('pe_tfolders_v7', JSON.stringify(testFolders));
+        localStorage.setItem('pe_pfolders_v7', JSON.stringify(pdfFolders));
+        localStorage.setItem('pe_videos_v4', JSON.stringify(videos));
+        localStorage.setItem('pe_lang_v4', currentLang);
+        localStorage.setItem('pe_notices_v3', JSON.stringify(notices));
+        localStorage.setItem('pe_tests_v3', JSON.stringify(tests));
+        localStorage.setItem('pe_notes_v3', JSON.stringify(notes));
+        localStorage.setItem('pe_feedbacks_v3', JSON.stringify(feedbacks));
+        localStorage.setItem('pe_students_v3', JSON.stringify(students));
+        localStorage.setItem('pe_enrolled_v3', JSON.stringify(enrolledIds));
+        if (currentStudent) localStorage.setItem('pe_current_student_v3', JSON.stringify(currentStudent));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    // --- VIEW ROUTER ---
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
+        const isAct = btn.getAttribute('data-view-target') === viewName;
+        btn.className = isAct
+          ? 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#061539] font-extrabold text-[11px] border-t-2 border-[#061539]'
+          : 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[11px] border-t-2 border-transparent';
+      });
+      document.getElementById('sideDrawerOverlay').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- HOME CAROUSEL (SWIPEABLE COURSES) ---
+    function renderCarousel() {
+      const wrap = document.getElementById('courseCarousel');
+      wrap.innerHTML = courses.map(c => `
+        <button type="button" data-course-id="${c.id}" class="carousel-card slide-item shrink-0 w-[84%] sm:w-[46%] lg:w-[36%] bg-[#061539] rounded-2xl overflow-hidden shadow-md text-left border border-slate-200 group">
+          <div class="relative aspect-[16/10] bg-[#061539] overflow-hidden">
+            <img src="${c.poster}" alt="${escapeHtml(c.title)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${c.status === 'current' ? 'bg-emerald-500 text-white' : 'bg-yellow-400 text-[#061539]'}">${escapeHtml(c.statusLabel)}</span>
+          </div>
+          <div class="p-3 bg-white">
+            <p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${escapeHtml(c.title)}</p>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-[11px] font-bold text-red-600">${escapeHtml(c.fee)}</span>
+              <span class="text-[11px] font-bold text-[#061539]">कोर्स खोलें →</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('.carousel-card').forEach(card => {
+        card.addEventListener('click', () => openCourseDetail(card.getAttribute('data-course-id')));
+      });
+    }
+
+    function openCourseDetail(id) {
+      const c = courses.find(x => x.id === id);
+      if (!c) return;
+      const isEnrolled = enrolledIds.includes(c.id);
+      document.getElementById('cdTitle').textContent = c.title;
+      document.getElementById('cdBody').innerHTML = `
+        <div class="bg-[#061539] rounded-xl overflow-hidden flex justify-center">
+          <img src="${c.poster}" alt="${escapeHtml(c.title)}" class="max-h-64 w-auto object-contain" />
+        </div>
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5">${c.tags.map(t => `<span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${escapeHtml(t)}</span>`).join('')}</div>
+          <p class="text-xs font-bold text-red-600">📅 ${escapeHtml(c.schedule)} &nbsp;|&nbsp; शुल्क: ${escapeHtml(c.fee)}</p>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(c.desc)}</p>
+          ${(c.curriculum && c.curriculum.length) ? `
+            <div class="pt-2 space-y-1.5">
+              <p class="text-xs font-extrabold text-[#061539]">📚 कोर्स के सभी विषय व मॉड्यूल (${c.curriculum.length}):</p>
+              ${c.curriculum.map((m, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-[#061539]">${idx+1}. ${escapeHtml(m.subject)}</span>
+                  <div class="flex gap-1.5">
+                    ${m.videoUrl ? `<a href="${escapeHtml(m.videoUrl)}" target="_blank" rel="noopener noreferrer" class="bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded">▶ वीडियो</a>` : ''}
+                    ${m.pdfUrl ? `<a href="${escapeHtml(m.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">📄 PDF</a>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" id="toggleEnrollBtn" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition ${isEnrolled ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-[#061539] text-white hover:bg-[#0f2b66]'}">
+            ${isEnrolled ? '✓ मेरे कोर्स में जुड़ा है' : '+ मेरे कोर्स में जोड़ें'}
+          </button>
+          <button type="button" id="coursePayNowBtn" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm text-center transition">
+            💳 अभी खरीदें (Pay)
+          </button>
+        </div>
+      `;
+      document.getElementById('toggleEnrollBtn').addEventListener('click', () => {
+        if (enrolledIds.includes(c.id)) {
+          enrolledIds = enrolledIds.filter(x => x !== c.id);
+          showToast('मेरे कोर्स से हटाया गया');
+        } else {
+          enrolledIds.push(c.id);
+          showToast('मेरे कोर्स में जोड़ दिया गया!');
+        }
+        saveState();
+        renderCourses();
+        openCourseDetail(c.id);
+      });
+      document.getElementById('coursePayNowBtn').addEventListener('click', () => {
+        document.getElementById('courseDetailModal').classList.add('hidden');
+        openCheckoutModal(c.title, c.fee);
+      });
+      document.getElementById('courseDetailModal').classList.remove('hidden');
+    }
+
+    // --- RENDER COURSES ---
+    function renderCourses() {
+      const grid = document.getElementById('courseGrid');
+      const filtered = activeCourseFilter === 'all' ? courses
+        : activeCourseFilter === 'enrolled' ? courses.filter(c => enrolledIds.includes(c.id))
+        : courses.filter(c => c.status === activeCourseFilter);
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500">इस श्रेणी में अभी कोई कोर्स नहीं है।</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(c => `
+        <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+          <div class="relative aspect-[16/10] bg-[#061539] cursor-pointer" data-open-course="${c.id}">
+            <img src="${c.poster}" alt="${escapeHtml(c.title)}" class="w-full h-full object-contain" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${c.status === 'current' ? 'bg-emerald-500 text-white' : 'bg-yellow-400 text-[#061539]'}">${escapeHtml(c.statusLabel)}</span>
+            ${enrolledIds.includes(c.id) ? '<span class="absolute top-2.5 right-2.5 bg-white text-emerald-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">✓ जुड़ा है</span>' : ''}
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-[#061539] text-sm sm:text-base leading-snug">${escapeHtml(c.title)}</h3>
+              <p class="text-xs font-bold text-red-600 mt-1">📅 ${escapeHtml(c.schedule)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <span class="font-extrabold text-[#061539] text-xs">${escapeHtml(c.fee)}</span>
+              <button type="button" data-open-course="${c.id}" class="bg-[#061539] hover:bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">विवरण खोलें</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('[data-open-course]').forEach(el => {
+        el.addEventListener('click', () => openCourseDetail(el.getAttribute('data-open-course')));
+      });
+    }
+
+    // --- RENDER TESTS (TESTBOOK-INSPIRED PRO CARDS) ---
+    function renderTests() {
+      const grid = document.getElementById('testGrid');
+      const filtered = tests.filter(t => (activeTestFilter === 'all' || t.mode === activeTestFilter) && (activeTestFolder === 'all' || (t.folder || '') === activeTestFolder));
+      grid.innerHTML = filtered.map(t => {
+        const qCount = (t.questions && t.questions.length) ? t.questions.length : 150;
+        return `
+        <article class="bg-white border border-slate-200 hover:border-teal-500 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.mode === 'online' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                ${t.mode === 'online' ? '⚡ LIVE CBT TEST' : '📄 PDF TEST SERIES'}
+              </span>
+              <span class="text-[11px] font-extrabold text-[#061539] bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(t.exam)}</span>
+            </div>
+            <h3 class="font-extrabold text-[#061539] text-sm sm:text-base leading-snug">${escapeHtml(t.title)}</h3>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-50 border border-slate-100 rounded-xl p-2 text-center text-[11px]">
+              <div><p class="font-extrabold text-[#061539]">${qCount}</p><p class="text-[10px] text-slate-500">प्रश्न</p></div>
+              <div class="border-x border-slate-200"><p class="font-extrabold text-[#061539]">${t.durationMin || 30}m</p><p class="text-[10px] text-slate-500">समय</p></div>
+              <div><p class="font-extrabold text-teal-700">हिं/EN</p><p class="text-[10px] text-slate-500">भाषा</p></div>
+            </div>
+            <p class="text-[11px] font-bold text-slate-600">शुल्क: <span class="text-emerald-700">${escapeHtml(t.fee)}</span></p>
+          </div>
+          <div class="px-4 pb-4 space-y-1.5">
+            ${(t.mode === 'online' || t.mode === 'pyq') && t.questions && t.questions.length ? `
+              <button type="button" data-start-test="${t.id}" class="start-test-btn w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition shadow-xs">Start Test Now →</button>
+            ` : `
+              <a href="${t.pdfUrl ? escapeHtml(t.pdfUrl) : 'https://wa.me/918651087563?text=' + encodeURIComponent('नमस्ते सर, मुझे "' + t.title + '" का PDF टेस्ट पेपर चाहिए।')}" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-[#061539] hover:bg-teal-600 text-white font-extrabold text-xs py-2.5 rounded-xl transition">📄 PDF टेस्ट पेपर खोलें</a>
+            `}
+            <a href="https://wa.me/?text=${encodeURIComponent('📝 Passion Education टेस्ट सीरीज: ' + t.title)}" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] py-1.5 rounded-xl">WhatsApp पर शेयर करें</a>
+          </div>
+        </article>`;
+      }).join('');
+      grid.querySelectorAll('.start-test-btn').forEach(b => b.addEventListener('click', () => startOnlineTest(b.getAttribute('data-start-test'))));
+    }
+
+    // --- LIVE CBT ENGINE ---
+    function startOnlineTest(id) {
+      const t = tests.find(x => x.id === id);
+      if (!t || !t.questions || !t.questions.length) return;
+      currentTest = t; currentQIdx = 0; userAnswers = {}; testSubmitted = false;
+      timeLeftSec = (t.durationMin || 10) * 60;
+      if (timerInterval) clearInterval(timerInterval);
+      const updTimer = () => {
+        const m = Math.floor(Math.max(0, timeLeftSec) / 60), s = Math.max(0, timeLeftSec) % 60;
+        document.getElementById('tpTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+      updTimer();
+      timerInterval = setInterval(() => { if (!testSubmitted) { timeLeftSec--; updTimer(); if (timeLeftSec <= 0) submitOnlineTest(); } }, 1000);
+      document.getElementById('tpTitle').textContent = t.title;
+      document.getElementById('testPlayerModal').classList.remove('hidden');
+      renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+      const body = document.getElementById('tpBody'), footer = document.getElementById('tpFooter');
+      if (testSubmitted) {
+        let ok = 0; currentTest.questions.forEach((q, i) => { if (userAnswers[i] === q.answer) ok++; });
+        const tot = currentTest.questions.length, pct = Math.round((ok / tot) * 100);
+        document.getElementById('tpSubtitle').textContent = `परिणाम: ${ok}/${tot} (${pct}%)`;
+        body.innerHTML = `<div class="bg-[#061539] text-white rounded-2xl p-4 text-center"><p class="text-xs text-yellow-300 font-bold">टेस्ट पूर्ण!</p><p class="text-3xl font-extrabold mt-1">${ok} / ${tot}</p><p class="text-xs text-slate-200 mt-1">सटीकता: ${pct}%</p></div>` +
+          currentTest.questions.map((q, i) => `
+          <div class="p-3.5 rounded-xl border text-xs space-y-1.5 ${userAnswers[i] === q.answer ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'}">
+            ${q.imageUrl ? `<img src="${q.imageUrl}" alt="Question Figure" class="max-h-40 rounded-lg border border-slate-200 mb-1.5" />` : ''}
+            <p class="font-bold text-slate-900">प्र.${i+1}: ${escapeHtml(q.q)}</p>
+            <p>सही उत्तर: <strong class="text-emerald-800">${escapeHtml(q.options[q.answer])}</strong></p>
+            <div class="bg-white/90 border border-slate-200 rounded-lg p-2 text-[11px] text-slate-700">
+              <strong class="text-indigo-700">💡 व्याख्या (Explanation):</strong> ${escapeHtml(q.explanation || ('सही उत्तर "' + q.options[q.answer] + '" है। यह NCERT तथा BPSC/CTET पाठ्यक्रम के अनुसार महत्वपूर्ण तथ्य है।'))}
+            </div>
+            <button type="button" data-ask-ai="${escapeHtml(q.q)}" class="ask-ai-q-btn inline-flex items-center gap-1 text-[11px] font-extrabold text-indigo-700 hover:underline">✨ AI से और विस्तार में समझें →</button>
+          </div>
+        `).join('');
+        footer.innerHTML = `<button id="tpRestartBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold">फिर से दें</button><button id="tpDoneBtn" type="button" class="px-4 py-2 rounded-xl bg-[#061539] text-white text-xs font-bold">बंद करें</button>`;
+        document.getElementById('tpRestartBtn').addEventListener('click', () => startOnlineTest(currentTest.id));
+        document.getElementById('tpDoneBtn').addEventListener('click', closeTestModal);
+        body.querySelectorAll('.ask-ai-q-btn').forEach(b => b.addEventListener('click', () => {
+          closeTestModal();
+          openAiWithQuestion('कृपया इस प्रश्न को सरल भाषा में समझाएँ: ' + b.getAttribute('data-ask-ai'));
+        }));
+        return;
+      }
+      const q = currentTest.questions[currentQIdx], tot = currentTest.questions.length;
+      document.getElementById('tpSubtitle').textContent = `प्रश्न ${currentQIdx + 1} / ${tot}`;
+      const paletteHtml = `<div class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-200">${currentTest.questions.map((_, i) => `<button type="button" data-jump-q="${i}" class="q-jump-btn w-8 h-8 rounded-lg text-xs font-extrabold transition ${i === currentQIdx ? 'bg-[#061539] text-yellow-300 ring-2 ring-yellow-400' : userAnswers[i] !== undefined ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${i + 1}</button>`).join('')}</div>`;
+      body.innerHTML = paletteHtml + `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">${q.imageUrl ? `<img src="${q.imageUrl}" alt="Question" class="max-h-48 rounded-lg border border-slate-200 mx-auto" />` : ""}<p class="font-extrabold text-[#061539] text-sm sm:text-base">प्र.${currentQIdx+1}. ${escapeHtml(q.q)}</p></div>` +
+        `<div class="space-y-2">${q.options.map((opt, idx) => `<button type="button" data-opt="${idx}" class="tp-opt-btn w-full text-left px-4 py-3 rounded-xl border text-sm font-semibold flex items-center gap-3 ${userAnswers[currentQIdx] === idx ? 'bg-[#061539] text-white border-[#061539]' : 'bg-white border-slate-300'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${userAnswers[currentQIdx] === idx ? 'bg-yellow-400 text-[#061539]' : 'bg-slate-200'}">${String.fromCharCode(65+idx)}</span><span>${escapeHtml(opt)}</span></button>`).join('')}</div>`;
+      body.querySelectorAll('.q-jump-btn').forEach(b => b.addEventListener('click', () => { currentQIdx = Number(b.getAttribute('data-jump-q')); renderTestQuestion(); }));
+      body.querySelectorAll('.tp-opt-btn').forEach(b => b.addEventListener('click', () => { userAnswers[currentQIdx] = Number(b.getAttribute('data-opt')); renderTestQuestion(); }));
+      footer.innerHTML = `<button id="tpPrevBtn" type="button" ${currentQIdx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border text-xs font-bold disabled:opacity-40">← पिछला</button>` +
+        (currentQIdx < tot - 1 ? `<button id="tpNextBtn" type="button" class="px-4 py-2 rounded-xl bg-[#061539] text-white text-xs font-bold">अगला →</button>` : `<button id="tpSubmitBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">सबमिट करें</button>`);
+      document.getElementById('tpPrevBtn').addEventListener('click', () => { if (currentQIdx > 0) { currentQIdx--; renderTestQuestion(); } });
+      const nb = document.getElementById('tpNextBtn'); if (nb) nb.addEventListener('click', () => { currentQIdx++; renderTestQuestion(); });
+      const sb = document.getElementById('tpSubmitBtn'); if (sb) sb.addEventListener('click', submitOnlineTest);
+    }
+
+    function submitOnlineTest() { testSubmitted = true; if (timerInterval) clearInterval(timerInterval); renderTestQuestion(); }
+    function closeTestModal() { if (timerInterval) clearInterval(timerInterval); document.getElementById('testPlayerModal').classList.add('hidden'); }
+
+    // --- RENDER NOTES ---
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      const filtered = notes.filter(n => (activeNotesFilter === 'all' || n.type === activeNotesFilter) && (activePdfFolder === 'all' || (n.folder || 'NCERT नोट्स') === activePdfFolder));
+      grid.innerHTML = filtered.map(n => `
+        <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${n.type === 'free' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(n.priceLabel)}</span>
+            <h3 class="font-extrabold text-[#061539] text-sm sm:text-base mt-2 leading-snug">${escapeHtml(n.title)}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(n.meta)}</p>
+            <p class="text-xs text-slate-600 mt-1.5">${escapeHtml(n.desc)}</p>
+          </div>
+          <div class="space-y-1.5">
+            <button type="button" data-note-id="${n.id}" class="note-action-btn w-full ${n.type === 'free' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#061539] hover:bg-red-600'} text-white font-bold text-xs py-2.5 rounded-xl transition">
+              ${n.type === 'free' ? '📥 फ्री PDF प्राप्त करें' : '🔓 पेड PDF खरीदें (UPI / WhatsApp)'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.note-action-btn').forEach(b => b.addEventListener('click', () => openNoteModal(b.getAttribute('data-note-id'))));
+    }
+
+    function openNoteModal(id) {
+      const n = notes.find(x => x.id === id);
+      if (!n) return;
+      if (n.type === 'paid') { openCheckoutModal(n.title, n.priceLabel); return; }
+      document.getElementById('noteModalTitle').textContent = n.title;
+      const waMsg = n.type === 'free' ? `नमस्ते सर, मुझे "${n.title}" का फ्री PDF चाहिए।` : `नमस्ते सर, मैं "${n.title}" पेड PDF खरीदना चाहता/चाहती हूँ। कृपया UPI QR भेजें।`;
+      document.getElementById('noteModalBody').innerHTML = `
+        <p class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-3">${escapeHtml(n.desc)}</p>
+        ${n.type === 'free' && n.pdfUrl ? `<a href="${escapeHtml(n.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="block text-center bg-[#061539] text-white font-bold py-2.5 rounded-xl">PDF सीधे डाउनलोड करें</a>` : ''}
+        <a href="https://wa.me/918651087563?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl">WhatsApp पर प्राप्त करें (8651087563)</a>
+      `;
+      document.getElementById('noteModal').classList.remove('hidden');
+    }
+
+    // --- RENDER NCERT (HIDDEN IN 3-DOT MENU) ---
+    function renderNcertTabs() {
+      const wrap = document.getElementById('ncertClassTabs');
+      const items = [{ val: 'all', label: 'सभी (1–12)' }];
+      for (let c = 1; c <= 12; c++) items.push({ val: String(c), label: 'कक्षा ' + c });
+      wrap.innerHTML = items.map(it => `<button type="button" data-ncls="${it.val}" class="ncert-cls-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold ${String(activeNcertClass) === it.val ? 'bg-red-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">${it.label}</button>`).join('');
+      wrap.querySelectorAll('.ncert-cls-btn').forEach(b => b.addEventListener('click', () => { activeNcertClass = b.getAttribute('data-ncls'); renderNcertTabs(); renderNcertBooks(); }));
+    }
+
+    function renderNcertBooks() {
+      const grid = document.getElementById('ncertBooksGrid');
+      const filtered = NCERT_BOOKS.filter(b => (activeNcertClass === 'all' || String(b.cls) === String(activeNcertClass)) && (activeNcertSubject === 'all' || b.subject === activeNcertSubject));
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500">इस कक्षा में चयनित विषय की पुस्तक उपलब्ध नहीं है — कृपया "सभी विषय" चुनें।</div>';
+        return;
+      }
+      const subLbl = { EVS: 'पर्यावरण (EVS)', Science: 'विज्ञान', SST: 'सामाजिक विज्ञान' };
+      const subCls = { EVS: 'bg-emerald-100 text-emerald-800', Science: 'bg-blue-100 text-blue-800', SST: 'bg-amber-100 text-amber-800' };
+      grid.innerHTML = filtered.map(b => `
+        <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${subCls[b.subject]}">${subLbl[b.subject]}</span>
+              <span class="text-[10px] font-bold text-red-600">${escapeHtml(b.tag)}</span>
+            </div>
+            <h4 class="font-extrabold text-[#061539] text-xs sm:text-sm leading-snug">${escapeHtml(b.title)}</h4>
+          </div>
+          <a href="${NCERT_OFFICIAL_URL}" target="_blank" rel="noopener noreferrer" class="block text-center bg-[#061539] hover:bg-red-600 text-white text-xs font-bold py-2 rounded-xl transition">📖 फ्री NCERT PDF खोलें</a>
+        </article>
+      `).join('');
+    }
+
+    // --- RENDER VIDEOS, NOTICES, FEEDBACKS, STUDENTS ---
+    // --- RENDER VIDEOS (UNACADEMY-INSPIRED EDUCATOR CARDS) ---
+    function renderVideos() {
+      const grid = document.getElementById('videoGrid');
+      const filtered = activeVideoFilter === 'all' ? videos : videos.filter(v => v.subject === activeVideoFilter);
+      grid.innerHTML = filtered.map(v => {
+        const isOrient = v.subject === 'Orientation';
+        const initials = (v.teacher || 'PE').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        return `
+        <article class="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition ${isOrient ? 'sm:col-span-2 ring-1 ring-emerald-400/50' : ''}">
+          <div class="relative bg-gradient-to-br ${isOrient ? 'from-[#061539] via-[#0e2a66] to-emerald-900 p-6' : 'from-[#061539] to-[#1a3570] p-5'} text-white">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold ${isOrient ? 'bg-emerald-500 text-white' : 'bg-white/15 text-yellow-300'}">${isOrient ? '🎯 FREE ORIENTATION' : escapeHtml(v.subject)}</span>
+              <span class="text-[10px] text-slate-300 font-semibold">YouTube HD</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-red-600/95 flex items-center justify-center shadow-lg shrink-0">
+                <span class="text-white text-sm ml-0.5">▶</span>
+              </div>
+              <h3 class="font-extrabold text-white text-sm leading-snug line-clamp-2">${escapeHtml(v.title)}</h3>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2 bg-white">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] flex items-center justify-center shrink-0">${escapeHtml(initials)}</span>
+              <div class="truncate">
+                <p class="text-xs font-bold text-[#061539] truncate">${escapeHtml(v.teacher)}</p>
+                <p class="text-[10px] text-slate-500">Top Educator • भागलपुर</p>
+              </div>
+            </div>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg transition">देखें →</a>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function renderNotices() {
+      const list = document.getElementById('noticeList');
+      if (notices[0]) document.getElementById('homeLatestNotice').textContent = notices[0].title + ' — ' + notices[0].date;
+      list.innerHTML = notices.map(n => `
+        <article class="bg-white border ${n.pinned ? 'border-yellow-400' : 'border-slate-200'} rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">${escapeHtml(n.badge)}</span>
+            <span class="text-slate-500 font-semibold">${escapeHtml(n.date)}</span>
+          </div>
+          <h3 class="font-extrabold text-[#061539] text-sm sm:text-base">${escapeHtml(n.title)}</h3>
+          <p class="text-xs text-slate-600">${escapeHtml(n.desc)}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderFeedbacks() {
+      const wall = document.getElementById('feedbackWall');
+      const homeCar = document.getElementById('homeFeedbackCarousel');
+      document.getElementById('feedbackCount').textContent = feedbacks.length;
+
+      if (!feedbacks.length) {
+        wall.innerHTML = '<div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center text-xs text-slate-500">अभी कोई सक्सेस स्टोरी नहीं है — पहले अपनी फोटो डालें और अपना अनुभव लिखें!</div>';
+        if (homeCar) {
+          homeCar.innerHTML = `
+            <div class="slide-item shrink-0 w-full bg-gradient-to-r from-[#061539] to-[#122e6e] text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-yellow-400/40">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-full bg-yellow-400 text-[#061539] flex items-center justify-center shrink-0 font-extrabold text-xl">🏆</div>
+                <div>
+                  <p class="font-extrabold text-sm sm:text-base text-yellow-300">अपनी सफलता की कहानी (Success Story) साझा करें!</p>
+                  <p class="text-xs text-slate-200 mt-0.5">पहले अपनी फोटो अपलोड करें, फिर लिखें कि सर ने आपको कैसा पढ़ाया — आपकी स्टोरी यहाँ स्वाइप कार्ड में दिखेगी।</p>
+                </div>
+              </div>
+              <button type="button" id="emptyStoryCta" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-[#061539] font-extrabold text-xs px-4 py-2.5 rounded-xl transition">+ फोटो सहित लिखें</button>
+            </div>
+          `;
+          const cta = document.getElementById('emptyStoryCta');
+          if (cta) cta.addEventListener('click', () => document.getElementById('storyModal').classList.remove('hidden'));
+        }
+        return;
+      }
+
+      wall.innerHTML = feedbacks.map(f => `
+        <article class="bg-white border border-slate-200 rounded-2xl p-4 flex gap-3 items-start">
+          ${f.photo ? `<img src="${f.photo}" alt="${escapeHtml(f.name)}" class="w-14 h-14 rounded-full object-cover ring-2 ring-yellow-400 shrink-0" />` : `<div class="w-14 h-14 rounded-full bg-[#061539] text-yellow-400 font-extrabold flex items-center justify-center shrink-0">${escapeHtml(f.name.charAt(0).toUpperCase())}</div>`}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between"><h4 class="font-extrabold text-[#061539] text-sm">${escapeHtml(f.name)}</h4><span class="text-amber-500 text-xs">${'★'.repeat(Number(f.rating)||5)}</span></div>
+            <p class="text-[11px] font-bold text-red-600">${escapeHtml(f.batch)}</p>
+            <p class="text-xs text-slate-700 mt-1 leading-relaxed">“${escapeHtml(f.message)}”</p>
+          </div>
+        </article>
+      `).join('');
+
+      if (homeCar) {
+        homeCar.innerHTML = feedbacks.map(f => `
+          <article class="slide-item shrink-0 w-[86%] sm:w-[48%] lg:w-[42%] bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${f.photo
+                ? `<img src="${f.photo}" alt="${escapeHtml(f.name)}" class="w-14 h-14 rounded-full object-cover ring-2 ring-yellow-400 shrink-0" />`
+                : `<div class="w-14 h-14 rounded-full bg-[#061539] text-yellow-400 font-extrabold text-lg flex items-center justify-center shrink-0">${escapeHtml(f.name.charAt(0).toUpperCase())}</div>`
+              }
+              <div class="min-w-0 flex-1">
+                <h4 class="font-extrabold text-[#061539] text-sm truncate">${escapeHtml(f.name)}</h4>
+                <span class="inline-block bg-amber-100 text-amber-900 font-bold text-[10px] px-2 py-0.5 rounded-full mt-0.5">${escapeHtml(f.batch)}</span>
+              </div>
+              <span class="text-amber-500 text-xs shrink-0">${'★'.repeat(Number(f.rating)||5)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-100">“${escapeHtml(f.message)}”</p>
+          </article>
+        `).join('');
+      }
+    }
+
+    function updateStudentHeaderUI() {
+      const headerBtn = document.getElementById('studentProfileBtn');
+      const bottomAvatar = document.getElementById('bottomProfileAvatar');
+      const bottomLabel = document.getElementById('bottomProfileLabel');
+      const dn = document.getElementById('drawerStudentName');
+      const dg = document.getElementById('drawerStudentGoal');
+      if (currentStudent && currentStudent.name) {
+        // Hide header login button once logged in! Profile lives in Bottom Nav & 3-Dot Drawer
+        headerBtn.classList.add('hidden');
+        bottomAvatar.textContent = currentStudent.name.charAt(0).toUpperCase();
+        bottomLabel.textContent = currentStudent.name.split(' ')[0];
+        dn.textContent = currentStudent.name;
+        dg.textContent = `लक्ष्य: ${currentStudent.targetExam} • उम्र ${currentStudent.age}`;
+      } else {
+        headerBtn.classList.remove('hidden');
+        bottomAvatar.textContent = '👤';
+        bottomLabel.textContent = 'प्रोफाइल';
+      }
+      document.getElementById('adminStudentCount').textContent = students.length;
+    }
+
+    function renderAdminStudents() {
+      const list = document.getElementById('adminStudentsList');
+      document.getElementById('adminStudentCount').textContent = students.length;
+      if (!students.length) {
+        list.innerHTML = '<div class="text-center py-6 text-xs text-slate-500">अभी तक कोई छात्र लॉगिन नहीं हुआ है।</div>';
+        return;
+      }
+      list.innerHTML = students.map((s, i) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-extrabold text-[#061539]">${i+1}. ${escapeHtml(s.name)} (${escapeHtml(s.age)} वर्ष)</p>
+            <p class="text-slate-600">📱 ${escapeHtml(s.mobile || '—')} | ✉️ ${escapeHtml(s.email || '—')}</p>
+          </div>
+          <span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full shrink-0">${escapeHtml(s.targetExam)}</span>
+        </div>
+      `).join('');
+    }
+
+    function openAdminTab(tabName) {
+      document.getElementById('sideDrawerOverlay').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        const act = b.getAttribute('data-admin-tab') === tabName;
+        b.className = act ? 'admin-tab-btn px-3 py-2 rounded-t-xl text-xs font-bold bg-white text-[#061539] border-t border-x border-slate-200' : 'admin-tab-btn px-3 py-2 rounded-t-xl text-xs font-bold text-slate-600';
+      });
+      document.getElementById('adminTestForm').classList.toggle('hidden', tabName !== 'test');
+      document.getElementById('adminCourseForm').classList.toggle('hidden', tabName !== 'course');
+      document.getElementById('adminVideoForm').classList.toggle('hidden', tabName !== 'video');
+      document.getElementById('adminPdfForm').classList.toggle('hidden', tabName !== 'pdf');
+      document.getElementById('adminNoticeForm').classList.toggle('hidden', tabName !== 'notice');
+      document.getElementById('adminStudentsPanel').classList.toggle('hidden', tabName !== 'students');
+      document.getElementById('adminPaymentsPanel').classList.toggle('hidden', tabName !== 'payments');
+      if (tabName === 'students') renderAdminStudents();
+      if (tabName === 'payments') renderAdminOrders();
+    }
+
+    function setupFilter(cls, cb) {
+      document.querySelectorAll('.' + cls).forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.' + cls).forEach(b => { b.className = `${cls} px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700`; });
+          btn.className = `${cls} px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white`;
+          cb(btn.getAttribute('data-filter') || btn.getAttribute('data-nsub'));
+        });
+      });
+    }
+
+    async function triggerPwaInstall() {
+      document.getElementById('sideDrawerOverlay').classList.add('hidden');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById('pwaModal').classList.remove('hidden');
+      }
+    }
+
+
+    const I18N = {
+      hi: {
+        home_courses_heading: 'चल रहे एवं आगामी प्रमुख कोर्स',
+        home_start_heading: 'तैयारी शुरू करें',
+        box_courses: 'मेरे कोर्स / बैच',
+        box_tests: 'टेस्ट सीरीज',
+        box_pdfs: 'बुक्स एवं PDF नोट्स',
+        box_videos: 'YouTube व ओरिएंटेशन',
+        box_videos_sub: 'ओरिएंटेशन व रिकॉर्डेड क्लास',
+        box_feedback: 'छात्र फीडबैक',
+        box_install: 'ऐप इंस्टॉल करें',
+        nav_home: 'होम',
+        nav_courses: 'मेरे कोर्स',
+        nav_tests: 'टेस्ट सीरीज',
+        nav_pdfs: 'PDF / बुक्स',
+        yt_heading: 'YouTube एवं ओरिएंटेशन क्लासेस',
+        home_stories_heading: '🏆 छात्रों की सफलता एवं फीडबैक (Success Stories)',
+        write_story_btn: 'अपनी बात लिखें',
+        footer_links: 'त्वरित लिंक (Quick Links)',
+        footer_contact: 'संपर्क करें (Contact Us)'
+      },
+      en: {
+        home_courses_heading: 'Running & Upcoming Courses',
+        home_start_heading: 'Start Your Preparation',
+        box_courses: 'My Courses & Batches',
+        box_tests: 'Test Series',
+        box_pdfs: 'Books & PDF Notes',
+        box_videos: 'YouTube & Orientation',
+        box_videos_sub: 'Demo & Recorded Classes',
+        box_feedback: 'Student Feedback',
+        box_install: 'Install Web App',
+        nav_home: 'Home',
+        nav_courses: 'My Courses',
+        nav_tests: 'Test Series',
+        nav_pdfs: 'PDF / Books',
+        yt_heading: 'YouTube & Orientation Classes',
+        home_stories_heading: '🏆 Student Success Stories & Feedback',
+        write_story_btn: 'Share Story',
+        footer_links: 'Quick Links',
+        footer_contact: 'Contact Us'
+      }
+    };
+
+    function applyLanguage() {
+      const dict = I18N[currentLang] || I18N.hi;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const badge = document.getElementById('langBadgeText');
+      if (badge) badge.textContent = currentLang === 'hi' ? 'EN' : 'हिंदी';
+    }
+
+    function parseMcqTextClient(rawText) {
+      const text = String(rawText || '').replace(/\r/g, '\n');
+      const blocks = text.split(/(?=(?:^|\n)\s*(?:Q\.?|प्र\.?)?\s*\d+[\.\)]\s+)/i).filter(b => b.trim().length > 8);
+      const out = [];
+      for (const block of blocks) {
+        const qMatch = block.match(/^\s*(?:Q\.?|प्र\.?)?\s*\d+[\.\)]\s*([\s\S]+?)(?=(?:\n|\s)\s*(?:\(?[Aअ]\)?[\.\)]))/i);
+        if (!qMatch) continue;
+        const qText = qMatch[1].replace(/\s+/g, ' ').trim();
+        const optRe = /(?:\(?([A-Eअ-इ])\)?[\.\)])\s*([\s\S]+?)(?=(?:\s*\(?[A-Eअ-इ]\)?[\.\)]|\s*(?:Ans|Answer|उत्तर)\s*[:\-]|$))/gi;
+        const options = [];
+        let m;
+        while ((m = optRe.exec(block)) !== null) {
+          const v = m[2].replace(/\s+/g, ' ').trim();
+          if (v && options.length < 5) options.push(v);
+        }
+        if (options.length < 2) continue;
+        let ans = 0;
+        const am = block.match(/(?:Ans|Answer|उत्तर)\s*[:\-]\s*\(?([A-E1-5])\)?/i);
+        if (am) {
+          const tok = am[1].toUpperCase();
+          ans = /[A-E]/.test(tok) ? tok.charCodeAt(0) - 65 : Math.max(0, Number(tok) - 1);
+        }
+        if (ans >= options.length) ans = 0;
+        out.push({ q: qText, options, answer: ans });
+      }
+      return out;
+    }
+
+
+    function renderBundles() {
+      const grid = document.getElementById('bundleGrid');
+      if (!grid) return;
+      grid.innerHTML = bundles.map(b => `
+        <article class="bg-gradient-to-br from-[#061539] to-[#132d6b] text-white rounded-2xl p-4 flex flex-col justify-between gap-3 border border-yellow-400/40 shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="bg-yellow-400 text-[#061539] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🎁 COMBO BUNDLE</span>
+              <div class="text-right">
+                <span class="text-xs line-through text-slate-400 mr-1">${escapeHtml(b.originalPrice)}</span>
+                <span class="text-base font-extrabold text-yellow-300">${escapeHtml(b.offerPrice)}</span>
+              </div>
+            </div>
+            <h4 class="font-extrabold text-sm sm:text-base mt-2 leading-snug">${escapeHtml(b.title)}</h4>
+            <p class="text-[11px] text-slate-300 mt-1">${escapeHtml(b.desc)}</p>
+            <div class="flex flex-wrap gap-1 mt-2.5">
+              ${(b.items || []).map(it => `<span class="bg-white/10 border border-white/15 text-[10px] font-semibold px-2 py-0.5 rounded-md">✓ ${escapeHtml(it)}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" data-buy-bundle="${b.id}" class="buy-bundle-btn w-full bg-yellow-400 hover:bg-yellow-300 text-[#061539] font-extrabold text-xs py-2.5 rounded-xl transition">
+            💳 बंडल खरीदें (${escapeHtml(b.offerPrice)}) →
+          </button>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.buy-bundle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = bundles.find(x => x.id === btn.getAttribute('data-buy-bundle'));
+          if (b) openCheckoutModal(b.title, b.offerPrice);
+        });
+      });
+    }
+
+    function parseCsvClient(csvText) {
+      const lines = String(csvText || '').split(/\r?\n/).filter(l => l.trim());
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        const row = []; let cur = '', inQ = false;
+        for (const ch of lines[i]) {
+          if (ch === '"') inQ = !inQ;
+          else if (ch === ',' && !inQ) { row.push(cur.trim()); cur = ''; }
+          else cur += ch;
+        }
+        row.push(cur.trim());
+        if (i === 0 && /question/i.test(row[0])) continue;
+        if (row.length < 6 || !row[0]) continue;
+        const options = [row[1], row[2], row[3], row[4]].filter(Boolean);
+        const tok = (row[5] || 'A').trim().toUpperCase();
+        let ans = /[A-E]/.test(tok) ? tok.charCodeAt(0) - 65 : Math.max(0, Number(tok) - 1);
+        if (ans >= options.length) ans = 0;
+        out.push({ q: row[0], options, answer: ans, explanation: row[6] || '', imageUrl: row[7] || '' });
+      }
+      return out;
+    }
+
+    function addAiMessage(sender, text, waText) {
+      const box = document.getElementById('aiChatMessages');
+      const isUser = sender === 'user';
+      const el = document.createElement('div');
+      el.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      el.innerHTML = isUser
+        ? `<div class="bg-[#061539] text-white px-3.5 py-2 rounded-2xl rounded-br-sm max-w-[85%]">${escapeHtml(text)}</div>`
+        : `<div class="bg-white border border-slate-200 text-slate-800 px-3.5 py-2.5 rounded-2xl rounded-bl-sm max-w-[90%] space-y-2 shadow-xs">
+            <p class="leading-relaxed">${escapeHtml(text)}</p>
+            ${waText ? `<a href="https://wa.me/916202549337?text=${encodeURIComponent('नमस्ते सर, AI चैट से मेरा प्रश्न है: ' + waText)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg">📲 सीधे सर से WhatsApp पर पूछें</a>` : ''}
+          </div>`;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateSmartAiReply(q) {
+      const low = q.toLowerCase();
+      if (/ctet|सीटेट/.test(low)) return 'CTET July 2027 का नया बैच 2 फरवरी 2027 से शुरू हो रहा है। पेपर-1 के लिए कक्षा 3–5 की NCERT EVS और पेपर-2 के लिए 6–8 विज्ञान/SST सबसे महत्वपूर्ण है।';
+      if (/bpsc|tre|टेस्ट/.test(low)) return 'BPSC TRE 4 टेस्ट सीरीज (Class 1 to 5) 22 दिसंबर 2026 से दोपहर 2:30 बजे चल रही है (शुल्क ₹400/माह)। आप वेबसाइट के "टेस्ट सीरीज" टैब से ऑनलाइन डेमो टेस्ट भी दे सकते हैं।';
+      if (/fee|फीस|पैसा|price|नोट्स|pdf/.test(low)) return 'BPSC TRE 4 टेस्ट सीरीज ₹400/माह है और हमारे PDF कॉम्बो बंडल ₹149 से शुरू हैं। अधिक जानकारी व UPI भुगतान के लिए 8651087563 या 6202549337 पर संपर्क करें।';
+      if (/पता|address|कहाँ|location/.test(low)) return 'मुख्य शाखा: शीतला मंदिर, लाल कोठी, आसानंदपुर, भागलपुर। दूसरी शाखा: नवगछिया, भागलपुर।';
+      return `अच्छा प्रश्न है! "${q}" के विषय में: इसे NCERT आधारभूत कॉन्सेप्ट से जोड़कर पढ़ें। यदि आप इस पर सर से विस्तृत लाइव मार्गदर्शन चाहते हैं, तो नीचे WhatsApp बटन पर क्लिक करके सीधा सवाल भेजें।`;
+    }
+
+    function openAiWithQuestion(q) {
+      document.getElementById('aiChatModal').classList.remove('hidden');
+      if (q) {
+        addAiMessage('user', q);
+        setTimeout(() => addAiMessage('ai', generateSmartAiReply(q), q), 300);
+      }
+    }
+
+
+    function parseAmountNumber(str) {
+      const m = String(str || '').match(/\d+/);
+      return m ? Number(m[0]) : 199;
+    }
+
+    function openCheckoutModal(title, priceStr) {
+      const amt = parseAmountNumber(priceStr);
+      activeCheckout = { title, amount: amt };
+      document.getElementById('ckItemTitle').textContent = title;
+      document.getElementById('ckAmountDisplay').textContent = '₹' + amt;
+      const upi = merchantUpi || '6202549337@ybl';
+      document.getElementById('ckUpiDisplay').textContent = merchantUpi ? merchantUpi : 'एडमिन पैनल में अपनी SBI UPI ID सेट करें';
+      document.getElementById('ckUpiIntentBtn').href = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('Passion Education Bhagalpur')}&am=${amt}&cu=INR&tn=${encodeURIComponent(title.slice(0, 40))}`;
+      document.getElementById('ckWaFallback').href = `https://wa.me/918651087563?text=${encodeURIComponent('नमस्ते सर, मुझे "' + title + '" (₹' + amt + ') खरीदना है।')}`;
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById('adminOrdersList');
+      document.getElementById('adminOrderCount').textContent = orders.length;
+      document.getElementById('adminUpiInput').value = merchantUpi || '';
+      if (!orders.length) {
+        list.innerHTML = '<div class="text-center py-5 text-xs text-slate-500">अभी कोई पेमेंट ऑर्डर प्राप्त नहीं हुआ है।</div>';
+        return;
+      }
+      list.innerHTML = orders.map(o => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-extrabold text-[#061539]">${escapeHtml(o.itemTitle)} — ₹${o.amount}</p>
+            <p class="text-slate-600">छात्र: ${escapeHtml(o.studentName)} | UTR: <strong>${escapeHtml(o.utr)}</strong></p>
+          </div>
+          ${o.status === 'PAID'
+            ? '<span class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-lg">✓ स्वीकृत (PAID)</span>'
+            : `<button type="button" data-approve-ord="${o.id}" class="approve-ord-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded-lg">✓ अप्रूव करें</button>`
+          }
+        </div>
+      `).join('');
+      list.querySelectorAll('.approve-ord-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const ord = orders.find(x => x.id === b.getAttribute('data-approve-ord'));
+          if (ord) { ord.status = 'PAID'; saveState(); renderAdminOrders(); showToast('पेमेंट ऑर्डर अप्रूव हो गया!'); }
+        });
+      });
+    }
+
+
+    function renderFolderBars() {
+      const tb = document.getElementById('testFoldersBar');
+      if (tb) {
+        const items = ['all', ...testFolders];
+        tb.innerHTML = items.map(f => `<button type="button" data-tf="${escapeHtml(f)}" class="tf-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${activeTestFolder === f ? 'bg-[#061539] text-yellow-300 border-[#061539]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${f === 'all' ? '📂 सभी फ़ोल्डर' : '📁 ' + escapeHtml(f)}</button>`).join('');
+        tb.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => { activeTestFolder = b.getAttribute('data-tf'); renderFolderBars(); renderTests(); }));
+      }
+      const pb = document.getElementById('pdfFoldersBar');
+      if (pb) {
+        const items = ['all', ...pdfFolders];
+        pb.innerHTML = items.map(f => `<button type="button" data-pf="${escapeHtml(f)}" class="pf-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${activePdfFolder === f ? 'bg-[#061539] text-yellow-300 border-[#061539]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${f === 'all' ? '📂 सभी फ़ोल्डर' : '📁 ' + escapeHtml(f)}</button>`).join('');
+        pb.querySelectorAll('.pf-btn').forEach(b => b.addEventListener('click', () => { activePdfFolder = b.getAttribute('data-pf'); renderFolderBars(); renderNotes(); }));
+      }
+      const atSel = document.getElementById('atFolder');
+      if (atSel) atSel.innerHTML = testFolders.map(f => `<option value="${escapeHtml(f)}">📁 ${escapeHtml(f)}</option>`).join('');
+      const apSel = document.getElementById('apFolder');
+      if (apSel) apSel.innerHTML = pdfFolders.map(f => `<option value="${escapeHtml(f)}">📁 ${escapeHtml(f)}</option>`).join('');
+    }
+
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // --- INIT ---
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderCarousel();
+      renderCourses();
+      renderTests();
+      renderFolderBars();
+      renderBundles();
+      renderNotes();
+      renderNcertTabs();
+      renderNcertBooks();
+      renderVideos();
+      renderNotices();
+      renderFeedbacks();
+      updateStudentHeaderUI();
+      if (window.lucide) lucide.createIcons();
+
+      // View Navigation Triggers
+      document.querySelectorAll('.view-nav-trigger, .bottom-tab-btn, .drawer-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view-target')));
+      });
+
+      // Carousel Controls
+      const car = document.getElementById('courseCarousel');
+      document.getElementById('slidePrevBtn').addEventListener('click', () => car.scrollBy({ left: -300, behavior: 'smooth' }));
+      document.getElementById('slideNextBtn').addEventListener('click', () => car.scrollBy({ left: 300, behavior: 'smooth' }));
+
+      // 3-Dot Slide-Out Drawer
+      const drawer = document.getElementById('sideDrawerOverlay');
+      document.getElementById('openDrawerBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.add('hidden'));
+      drawer.addEventListener('click', e => { if (e.target.id === 'sideDrawerOverlay') drawer.classList.add('hidden'); });
+
+      // PWA Install Triggers
+      document.getElementById('homeInstallBox').addEventListener('click', triggerPwaInstall);
+      document.getElementById('drawerInstallBtn').addEventListener('click', triggerPwaInstall);
+      document.getElementById('closePwaModal').addEventListener('click', () => document.getElementById('pwaModal').classList.add('hidden'));
+
+      // Filters
+      setupFilter('course-filter-btn', f => { activeCourseFilter = f; renderCourses(); });
+      setupFilter('test-filter-btn', f => { activeTestFilter = f; renderTests(); });
+      setupFilter('notes-filter-btn', f => { activeNotesFilter = f; renderNotes(); });
+      setupFilter('video-filter-btn', f => { activeVideoFilter = f; renderVideos(); });
+      setupFilter('ncert-sub-btn', f => { activeNcertSubject = f; renderNcertBooks(); });
+
+      // Admin Triggers
+      document.getElementById('drawerAdminBtn').addEventListener('click', () => openAdminTab('test'));
+      document.getElementById('openUploadTestBtn').addEventListener('click', () => openAdminTab('test'));
+      document.getElementById('openUploadPdfBtn').addEventListener('click', () => openAdminTab('pdf'));
+      document.getElementById('openAddNoticeBtn').addEventListener('click', () => openAdminTab('notice'));
+      document.getElementById('closeAdminModal').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => openAdminTab(b.getAttribute('data-admin-tab'))));
+
+      // Modals Close
+      document.getElementById('closeCourseDetailModal').addEventListener('click', () => document.getElementById('courseDetailModal').classList.add('hidden'));
+      document.getElementById('closeTestPlayer').addEventListener('click', closeTestModal);
+      document.getElementById('closeNoteModal').addEventListener('click', () => document.getElementById('noteModal').classList.add('hidden'));
+
+      // Student Auth Modal
+      const openProfileModal = () => {
+        drawer.classList.add('hidden');
+        if (currentStudent) {
+          document.getElementById('stName').value = currentStudent.name || '';
+          document.getElementById('stAge').value = currentStudent.age || '';
+          document.getElementById('stMobile').value = currentStudent.mobile || '';
+          document.getElementById('stEmail').value = currentStudent.email || '';
+        }
+        document.getElementById('studentAuthModal').classList.remove('hidden');
+      };
+      document.getElementById('studentProfileBtn').addEventListener('click', openProfileModal);
+      document.getElementById('drawerProfileBtn').addEventListener('click', openProfileModal);
+      document.getElementById('bottomProfileBtn').addEventListener('click', openProfileModal);
+      document.getElementById('closeStudentAuthModal').addEventListener('click', () => document.getElementById('studentAuthModal').classList.add('hidden'));
+
+      if (!currentStudent) {
+        setTimeout(() => document.getElementById('studentAuthModal').classList.remove('hidden'), 600);
+      }
+
+      document.getElementById('studentAuthForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('stName').value.trim();
+        const age = document.getElementById('stAge').value.trim();
+        const mobile = document.getElementById('stMobile').value.trim();
+        const email = document.getElementById('stEmail').value.trim();
+        const examEl = document.querySelector('input[name="stExam"]:checked');
+        const targetExam = examEl ? examEl.value : 'CTET';
+        const errBox = document.getElementById('stAuthError');
+        if (!mobile && !email) {
+          errBox.textContent = 'कृपया मोबाइल नंबर या ईमेल आईडी जरूर दर्ज करें।';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        errBox.classList.add('hidden');
+        const profile = { id: 'st_' + Date.now(), name, age, mobile, email, targetExam, registeredAt: new Date().toLocaleDateString('hi-IN') };
+        currentStudent = profile;
+        const idx = students.findIndex(s => (mobile && s.mobile === mobile) || (email && s.email === email));
+        if (idx >= 0) students[idx] = profile; else students.unshift(profile);
+        saveState();
+        updateStudentHeaderUI();
+        renderAdminStudents();
+        document.getElementById('studentAuthModal').classList.add('hidden');
+        showToast(`स्वागत है ${name} (${targetExam})!`);
+      });
+
+      // Language Toggle (Hindi <-> English)
+      applyLanguage();
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        currentLang = currentLang === 'hi' ? 'en' : 'hi';
+        saveState();
+        applyLanguage();
+        showToast(currentLang === 'en' ? 'Language switched to English' : 'भाषा हिंदी में बदल गई');
+      });
+
+      // Load Sample MCQ paper for 1-click Auto Test demo
+      document.getElementById('loadSampleMcqBtn').addEventListener('click', () => {
+        document.getElementById('atTitle').value = 'CTET / BPSC ऑटो-जनरेटेड मॉडल टेस्ट';
+        document.getElementById('atRawQuestions').value =
+          '1. भारत का राष्ट्रीय जलीय जीव कौन सा है?\nA) घड़ियाल B) गंगा डॉल्फ़िन C) कछुआ D) व्हेल\nAns: B\n\n' +
+          '2. बिहार दिवस प्रतिवर्ष कब मनाया जाता है?\nA) 22 मार्च B) 15 अगस्त C) 26 जनवरी D) 1 मई\nAns: A\n\n' +
+          '3. प्रकाश संश्लेषण के लिए कौन सी गैस आवश्यक है?\nA) ऑक्सीजन B) नाइट्रोजन C) कार्बन डाइऑक्साइड D) हाइड्रोजन\nAns: C';
+      });
+
+      // CSV Template Download
+      document.getElementById('downloadCsvTplBtn').addEventListener('click', () => {
+        const csv = '\uFEFFquestion,optionA,optionB,optionC,optionD,answer,explanation,imageUrl\n' +
+          '"बिहार की राजधानी क्या है?","पटना","भागलपुर","गया","मुजफ्फरपुर","A","बिहार की राजधानी पटना है जिसे प्राचीन काल में पाटलिपुत्र कहा जाता था।",""\n';
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = 'passion_education_test_template.csv'; a.click(); URL.revokeObjectURL(u);
+        showToast('CSV टेम्पलेट डाउनलोड हो गया!');
+      });
+
+      // AI Auto-Explanation for Single Question
+      document.getElementById('aiExplainBtn').addEventListener('click', () => {
+        const q = document.getElementById('sqText').value.trim();
+        const ansIdx = Number(document.getElementById('sqAns').value);
+        const opts = [document.getElementById('sqOptA').value, document.getElementById('sqOptB').value, document.getElementById('sqOptC').value, document.getElementById('sqOptD').value];
+        const correctTxt = opts[ansIdx] || 'चयनित विकल्प';
+        if (!q) { showToast('पहले प्रश्न लिखें!'); return; }
+        document.getElementById('sqExp').value = `सही उत्तर "${correctTxt}" है। यह तथ्य NCERT तथा CTET/BPSC परीक्षा के पाठ्यक्रम पर आधारित है।`;
+        showToast('✨ AI एक्सप्लेनेशन तैयार हो गया!');
+      });
+
+      // Add Single Question (with optional Image) to Draft Queue
+      document.getElementById('addDraftQBtn').addEventListener('click', () => {
+        const q = document.getElementById('sqText').value.trim();
+        const opts = [document.getElementById('sqOptA').value.trim(), document.getElementById('sqOptB').value.trim(), document.getElementById('sqOptC').value.trim(), document.getElementById('sqOptD').value.trim()].filter(Boolean);
+        if (!q || opts.length < 2) { showToast('कृपया प्रश्न और कम से कम 2 विकल्प भरें।'); return; }
+        const ans = Number(document.getElementById('sqAns').value);
+        const exp = document.getElementById('sqExp').value.trim();
+        const imgInp = document.getElementById('sqImgFile');
+        const pushQ = imgUrl => {
+          draftQuestions.push({ q, options: opts, answer: ans < opts.length ? ans : 0, explanation: exp, imageUrl: imgUrl || '' });
+          document.getElementById('draftQCount').textContent = draftQuestions.length;
+          ['sqText','sqOptA','sqOptB','sqOptC','sqOptD','sqExp'].forEach(id => document.getElementById(id).value = '');
+          imgInp.value = '';
+          showToast(`प्रश्न #${draftQuestions.length} जुड़ गया!`);
+        };
+        if (imgInp.files && imgInp.files[0]) {
+          const r = new FileReader(); r.onload = ev => pushQ(ev.target.result); r.readAsDataURL(imgInp.files[0]);
+        } else pushQ('');
+      });
+
+      // Admin Form 1: Publish Test from CSV + PDF + Draft Questions
+      document.getElementById('adminTestForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const file = document.getElementById('atPdfFile').files[0];
+        let rawText = document.getElementById('atRawQuestions').value.trim();
+        let parsedQs = [...draftQuestions];
+        if (file && file.name.toLowerCase().endsWith('.csv')) {
+          parsedQs = parsedQs.concat(parseCsvClient(await file.text()));
+        } else if (file && file.name.toLowerCase().endsWith('.txt')) {
+          parsedQs = parsedQs.concat(parseMcqTextClient(await file.text()));
+        }
+        if (rawText) {
+          parsedQs = parsedQs.concat(rawText.includes(',') && rawText.split('\n')[0].includes(',') ? parseCsvClient(rawText) : parseMcqTextClient(rawText));
+        }
+        const fn = file ? file.name : '';
+        tests.unshift({
+          id: 't_' + Date.now(),
+          mode: parsedQs.length > 0 ? 'online' : 'pdf',
+          exam: document.getElementById('atExam').value,
+          folder: document.getElementById('atFolder').value,
+          title: document.getElementById('atTitle').value.trim() + (fn && !parsedQs.length ? ` (${fn})` : ''),
+          fee: document.getElementById('atFee').value.trim() || 'फ्री',
+          durationMin: Number(document.getElementById('atDuration').value) || 15,
+          pdfUrl: document.getElementById('atPdfLink').value.trim(),
+          questions: parsedQs
+        });
+        draftQuestions = [];
+        document.getElementById('draftQCount').textContent = '0';
+        saveState(); renderTests(); e.target.reset();
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast(parsedQs.length > 0 ? `⚡ ${parsedQs.length} प्रश्नों का ऑनलाइन CBT टेस्ट तैयार हो गया!` : 'नई PDF टेस्ट सीरीज अपलोड हो गई!');
+      });
+
+      // Multi-Subject Dynamic Module Rows in Course Builder
+      const addModuleRow = (subVal = '') => {
+        const wrap = document.getElementById('courseModulesWrap');
+        const row = document.createElement('div');
+        row.className = 'course-mod-row grid grid-cols-3 gap-1.5';
+        row.innerHTML = `<input type="text" placeholder="विषय (उदा. EVS)" value="${escapeHtml(subVal)}" class="mod-sub px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs" />
+          <input type="url" placeholder="वीडियो लिंक" class="mod-vid px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs" />
+          <input type="url" placeholder="PDF लिंक" class="mod-pdf px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs" />`;
+        wrap.appendChild(row);
+      };
+      addModuleRow('पर्यावरण (EVS)');
+      addModuleRow('विज्ञान (Science)');
+      document.getElementById('addSubModuleBtn').addEventListener('click', () => addModuleRow(''));
+
+      // Book Bundle Creator
+      document.getElementById('createBundleBtn').addEventListener('click', () => {
+        const title = document.getElementById('abTitle').value.trim();
+        const offerPrice = document.getElementById('abOffer').value.trim() || '₹149';
+        const items = document.getElementById('abItems').value.split(',').map(x => x.trim()).filter(Boolean);
+        if (!title) { showToast('कृपया बंडल का नाम लिखें!'); return; }
+        bundles.unshift({ id: 'b_' + Date.now(), title, originalPrice: '₹299', offerPrice, items: items.length ? items : ['सभी प्रमुख विषय PDF'], desc: 'Passion Education स्पेशल कॉम्बो बंडल।' });
+        saveState(); renderBundles();
+        document.getElementById('abTitle').value = ''; document.getElementById('abOffer').value = ''; document.getElementById('abItems').value = '';
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast('🎁 नया बुक्स बंडल स्टोर में जुड़ गया!');
+      });
+
+      // AI Doubt Chatbot Modal Wiring
+      document.getElementById('openAiChatBtn').addEventListener('click', () => {
+        document.getElementById('aiChatModal').classList.remove('hidden');
+        if (!document.getElementById('aiChatMessages').children.length) {
+          addAiMessage('ai', 'नमस्ते! मैं Passion Education Bhagalpur का AI सहायक हूँ। आप CTET, BPSC TRE 4, बैच, PDF नोट्स या किसी भी प्रश्न के बारे में पूछ सकते हैं।', '');
+        }
+      });
+      document.getElementById('closeAiChatModal').addEventListener('click', () => document.getElementById('aiChatModal').classList.add('hidden'));
+      document.getElementById('aiChatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('aiChatInput');
+        const q = inp.value.trim();
+        if (!q) return;
+        addAiMessage('user', q);
+        inp.value = '';
+        setTimeout(() => addAiMessage('ai', generateSmartAiReply(q), q), 300);
+      });
+
+
+      document.getElementById('createTestFolderBtn').addEventListener('click', () => {
+        const v = document.getElementById('newTestFolderInput').value.trim();
+        if (!v) return;
+        if (!testFolders.includes(v)) testFolders.push(v);
+        saveState(); renderFolderBars();
+        document.getElementById('atFolder').value = v;
+        document.getElementById('newTestFolderInput').value = '';
+        showToast('📁 नया टेस्ट फ़ोल्डर बन गया: ' + v);
+      });
+      document.getElementById('createPdfFolderBtn').addEventListener('click', () => {
+        const v = document.getElementById('newPdfFolderInput').value.trim();
+        if (!v) return;
+        if (!pdfFolders.includes(v)) pdfFolders.push(v);
+        saveState(); renderFolderBars();
+        document.getElementById('apFolder').value = v;
+        document.getElementById('newPdfFolderInput').value = '';
+        showToast('📁 नया PDF फ़ोल्डर बन गया: ' + v);
+      });
+
+      // Payment Gateway Modal & Admin UPI Wiring
+      document.getElementById('adminOrderCount').textContent = orders.length;
+      document.getElementById('closeCheckoutModal').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
+      document.getElementById('ckUtrForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!activeCheckout) return;
+        const utr = document.getElementById('ckUtrInput').value.trim();
+        orders.unshift({
+          id: 'ORD_' + Date.now(),
+          itemTitle: activeCheckout.title,
+          amount: activeCheckout.amount,
+          studentName: (currentStudent && currentStudent.name) ? currentStudent.name : 'Student',
+          utr,
+          status: 'UTR_SUBMITTED'
+        });
+        saveState();
+        document.getElementById('adminOrderCount').textContent = orders.length;
+        e.target.reset();
+        document.getElementById('checkoutModal').classList.add('hidden');
+        showToast('✓ UTR सबमिट हो गया! सत्यापन के बाद कोर्स/PDF अनलॉक हो जाएगा।');
+      });
+      document.getElementById('adminUpiForm').addEventListener('submit', e => {
+        e.preventDefault();
+        merchantUpi = document.getElementById('adminUpiInput').value.trim();
+        saveState();
+        showToast('आपकी प्राइमरी SBI UPI ID सेव हो गई!');
+      });
+
+      // Admin Form 2: Course Builder (adds to Home Slider + My Courses)
+      document.getElementById('adminCourseForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const subs = Array.from(document.querySelectorAll('input[name="acSub"]:checked')).map(c => c.value);
+        const status = document.getElementById('acStatus').value;
+        const orientUrl = document.getElementById('acOrientUrl').value.trim();
+        const newCourse = {
+          id: 'c_' + Date.now(),
+          status,
+          statusLabel: status === 'upcoming' ? 'नया बैच' : 'चल रहा है',
+          title: document.getElementById('acTitle').value.trim(),
+          fee: document.getElementById('acFee').value.trim(),
+          schedule: document.getElementById('acSchedule').value.trim() + ' • ' + document.getElementById('acMode').value,
+          desc: document.getElementById('acDesc').value.trim() + (subs.length ? ' | विषय: ' + subs.join(', ') : ''),
+          poster: './full_logo.jpg',
+          tags: subs.length ? subs.slice(0, 4) : ['नया कोर्स'],
+          curriculum: Array.from(document.querySelectorAll('.course-mod-row')).map(r => ({
+            subject: r.querySelector('.mod-sub').value.trim(),
+            videoUrl: r.querySelector('.mod-vid').value.trim(),
+            pdfUrl: r.querySelector('.mod-pdf').value.trim()
+          })).filter(m => m.subject)
+        };
+        courses.unshift(newCourse);
+        if (orientUrl) {
+          videos.unshift({ id: 'v_' + Date.now(), subject: 'Orientation', title: '🎯 ओरिएंटेशन: ' + newCourse.title, teacher: 'Passion Education', url: orientUrl });
+          renderVideos();
+        }
+        saveState(); renderCarousel(); renderCourses(); e.target.reset();
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast('नया कोर्स होम स्लाइडर और बैच लिस्ट में जुड़ गया!');
+      });
+
+      // Admin Form 3: Add YouTube / Orientation Class
+      document.getElementById('adminVideoForm').addEventListener('submit', e => {
+        e.preventDefault();
+        videos.unshift({
+          id: 'v_' + Date.now(),
+          subject: document.getElementById('avSub').value,
+          title: document.getElementById('avTitle').value.trim(),
+          teacher: document.getElementById('avTeacher').value.trim() || 'Anand Arya',
+          url: document.getElementById('avUrl').value.trim()
+        });
+        saveState(); renderVideos(); e.target.reset();
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast('नई YouTube / ओरिएंटेशन क्लास जुड़ गई!');
+      });
+
+      document.getElementById('adminPdfForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const type = document.getElementById('apType').value;
+        notes.unshift({ id: 'pdf_' + Date.now(), type, folder: document.getElementById('apFolder').value, priceLabel: document.getElementById('apPrice').value.trim() || (type === 'paid' ? 'पेड PDF' : 'फ्री सैंपल'), title: document.getElementById('apTitle').value.trim(), meta: 'Notes by Anand Arya', desc: document.getElementById('apDesc').value.trim(), pdfUrl: document.getElementById('apLink').value.trim() });
+        saveState(); renderNotes(); e.target.reset();
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast('नया PDF नोट्स जुड़ गया!');
+      });
+
+      document.getElementById('adminNoticeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cat = document.getElementById('anCat').value;
+        const map = { test: 'टेस्ट सीरीज', batch: 'नया बैच', general: 'सूचना' };
+        notices.unshift({ id: 'n_' + Date.now(), category: cat, badge: map[cat], date: document.getElementById('anDate').value.trim() || 'आज', title: document.getElementById('anTitle').value.trim(), desc: document.getElementById('anDesc').value.trim(), pinned: true });
+        saveState(); renderNotices(); e.target.reset();
+        document.getElementById('adminModal').classList.add('hidden');
+        showToast('नई सूचना जुड़ गई!');
+      });
+
+      document.getElementById('exportStudentsCsvBtn').addEventListener('click', () => {
+        if (!students.length) { showToast('अभी कोई छात्र डेटा नहीं है।'); return; }
+        const header = 'Name,Age,Mobile,Email,TargetExam,RegisteredAt\n';
+        const rows = students.map(s => [s.name, s.age, s.mobile, s.email, s.targetExam, s.registeredAt].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+        const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'passion_education_students.csv'; a.click(); URL.revokeObjectURL(url);
+        showToast('CSV डाउनलोड हो गई!');
+      });
+
+      // Home Feedback Carousel Controls & Story Modal
+      const fbCar = document.getElementById('homeFeedbackCarousel');
+      document.getElementById('fbPrevBtn').addEventListener('click', () => fbCar.scrollBy({ left: -300, behavior: 'smooth' }));
+      document.getElementById('fbNextBtn').addEventListener('click', () => fbCar.scrollBy({ left: 300, behavior: 'smooth' }));
+      document.getElementById('openStoryModalBtn').addEventListener('click', () => document.getElementById('storyModal').classList.remove('hidden'));
+      document.getElementById('closeStoryModal').addEventListener('click', () => document.getElementById('storyModal').classList.add('hidden'));
+
+      const bindPhotoPreview = (inputId, wrapId) => {
+        const inp = document.getElementById(inputId);
+        const wrap = document.getElementById(wrapId);
+        if (!inp || !wrap) return;
+        inp.addEventListener('change', () => {
+          if (inp.files && inp.files[0]) {
+            const r = new FileReader();
+            r.onload = ev => { wrap.innerHTML = `<img src="${ev.target.result}" alt="Preview" class="w-full h-full object-cover" />`; };
+            r.readAsDataURL(inp.files[0]);
+          }
+        });
+      };
+      bindPhotoPreview('smPhoto', 'smPhotoPreview');
+      bindPhotoPreview('fbPhoto', 'fbPhotoPreviewWrap');
+
+      document.getElementById('storyModalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('smName').value.trim();
+        const batch = document.getElementById('smBatch').value;
+        const rating = document.getElementById('smRating').value;
+        const message = document.getElementById('smMessage').value.trim();
+        const photoInp = document.getElementById('smPhoto');
+        const saveStory = photo => {
+          feedbacks.unshift({ id: 'fb_' + Date.now(), name, batch, rating, message, photo });
+          saveState(); renderFeedbacks(); e.target.reset();
+          document.getElementById('smPhotoPreview').innerHTML = '<i data-lucide="camera" class="w-6 h-6"></i>';
+          if (window.lucide) lucide.createIcons();
+          document.getElementById('storyModal').classList.add('hidden');
+          showToast('आपकी सक्सेस स्टोरी होम पेज पर जुड़ गई!');
+        };
+        if (photoInp.files && photoInp.files[0]) {
+          const r = new FileReader(); r.onload = ev => saveStory(ev.target.result); r.readAsDataURL(photoInp.files[0]);
+        } else saveStory('');
+      });
+
+      document.getElementById('feedbackForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('fbName').value.trim(), batch = document.getElementById('fbBatch').value, rating = document.getElementById('fbRating').value, message = document.getElementById('fbMessage').value.trim();
+        const photoInput = document.getElementById('fbPhoto');
+        const pushFb = photo => { feedbacks.unshift({ id: 'fb_' + Date.now(), name, batch, rating, message, photo }); saveState(); renderFeedbacks(); e.target.reset(); showToast('फीडबैक पोस्ट हो गया!'); };
+        if (photoInput.files && photoInput.files[0]) { const r = new FileReader(); r.onload = ev => pushFb(ev.target.result); r.readAsDataURL(photoInput.files[0]); } else pushFb('');
+      });
+    });
+  </script>
+</body>
+</html>
