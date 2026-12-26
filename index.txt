@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061539" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon_logo.jpg" />
+  <title>Passion Education with Hasan Mathematics | भागलपुर</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; padding-bottom: 76px; }
+    .tricolor-bar { background: linear-gradient(90deg, #f97316 0%, #f97316 33.3%, #ffffff 33.3%, #ffffff 66.6%, #16a34a 66.6%, #16a34a 100%); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .slide-track { scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+    .slide-item { scroll-snap-align: start; }
+    .bottom-nav-shadow { box-shadow: 0 -4px 20px rgba(6, 21, 57, 0.08); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen">
+
+  <div class="tricolor-bar h-1 w-full fixed top-0 left-0 z-50"></div>
+
+  <!-- ULTRA-CLEAN STUDENT TOP BAR -->
+  <header class="sticky top-1 z-40 bg-[#061539] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="openDrawerBtn" type="button" aria-label="मेनू खोलें" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition shrink-0">
+          <i data-lucide="more-vertical" class="w-5 h-5 text-yellow-300"></i>
+        </button>
+        <button type="button" data-view-target="home" class="view-nav-trigger flex items-center gap-2 text-left min-w-0">
+          <img src="./icon_logo.jpg" alt="Logo" class="w-8 h-8 rounded-lg object-cover ring-1 ring-yellow-400 shrink-0" />
+          <div class="truncate">
+            <p class="font-extrabold text-xs sm:text-sm leading-tight truncate">PASSION EDUCATION</p>
+            <p class="text-[10px] sm:text-[11px] text-yellow-300 font-medium truncate">Hasan Mathematics • भागलपुर</p>
+          </div>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="studentProfileBtn" type="button" class="inline-flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-300 text-[#061539] px-3 py-1.5 rounded-full text-xs font-extrabold transition shadow-sm">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>लॉगिन</span>
+        </button>
+        <button type="button" data-view-target="updates" aria-label="सूचनाएँ" class="view-nav-trigger relative p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-[#061539]"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CLEAN 3-DOT STUDENT DRAWER (NO ADMIN PANEL EXPOSED TO STUDENTS!) -->
+  <div id="sideDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs">
+    <aside class="w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-[#061539] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./icon_logo.jpg" alt="Logo" class="w-10 h-10 rounded-xl ring-2 ring-yellow-400" />
+          <div>
+            <p id="drawerStudentName" class="font-extrabold text-sm leading-tight">Passion Education</p>
+            <p id="drawerStudentGoal" class="text-[11px] text-yellow-300">भागलपुर • सभी प्रतियोगी परीक्षाएँ</p>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm font-semibold text-slate-700">
+        <button type="button" data-view-target="videos" class="drawer-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100">
+          <i data-lucide="play-circle" class="w-4 h-4 text-red-600"></i> YouTube व ओरिएंटेशन क्लासेस
+        </button>
+        <button type="button" data-view-target="feedback" class="drawer-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100">
+          <i data-lucide="message-square-heart" class="w-4 h-4 text-pink-600"></i> छात्र सक्सेस स्टोरी
+        </button>
+        <button id="drawerProfileBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100">
+          <i data-lucide="user-cog" class="w-4 h-4 text-blue-700"></i> मेरा प्रोफाइल
+        </button>
+        <button id="drawerInstallBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-emerald-800">
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-600"></i> मोबाइल में इंस्टॉल करें (PWA)
+        </button>
+        <button id="langToggleBtn" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#061539]">
+          <span class="flex items-center gap-2.5"><i data-lucide="languages" class="w-4 h-4 text-indigo-600"></i> भाषा बदलें</span>
+          <span id="langBadgeText" class="text-[11px] font-extrabold bg-[#061539] text-yellow-300 px-2 py-0.5 rounded-md">EN</span>
+        </button>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-6">
+
+    <!-- ==================== VIEW 1: CLEAN HOME ==================== -->
+    <section id="view-home" class="app-view space-y-5">
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <h2 data-i18n="home_courses_heading" class="font-extrabold text-[#061539] text-sm sm:text-base">चल रहे एवं आगामी प्रमुख कोर्स</h2>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="slidePrevBtn" type="button" class="p-1.5 rounded-lg bg-white border border-slate-200 text-[#061539]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button id="slideNextBtn" type="button" class="p-1.5 rounded-lg bg-white border border-slate-200 text-[#061539]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div id="courseCarousel" class="slide-track flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <button type="button" data-view-target="updates" class="view-nav-trigger w-full bg-amber-50 hover:bg-amber-100/80 border border-amber-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shrink-0">अपडेट</span>
+          <p id="homeLatestNotice" class="text-xs sm:text-sm font-bold text-[#061539] truncate">BPSC TRE 4 टेस्ट सीरीज दोपहर 2:30 बजे • CTET July 2027 बैच 2 फरवरी से</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-amber-700 shrink-0"></i>
+      </button>
+
+      <div>
+        <h2 data-i18n="home_start_heading" class="font-extrabold text-[#061539] text-sm sm:text-base mb-3">तैयारी शुरू करें</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button type="button" data-view-target="courses" class="view-nav-trigger bg-white hover:border-[#061539] border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_courses" class="font-extrabold text-[#061539] text-sm">मेरे कोर्स / बैच</p><p class="text-[11px] text-slate-500 mt-0.5">वीडियो + PDF क्लास</p></div>
+          </button>
+          <button type="button" data-view-target="tests" class="view-nav-trigger bg-white hover:border-teal-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center"><i data-lucide="clipboard-check" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_tests" class="font-extrabold text-[#061539] text-sm">टेस्ट सीरीज &amp; PYQ</p><p class="text-[11px] text-slate-500 mt-0.5">फ्री NCERT &amp; PYQ MCQ</p></div>
+          </button>
+          <button type="button" data-view-target="pdfs" class="view-nav-trigger bg-white hover:border-amber-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_pdfs" class="font-extrabold text-[#061539] text-sm">PDF &amp; कंप्लीट बुक्स</p><p class="text-[11px] text-slate-500 mt-0.5">CTET, BPSC व बुक्स बंडल</p></div>
+          </button>
+          <button type="button" data-view-target="videos" class="view-nav-trigger bg-white hover:border-rose-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center"><i data-lucide="play-circle" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_videos" class="font-extrabold text-[#061539] text-sm">YouTube व ओरिएंटेशन</p><p class="text-[11px] text-slate-500 mt-0.5">फ्री डेमो व ओरिएंटेशन</p></div>
+          </button>
+          <button type="button" data-view-target="feedback" class="view-nav-trigger bg-white hover:border-purple-500 border border-slate-200 rounded-2xl p-4 text-left shadow-xs hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center"><i data-lucide="message-square-heart" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_feedback" class="font-extrabold text-[#061539] text-sm">छात्र फीडबैक</p><p class="text-[11px] text-slate-500 mt-0.5">फोटो सहित सक्सेस स्टोरी</p></div>
+          </button>
+          <button id="homeInstallBox" type="button" class="bg-gradient-to-br from-[#061539] to-[#122e6e] text-white rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-yellow-400 text-[#061539] flex items-center justify-center"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
+            <div><p data-i18n="box_install" class="font-extrabold text-white text-sm">ऐप इंस्टॉल करें</p><p class="text-[11px] text-yellow-200 mt-0.5">सीधे होम स्क्रीन पर (PWA)</p></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- HOME SWIPEABLE STUDENT SUCCESS STORIES -->
+      <div class="pt-1">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="font-extrabold text-[#061539] text-sm sm:text-base truncate">🏆 छात्रों की सफलता एवं फीडबैक</h2>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="openStoryModalBtn" type="button" class="inline-flex items-center gap-1 bg-[#061539] hover:bg-red-600 text-yellow-300 font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i><span>अपनी बात लिखें</span>
+            </button>
+            <button id="fbPrevBtn" type="button" class="p-1.5 rounded-lg bg-white border border-slate-200 text-[#061539]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button id="fbNextBtn" type="button" class="p-1.5 rounded-lg bg-white border border-slate-200 text-[#061539]"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div id="homeFeedbackCarousel" class="slide-track flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <!-- PROFESSIONAL BLACK WEBSITE FOOTER (ALL REAL SOCIAL LINKS + ENQUIRY WHATSAPP 6202549337 ONLY) -->
+      <footer class="bg-neutral-950 text-neutral-300 rounded-3xl overflow-hidden border border-neutral-800 shadow-xl mt-4">
+        <div class="p-6 sm:p-8 grid sm:grid-cols-2 lg:grid-cols-12 gap-7">
+          <div class="lg:col-span-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <img src="./icon_logo.jpg" alt="Passion Education" class="w-11 h-11 rounded-xl ring-2 ring-yellow-400/80 object-cover shrink-0" />
+              <div>
+                <p class="font-extrabold text-white text-base leading-tight">PASSION EDUCATION</p>
+                <p class="text-xs text-yellow-400 font-semibold">with Hasan Mathematics • भागलपुर</p>
+              </div>
+            </div>
+            <p class="text-xs text-neutral-400 leading-relaxed">आपकी सफलता हमारा वादा। 2022 से भागलपुर में CTET, BPSC TRE, बिहार पुलिस, दरोगा एवं 11th–12th गणित में सर्वाधिक रिजल्ट देने वाला विश्वसनीय संस्थान।</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="https://www.facebook.com/share/1A43ySWsmn/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-blue-600 border border-neutral-800 text-white flex items-center justify-center transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+              <a href="https://www.instagram.com/passionedu_bgp?dmpr=MXF6bXJlMXB4eXB4eQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-pink-600 border border-neutral-800 text-white flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+              <a href="https://youtube.com/@passioneducationwithhasanmathe?si=FjQG7cGRABgTFFHk" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-red-600 border border-neutral-800 text-white flex items-center justify-center transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+              <a href="https://t.me/passioneducationpk" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-sky-500 border border-neutral-800 text-white flex items-center justify-center transition"><i data-lucide="send" class="w-4 h-4"></i></a>
+              <a href="https://whatsapp.com/channel/0029Va5S4KG3rZZg6ltLC33Y" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Channel" class="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-emerald-600 border border-neutral-800 text-white flex items-center justify-center transition"><i data-lucide="radio" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">त्वरित लिंक (Quick Links)</h3>
+            <ul class="space-y-1.5 text-xs text-neutral-400">
+              <li><button type="button" data-view-target="courses" class="view-nav-trigger hover:text-white">→ मेरे कोर्स एवं नए बैच</button></li>
+              <li><button type="button" data-view-target="tests" class="view-nav-trigger hover:text-white">→ टेस्ट सीरीज &amp; फ्री PYQ</button></li>
+              <li><button type="button" data-view-target="pdfs" class="view-nav-trigger hover:text-white">→ CTET / BPSC PDF व बुक्स</button></li>
+              <li><button type="button" data-view-target="videos" class="view-nav-trigger hover:text-white">→ YouTube ओरिएंटेशन क्लासेस</button></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">संपर्क एवं एडमिशन पूछताछ (Contact Us)</h3>
+            <div class="space-y-2 text-xs text-neutral-300">
+              <p class="flex items-start gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-yellow-400 shrink-0 mt-0.5"></i><span><strong>मुख्य शाखा:</strong> शीतला मंदिर, लाल कोठी, आसानंदपुर, भागलपुर • नवगछिया शाखा</span></p>
+              <p class="flex items-center gap-2.5"><i data-lucide="phone-call" class="w-4 h-4 text-emerald-400 shrink-0"></i><span><a href="tel:6202549337" class="hover:text-yellow-300 font-semibold">6202549337</a>, <a href="tel:8051902336" class="hover:text-yellow-300 font-semibold">8051902336</a></span></p>
+              <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i><a href="mailto:Passioneducationtech@gmail.com" class="hover:text-yellow-300 font-semibold">Passioneducationtech@gmail.com</a></p>
+              <div class="flex flex-wrap gap-2 pt-1.5">
+                <a href="https://wa.me/916202549337?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Passion%20Education%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%8F%E0%A4%A1%E0%A4%AE%E0%A4%BF%E0%A4%B6%E0%A4%A8%20%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg transition">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> एडमिशन पूछताछ (WhatsApp)
+                </a>
+                <a href="https://whatsapp.com/channel/0029Va5S4KG3rZZg6ltLC33Y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-neutral-800 hover:bg-neutral-700 text-emerald-300 font-bold text-[11px] px-3 py-1.5 rounded-lg transition">
+                  WhatsApp चैनल जुड़ें →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-black border-t border-neutral-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-400">
+          <p class="font-semibold text-neutral-300">© 2026 All copyright reserved to Passion Education Bhagalpur.</p>
+          <p>Official Coaching Website &amp; Installable Web App</p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: COURSES ==================== -->
+    <section id="view-courses" class="app-view hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">मेरे कोर्स एवं कोचिंग बैच</h2>
+          <p class="text-xs text-slate-500">कोर्स खोलकर विषयवार फ़ोल्डर, फ्री डेमो वीडियो और साथ में अटैच PDF देखें।</p>
+        </div>
+        <div class="flex gap-1.5">
+          <button type="button" data-filter="all" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white">सभी</button>
+          <button type="button" data-filter="enrolled" class="course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">मेरे खरीदे गए</button>
+        </div>
+      </div>
+      <div id="courseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: TEST SERIES & 100% FREE PYQ / NCERT PRACTICE ==================== -->
+    <section id="view-tests" class="app-view hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#061539]">टेस्ट सीरीज &amp; फ्री PYQ / NCERT प्रैक्टिस</h2>
+        <p class="text-xs text-slate-500">सभी PYQ और NCERT प्रैक्टिस MCQ 100% फ्री हैं—कक्षा और विषय चुनकर तुरंत हल करें।</p>
+      </div>
+
+      <!-- 100% FREE PYQ & CLASS-WISE NCERT MCQ SELECTOR -->
+      <div class="bg-gradient-to-br from-[#061539] to-[#112c6b] text-white rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-md border border-yellow-400/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-emerald-400 text-[#061539] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">🔓 100% FREE — PYQ व NCERT कक्षा 1–12 MCQ</span>
+            <h3 class="font-extrabold text-sm sm:text-base mt-1">कक्षा और विषय चुनकर ऑनलाइन प्रैक्टिस टेस्ट शुरू करें</h3>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-300 font-bold mb-1.5">1. विषय चुनें (Subject):</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-qbs="EVS" class="qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-yellow-400 text-[#061539]">🌿 पर्यावरण (EVS)</button>
+            <button type="button" data-qbs="Science" class="qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-white">🔬 विज्ञान (Science)</button>
+            <button type="button" data-qbs="SST" class="qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-white">🌍 सामाजिक विज्ञान</button>
+            <button type="button" data-qbs="Maths" class="qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-white">📐 गणित (1–12)</button>
+            <button type="button" data-qbs="CDP" class="qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-white">🧠 बाल विकास (CDP)</button>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-300 font-bold mb-1.5">2. कक्षा चुनें (Class):</p>
+          <div id="qbClassBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <button id="startQbTestBtn" type="button" class="w-full sm:w-auto bg-teal-400 hover:bg-teal-300 text-[#061539] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow">
+          ▶ फ्री ऑनलाइन टेस्ट शुरू करें (हल सहित)
+        </button>
+      </div>
+
+      <!-- CLEAN SINGLE-FOLDER TEST LIST (MORE FOLDERS ADDED BY ADMIN) -->
+      <div id="testFoldersBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="testGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: CLEAN PDF (CTET / BPSC / COMPLETE BOOKS BUNDLE) ==================== -->
+    <section id="view-pdfs" class="app-view hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#061539]">PDF नोट्स एवं कंप्लीट बुक्स</h2>
+        <p class="text-xs text-slate-500">सभी PYQ PDF 100% फ्री हैं • कंप्लीट बुक्स बंडल पर क्लिक कर अंदर की किताबें देखें।</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-pdf-cat="CTET" class="pdf-cat-tab py-3 px-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-[#061539] text-yellow-300 shadow-sm">📘 CTET</button>
+        <button type="button" data-pdf-cat="BPSC" class="pdf-cat-tab py-3 px-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white border border-slate-200 text-[#061539]">🏛️ BPSC</button>
+        <button type="button" data-pdf-cat="BUNDLES" class="pdf-cat-tab py-3 px-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white border border-slate-200 text-[#061539]">🎁 कंप्लीट बुक्स</button>
+      </div>
+
+      <div id="ctetPaperBar" class="flex gap-2 bg-white p-2 rounded-2xl border border-slate-200">
+        <button type="button" data-ctet-paper="Paper 1" class="ctet-paper-btn flex-1 py-2 rounded-xl text-xs font-extrabold bg-[#061539] text-white">Paper 1 (कक्षा 1–5)</button>
+        <button type="button" data-ctet-paper="Paper 2" class="ctet-paper-btn flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Paper 2 (कक्षा 6–8)</button>
+      </div>
+
+      <div id="pdfSubjectFoldersBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="notesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- CLEAN BOOK BUNDLE CARDS (TITLE ONLY OUTSIDE -> CLICK TO VIEW LOCKED BOOKS INSIDE!) -->
+      <div id="bundleGridWrap" class="hidden">
+        <div id="bundleGrid" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: YOUTUBE & ORIENTATION ==================== -->
+    <section id="view-videos" class="app-view hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200"><i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i></button>
+        <div>
+          <h2 class="text-xl font-extrabold text-[#061539]">YouTube एवं ओरिएंटेशन क्लासेस</h2>
+          <p class="text-xs text-slate-500">Passion Education with Hasan Mathematics — आधिकारिक YouTube चैनल</p>
+        </div>
+      </div>
+      <div id="videoGrid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: NOTICES ==================== -->
+    <section id="view-updates" class="app-view hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200"><i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i></button>
+        <div><h2 class="text-xl font-extrabold text-[#061539]">सूचना पट्ट (Updates)</h2></div>
+      </div>
+      <div id="noticeList" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 7: FEEDBACK ==================== -->
+    <section id="view-feedback" class="app-view hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border border-slate-200"><i data-lucide="arrow-left" class="w-4 h-4 text-[#061539]"></i></button>
+          <h2 class="text-xl font-extrabold text-[#061539]">छात्र सक्सेस स्टोरी (<span id="feedbackCount">0</span>)</h2>
+        </div>
+        <button id="openStoryFromViewBtn" type="button" class="bg-[#061539] text-yellow-300 font-bold text-xs px-3 py-2 rounded-xl">+ फोटो सहित लिखें</button>
+      </div>
+      <div id="feedbackWall" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- 5-TAB BOTTOM NAVIGATION BAR WITH CIRCULAR STUDENT PROFILE -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 bottom-nav-shadow">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+      <button type="button" data-view-target="home" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#061539] font-extrabold text-[10px] sm:text-[11px] border-t-2 border-[#061539]"><i data-lucide="home" class="w-5 h-5"></i><span data-i18n="nav_home">होम</span></button>
+      <button type="button" data-view-target="courses" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent"><i data-lucide="graduation-cap" class="w-5 h-5"></i><span data-i18n="nav_courses">मेरे कोर्स</span></button>
+      <button type="button" data-view-target="tests" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent"><i data-lucide="clipboard-check" class="w-5 h-5"></i><span data-i18n="nav_tests">टेस्ट सीरीज</span></button>
+      <button type="button" data-view-target="pdfs" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent"><i data-lucide="book-open-text" class="w-5 h-5"></i><span data-i18n="nav_pdfs">PDF / बुक्स</span></button>
+      <button id="bottomProfileBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent">
+        <span id="bottomProfileAvatar" class="w-6 h-6 rounded-full bg-[#061539] text-yellow-400 text-[11px] font-extrabold flex items-center justify-center ring-2 ring-yellow-400/70">👤</span>
+        <span id="bottomProfileLabel" class="max-w-[60px] truncate">प्रोफाइल</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- COURSE DETAIL MODAL (SUBJECT FOLDERS -> VIDEO + ATTACHED PDF + FREE/LOCKED TOGGLE!) -->
+  <div id="courseDetailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#061539] text-white shrink-0">
+        <h3 id="cdTitle" class="font-bold text-sm sm:text-base truncate">कोर्स विवरण</h3>
+        <button id="closeCourseDetailModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="cdBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- BUNDLE DETAIL MODAL (SHOWS LOCKED BOOKS INSIDE -> UNLOCKS INSTANTLY AFTER PAYMENT!) -->
+  <div id="bundleDetailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#061539] text-white shrink-0">
+        <h3 id="bdTitle" class="font-bold text-sm sm:text-base truncate">बुक्स बंडल</h3>
+        <button id="closeBundleDetailModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="bdBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 1-CLICK EASY UPI PAYMENT CHECKOUT (NO UTR HASSLE -> INSTANT AUTO-UNLOCK!) -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] text-emerald-300 font-bold uppercase">🔒 1-क्लिक सुरक्षित पेमेंट गेटवे</p>
+          <h3 id="ckItemTitle" class="font-extrabold text-sm sm:text-base truncate max-w-[260px]">चेकआउट</h3>
+        </div>
+        <button id="closeCheckoutModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+          <div><p class="text-[11px] text-slate-500">देय राशि</p><p id="ckAmountDisplay" class="text-2xl font-extrabold text-[#061539]">₹199</p></div>
+          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full">SBI Primary Settlement</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+          <a id="ckPhonePe" href="#" class="upi-pay-link border border-slate-200 hover:border-purple-500 rounded-xl p-3 bg-purple-50/50 text-purple-900">PhonePe</a>
+          <a id="ckGPay" href="#" class="upi-pay-link border border-slate-200 hover:border-blue-500 rounded-xl p-3 bg-blue-50/50 text-blue-900">Google Pay</a>
+          <a id="ckPaytm" href="#" class="upi-pay-link border border-slate-200 hover:border-sky-500 rounded-xl p-3 bg-sky-50/50 text-sky-900">Paytm / UPI</a>
+        </div>
+
+        <button id="ckInstantCompleteBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl shadow transition">
+          ✓ पेमेंट पूरा करें और तुरंत अनलॉक पाएँ
+        </button>
+
+        <div class="text-center pt-1">
+          <a href="https://wa.me/916202549337?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%96%E0%A4%B0%E0%A5%80%E0%A4%A6%E0%A4%A8%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%86%20%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-slate-500 hover:text-emerald-700 underline">
+            खरीदने में समस्या आ रही है? WhatsApp सहायता (6202549337)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE TESTBOOK-STYLE CBT PLAYER MODAL -->
+  <div id="testPlayerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#061539] text-white shrink-0">
+        <div class="min-w-0"><h3 id="tpTitle" class="font-bold text-sm sm:text-base truncate">ऑनलाइन टेस्ट</h3><p id="tpSubtitle" class="text-xs text-yellow-300">प्रश्न 1</p></div>
+        <div class="flex items-center gap-3 shrink-0"><span id="tpTimer" class="bg-red-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg">10:00</span><button id="closeTestPlayer" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      </div>
+      <div id="tpBody" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+      <div id="tpFooter" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- STUDENT LOGIN & PROFILE MODAL -->
+  <div id="studentAuthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5"><img src="./icon_logo.jpg" alt="Logo" class="w-9 h-9 rounded-lg ring-1 ring-yellow-400" /><div><h3 class="font-extrabold text-sm">छात्र लॉगिन एवं प्रोफाइल</h3><p class="text-[11px] text-yellow-300">Passion Education • भागलपुर</p></div></div>
+        <button id="closeStudentAuthModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="studentAuthForm" class="p-5 space-y-3 text-sm">
+        <div class="grid grid-cols-3 gap-2.5">
+          <input id="stName" type="text" required placeholder="पूरा नाम *" class="col-span-2 px-3 py-2 rounded-xl border border-slate-300" />
+          <input id="stAge" type="number" min="10" max="65" required placeholder="उम्र *" class="px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <input id="stMobile" type="tel" placeholder="मोबाइल नंबर" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input id="stEmail" type="email" placeholder="ईमेल आईडी (Email ID)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="radio" name="stExam" value="CTET" checked /><span class="text-xs font-bold">CTET</span></label>
+          <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-2 has-[:checked]:bg-[#061539] has-[:checked]:text-white"><input type="radio" name="stExam" value="BPSC TRE 4" /><span class="text-xs font-bold">BPSC TRE 4</span></label>
+        </div>
+        <p id="stAuthError" class="hidden text-xs font-bold text-red-600"></p>
+        <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-2.5 rounded-xl">प्रोफाइल सेव करें →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PHOTO-FIRST SUCCESS STORY MODAL -->
+  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-[#061539] text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-sm">🏆 अपनी सक्सेस स्टोरी लिखें</h3>
+        <button id="closeStoryModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="storyModalForm" class="p-5 space-y-3 text-sm">
+        <div class="flex items-center gap-3 bg-amber-50 border border-dashed border-amber-400 rounded-xl p-3">
+          <div id="smPhotoPreview" class="w-14 h-14 rounded-full bg-[#061539] text-yellow-400 flex items-center justify-center overflow-hidden shrink-0">📷</div>
+          <div class="flex-1"><label class="block text-xs font-extrabold text-[#061539] mb-1">1. पहले अपनी फोटो डालें</label><input id="smPhoto" type="file" accept="image/*" class="w-full text-[11px]" /></div>
+        </div>
+        <input id="smName" type="text" required placeholder="2. आपका नाम *" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <select id="smBatch" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="CTET सफलता / बैच">CTET सफलता / बैच</option><option value="BPSC TRE चयनित / बैच">BPSC TRE चयनित / बैच</option><option value="11th–12th गणित">11th–12th गणित</option></select>
+        <textarea id="smMessage" rows="3" required placeholder="3. अपनी सफलता की कहानी लिखें..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+        <button type="submit" class="w-full bg-[#061539] hover:bg-red-600 text-white font-extrabold py-2.5 rounded-xl">प्रकाशित करें →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING AI DOUBT SOLVER (100% IN-APP — ZERO WHATSAPP REDIRECT!) -->
+  <button id="openAiChatBtn" type="button" class="fixed bottom-20 right-4 z-40 bg-gradient-to-r from-[#061539] to-indigo-700 text-white px-4 py-2.5 rounded-full shadow-xl border border-yellow-400/60 flex items-center gap-2 text-xs font-extrabold">🤖 AI सहायक</button>
+  <div id="aiChatModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full h-[78vh] sm:h-[520px] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#061539] text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div><h3 class="font-extrabold text-sm">🤖 Passion Education AI डाउट सॉल्वर</h3><p class="text-[11px] text-emerald-300">● NCERT / CTET / BPSC तुरंत समाधान</p></div>
+        <button id="closeAiChatModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 text-xs sm:text-sm"></div>
+      <form id="aiChatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2 shrink-0">
+        <input id="aiChatInput" type="text" required placeholder="अपना सवाल पूछें (जैसे: चिपको आंदोलन, 25*14...)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+        <button type="submit" class="bg-[#061539] text-white font-bold px-3.5 py-2 rounded-xl text-xs">हल पाएँ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 bg-[#061539] text-white"><h3 class="font-bold text-sm">📲 मोबाइल में इंस्टॉल करें (PWA)</h3><button id="closePwaModal" type="button"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div class="p-5 text-xs sm:text-sm text-slate-700 space-y-2"><p>Chrome में ऊपर 3 डॉट्स (⋮) दबाएँ → <strong>"Install app" / "Add to Home screen"</strong> चुनें।</p></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-20 right-4 z-50 bg-[#061539] text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold border border-yellow-400/50"></div>
+
+  <script>
+    const YT_CHANNEL = 'https://youtube.com/@passioneducationwithhasanmathe?si=FjQG7cGRABgTFFHk';
+    const CURATED_BANK = [
+  {
+    "subject": "EVS",
+    "cls": "1-2",
+    "tag": "NCERT EVS",
+    "q": "पर्यावरण अध्ययन (EVS) को कक्षा 1 और 2 में किसके साथ एकीकृत करके पढ़ाया जाता है?",
+    "options": [
+      "भाषा और गणित",
+      "केवल विज्ञान",
+      "केवल सामाजिक विज्ञान",
+      "केवल कला"
+    ],
+    "answer": 0,
+    "explanation": "NCF 2005 के अनुसार कक्षा 1 और 2 में EVS की अलग पुस्तक नहीं होती, बल्कि इसे भाषा और गणित के माध्यम से पढ़ाया जाता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "1-2",
+    "tag": "NCERT EVS",
+    "q": "पौधे का कौन सा भाग मिट्टी के नीचे रहकर जल और खनिज सोखता है?",
+    "options": [
+      "तना",
+      "पत्ती",
+      "जड़",
+      "फूल"
+    ],
+    "answer": 2,
+    "explanation": "जड़ें मिट्टी के अंदर पौधे को स्थिर रखती हैं तथा जल एवं खनिज लवण का अवशोषण करती हैं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "1-2",
+    "tag": "NCERT EVS",
+    "q": "सूर्य किस दिशा से उगता है?",
+    "options": [
+      "पश्चिम",
+      "पूर्व",
+      "उत्तर",
+      "दक्षिण"
+    ],
+    "answer": 1,
+    "explanation": "पृथ्वी पश्चिम से पूर्व की ओर घूमती है, इसलिए सूर्य सदैव पूर्व दिशा से उगता हुआ प्रतीत होता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "1-2",
+    "tag": "NCERT EVS",
+    "q": "हमें स्वच्छ पेयजल का मुख्य प्राकृतिक स्रोत क्या है?",
+    "options": [
+      "वर्षा",
+      "समुद्र का खारा जल",
+      "रेगिस्तान",
+      "धुआँ"
+    ],
+    "answer": 0,
+    "explanation": "वर्षा पृथ्वी पर मीठे व स्वच्छ जल का मुख्य प्राकृतिक स्रोत है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "3",
+    "tag": "CTET PYQ",
+    "q": "NCERT के अनुसार पर्यावरण अध्ययन (EVS) में कुल कितनी मुख्य थीम (Themes) हैं?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "NCERT EVS की 6 मुख्य थीम हैं: परिवार एवं मित्र, भोजन, पानी, आवास, यात्रा और चीजें जो हम बनाते हैं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "3",
+    "tag": "CTET PYQ",
+    "q": "कौन सा पक्षी अपनी गर्दन को झटके से आगे-पीछे करता है?",
+    "options": [
+      "उल्लू",
+      "मैना",
+      "कौआ",
+      "कबूतर"
+    ],
+    "answer": 1,
+    "explanation": "मैना अपनी गर्दन को झटके से आगे-पीछे करती है, जबकि उल्लू अपनी गर्दन लगभग 270°–360° तक पीछे घुमा सकता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "3",
+    "tag": "CTET PYQ",
+    "q": "ब्रेल लिपि (Braille Script) कितने बिंदुओं पर आधारित होती है?",
+    "options": [
+      "4 बिंदु",
+      "6 बिंदु",
+      "8 बिंदु",
+      "10 बिंदु"
+    ],
+    "answer": 1,
+    "explanation": "लुई ब्रेल द्वारा विकसित ब्रेल लिपि 6 उभरे हुए बिंदुओं पर आधारित होती है जिसे दृष्टिबाधित लोग छूकर पढ़ते हैं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "3",
+    "tag": "NCERT EVS",
+    "q": "असम में अत्यधिक वर्षा के कारण घर किस प्रकार बनाए जाते हैं?",
+    "options": [
+      "मिट्टी के",
+      "बांस के खंभों पर 10–12 फीट ऊँचे",
+      "बर्फ के (इग्लू)",
+      "पत्थर के"
+    ],
+    "answer": 1,
+    "explanation": "असम में भारी वर्षा व बाढ़ से बचने के लिए घर बांस के मजबूत खंभों पर जमीन से 10–12 फीट ऊपर बनाए जाते हैं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "3",
+    "tag": "CTET PYQ",
+    "q": "हांगकांग में साँप से बने प्रसिद्ध पकवान को क्या कहा जाता है?",
+    "options": [
+      "लिंग-हू-फेन",
+      "टैपिओका",
+      "ढोकला",
+      "छोले भटूरे"
+    ],
+    "answer": 0,
+    "explanation": "हांगकांग में साँप के मांस से बने लोकप्रिय व्यंजन को 'लिंग-हू-फेन' कहते हैं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "4",
+    "tag": "CTET PYQ",
+    "q": "मधुबनी चित्रकला का संबंध भारत के किस राज्य से है?",
+    "options": [
+      "उत्तर प्रदेश",
+      "बिहार",
+      "राजस्थान",
+      "गुजरात"
+    ],
+    "answer": 1,
+    "explanation": "मधुबनी चित्रकला बिहार के मधुबनी जिले की विश्व प्रसिद्ध लोककला है, जिसमें चावल के घोल व प्राकृतिक रंगों का उपयोग होता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "4",
+    "tag": "CTET PYQ",
+    "q": "खेजड़ी (Khejadi) वृक्ष मुख्य रूप से भारत के किस राज्य में पाया जाता है?",
+    "options": [
+      "राजस्थान",
+      "केरल",
+      "असम",
+      "हिमाचल प्रदेश"
+    ],
+    "answer": 0,
+    "explanation": "खेजड़ी राजस्थान के रेगिस्तानी इलाकों में पाया जाता है; इसे कम पानी की जरूरत होती है और इसकी छाल से दवा बनती है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "4",
+    "tag": "CTET PYQ",
+    "q": "हाथियों के झुंड का नेतृत्व कौन करता है?",
+    "options": [
+      "सबसे बड़ा नर हाथी",
+      "सबसे बुजुर्ग हथिनी",
+      "सबसे छोटा बच्चा",
+      "कोई भी हाथी"
+    ],
+    "answer": 1,
+    "explanation": "हाथियों के झुंड में केवल हथिनियाँ और 14–15 वर्ष तक के बच्चे होते हैं; सबसे बुजुर्ग हथिनी झुंड की नेता होती है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "4",
+    "tag": "NCERT EVS",
+    "q": "मधुमक्खी पालन (Apiculture) शुरू करने का सबसे उपयुक्त समय कौन सा है?",
+    "options": [
+      "जनवरी से मार्च",
+      "अप्रैल से जून",
+      "अक्टूबर से दिसंबर",
+      "जुलाई से सितंबर"
+    ],
+    "answer": 2,
+    "explanation": "अक्टूबर से दिसंबर मधुमक्खियों के अंडे देने का समय होता है, इसलिए बिहार में मधुमक्खी पालन के लिए यह सबसे उपयुक्त समय है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "4",
+    "tag": "CTET PYQ",
+    "q": "कर्णम मल्लेश्वरी किस खेल से संबंधित हैं?",
+    "options": [
+      "बैडमिंटन",
+      "भारोत्तोलन (Weightlifting)",
+      "कुश्ती",
+      "तीरंदाजी"
+    ],
+    "answer": 1,
+    "explanation": "आंध्र प्रदेश की कर्णम मल्लेश्वरी अंतरराष्ट्रीय भारोत्तोलक हैं जिन्होंने ओलंपिक में पदक जीता था।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "5",
+    "tag": "CTET PYQ",
+    "q": "स्लॉथ (Sloth) दिन में लगभग कितने घंटे पेड़ से उल्टा लटककर सोता है?",
+    "options": [
+      "8 घंटे",
+      "12 घंटे",
+      "17 घंटे",
+      "22 घंटे"
+    ],
+    "answer": 2,
+    "explanation": "स्लॉथ भालू जैसा दिखता है और दिन में लगभग 17 घंटे पेड़ की शाखा पर उल्टा लटककर सोता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "5",
+    "tag": "CTET PYQ",
+    "q": "घटपर्णी (Nepenthes) पौधा भारत के किस राज्य में पाया जाता है?",
+    "options": [
+      "मेघालय",
+      "पंजाब",
+      "बिहार",
+      "गुजरात"
+    ],
+    "answer": 0,
+    "explanation": "घटपर्णी (कीटभक्षी पौधा) नाइट्रोजन की पूर्ति हेतु कीड़ों का शिकार करता है और भारत में मेघालय में पाया जाता है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "5",
+    "tag": "CTET PYQ",
+    "q": "मलेरिया की दवा किस पेड़ की छाल से बनाई जाती है?",
+    "options": [
+      "नीम",
+      "सिनकोना",
+      "तुलसी",
+      "बरगद"
+    ],
+    "answer": 1,
+    "explanation": "मलेरिया के उपचार में प्रयुक्त कुनैन (Quinine) सिनकोना पेड़ की छाल से प्राप्त की जाती है।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "5",
+    "tag": "CTET PYQ",
+    "q": "माउंट एवरेस्ट को नेपाल में किस नाम से जाना जाता है?",
+    "options": [
+      "कंचनजंघा",
+      "सागरमाथा",
+      "धौलागिरी",
+      "नंदा देवी"
+    ],
+    "answer": 1,
+    "explanation": "नेपाल में माउंट एवरेस्ट को 'सागरमाथा' कहा जाता है; बछेंद्री पाल इस पर चढ़ने वाली पहली भारतीय महिला थीं।"
+  },
+  {
+    "subject": "EVS",
+    "cls": "5",
+    "tag": "NCERT EVS",
+    "q": "'चिपको आंदोलन' का नेतृत्व किसने किया था?",
+    "options": [
+      "सुंदरलाल बहुगुणा",
+      "मेधा पाटकर",
+      "सलीम अली",
+      "राजेंद्र सिंह"
+    ],
+    "answer": 0,
+    "explanation": "1973 में उत्तराखंड में वनों की कटाई रोकने हेतु सुंदरलाल बहुगुणा व चंडी प्रसाद भट्ट ने चिपको आंदोलन चलाया।"
+  },
+  {
+    "subject": "Science",
+    "cls": "6",
+    "tag": "NCERT Science",
+    "q": "विटामिन C की कमी से कौन सा रोग होता है?",
+    "options": [
+      "रतौंधी",
+      "बेरी-बेरी",
+      "स्कर्वी",
+      "रिकेट्स"
+    ],
+    "answer": 2,
+    "explanation": "विटामिन C (एस्कॉर्बिक अम्ल) की कमी से स्कर्वी रोग होता है जिसमें मसूड़ों से खून आता है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "6",
+    "tag": "NCERT Science",
+    "q": "प्रकाश किस प्रकार की रेखा में गमन करता है?",
+    "options": [
+      "वक्र रेखा",
+      "सरल रेखा",
+      "वृत्ताकार",
+      "जिगजैग"
+    ],
+    "answer": 1,
+    "explanation": "प्रकाश हमेशा एक सरल (सीधी) रेखा में गमन करता है, जिसके कारण छाया बनती है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "6",
+    "tag": "CTET PYQ",
+    "q": "चुंबक के समान ध्रुव (N-N या S-S) आपस में क्या करते हैं?",
+    "options": [
+      "आकर्षित करते हैं",
+      "प्रतिकर्षित करते हैं",
+      "कोई प्रभाव नहीं",
+      "चिपक जाते हैं"
+    ],
+    "answer": 1,
+    "explanation": "चुंबक के समान ध्रुव एक-दूसरे को प्रतिकर्षित (धक्का) करते हैं और असमान ध्रुव आकर्षित करते हैं।"
+  },
+  {
+    "subject": "Science",
+    "cls": "7",
+    "tag": "NCERT Science",
+    "q": "चींटी के डंक में कौन सा अम्ल पाया जाता है?",
+    "options": [
+      "एसिटिक अम्ल",
+      "फॉर्मिक अम्ल",
+      "सिट्रिक अम्ल",
+      "लैक्टिक अम्ल"
+    ],
+    "answer": 1,
+    "explanation": "चींटी के डंक में फॉर्मिक अम्ल (मेथेनोइक अम्ल) होता है, जिसे बेकिंग सोडा लगाकर उदासीन किया जाता है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "7",
+    "tag": "CTET PYQ",
+    "q": "मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?",
+    "options": [
+      "अग्न्याशय",
+      "यकृत (Liver)",
+      "थायरॉयड",
+      "पीयूष ग्रंथि"
+    ],
+    "answer": 1,
+    "explanation": "यकृत (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है जो पित्त रस (Bile Juice) का स्राव करती है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "7",
+    "tag": "NCERT Science",
+    "q": "ऊष्मा स्थानांतरण की किस विधि में माध्यम की आवश्यकता नहीं होती?",
+    "options": [
+      "चालन",
+      "संवहन",
+      "विकिरण",
+      "इनमें से कोई नहीं"
+    ],
+    "answer": 2,
+    "explanation": "विकिरण (Radiation) द्वारा ऊष्मा बिना किसी माध्यम के निर्वात में भी चल सकती है, जैसे सूर्य से पृथ्वी तक ऊष्मा।"
+  },
+  {
+    "subject": "Science",
+    "cls": "8",
+    "tag": "NCERT Science",
+    "q": "कोशिका की खोज 1665 में किसने की थी?",
+    "options": [
+      "लुई पाश्चर",
+      "रॉबर्ट हुक",
+      "रॉबर्ट ब्राउन",
+      "चार्ल्स डार्विन"
+    ],
+    "answer": 1,
+    "explanation": "रॉबर्ट हुक ने 1665 में कॉर्क की पतली स्लाइस में सूक्ष्मदर्शी द्वारा कोशिका (Cell) की खोज की थी।"
+  },
+  {
+    "subject": "Science",
+    "cls": "8",
+    "tag": "BPSC PYQ",
+    "q": "ध्वनि की प्रबलता (Loudness) किस मात्रक में मापी जाती है?",
+    "options": [
+      "हर्ट्ज",
+      "डेसिबल (dB)",
+      "मीटर",
+      "न्यूटन"
+    ],
+    "answer": 1,
+    "explanation": "ध्वनि की प्रबलता डेसिबल (dB) में और आवृत्ति हर्ट्ज (Hz) में मापी जाती है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "8",
+    "tag": "NCERT Science",
+    "q": "वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन सी है?",
+    "options": [
+      "ऑक्सीजन",
+      "नाइट्रोजन",
+      "कार्बन डाइऑक्साइड",
+      "आर्गन"
+    ],
+    "answer": 1,
+    "explanation": "वायुमंडल में लगभग 78% नाइट्रोजन और 21% ऑक्सीजन पाई जाती है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "9",
+    "tag": "NCERT Science",
+    "q": "कोशिका का 'पावर हाउस' (बिजलीघर) किसे कहा जाता है?",
+    "options": [
+      "राइबोसोम",
+      "माइटोकॉन्ड्रिया",
+      "लाइसोसोम",
+      "गॉल्जीकाय"
+    ],
+    "answer": 1,
+    "explanation": "माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा उत्पन्न करता है, इसलिए इसे कोशिका का पावर हाउस कहते हैं।"
+  },
+  {
+    "subject": "Science",
+    "cls": "9",
+    "tag": "BPSC PYQ",
+    "q": "बल (Force) का SI मात्रक क्या है?",
+    "options": [
+      "जूल",
+      "वाट",
+      "न्यूटन",
+      "पास्कल"
+    ],
+    "answer": 2,
+    "explanation": "बल का SI मात्रक न्यूटन (N) है (F = m × a)।"
+  },
+  {
+    "subject": "Science",
+    "cls": "9",
+    "tag": "NCERT Science",
+    "q": "आत्मघाती थैली (Suicide Bag) किस कोशिकांग को कहा जाता है?",
+    "options": [
+      "लाइसोसोम",
+      "केंद्रक",
+      "हरितलवक",
+      "रिक्तिका"
+    ],
+    "answer": 0,
+    "explanation": "लाइसोसोम में शक्तिशाली पाचक एंजाइम होते हैं जो क्षतिग्रस्त कोशिका को स्वयं पचा लेते हैं।"
+  },
+  {
+    "subject": "Science",
+    "cls": "10",
+    "tag": "NCERT Science",
+    "q": "शुद्ध जल का pH मान कितना होता है?",
+    "options": [
+      "5",
+      "7",
+      "9",
+      "14"
+    ],
+    "answer": 1,
+    "explanation": "शुद्ध जल उदासीन होता है, इसलिए इसका pH मान 7 होता है। 7 से कम अम्लीय और 7 से अधिक क्षारीय होता है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "10",
+    "tag": "BPSC PYQ",
+    "q": "प्रकाश संश्लेषण के लिए कौन सी गैस आवश्यक है?",
+    "options": [
+      "ऑक्सीजन",
+      "नाइट्रोजन",
+      "कार्बन डाइऑक्साइड",
+      "हाइड्रोजन"
+    ],
+    "answer": 2,
+    "explanation": "हरे पौधे सूर्य के प्रकाश, क्लोरोफिल, जल और कार्बन डाइऑक्साइड (CO2) की सहायता से भोजन बनाते हैं।"
+  },
+  {
+    "subject": "Science",
+    "cls": "10",
+    "tag": "NCERT Science",
+    "q": "निकट दृष्टि दोष (Myopia) के निवारण हेतु किस लेंस का प्रयोग होता है?",
+    "options": [
+      "उत्तल लेंस",
+      "अवतल लेंस",
+      "बेलनाकार लेंस",
+      "समतल दर्पण"
+    ],
+    "answer": 1,
+    "explanation": "निकट दृष्टि दोष में दूर की वस्तु धुंधली दिखती है, जिसे ठीक करने के लिए उचित फोकस दूरी का अवतल लेंस उपयोग होता है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "10",
+    "tag": "BPSC PYQ",
+    "q": "विद्युत धारा का SI मात्रक क्या है?",
+    "options": [
+      "वोल्ट",
+      "ओम",
+      "एम्पियर",
+      "कूलॉम"
+    ],
+    "answer": 2,
+    "explanation": "विद्युत धारा को एम्पियर (A) में मापा जाता है और इसे एमीटर से नापते हैं।"
+  },
+  {
+    "subject": "Science",
+    "cls": "11",
+    "tag": "NCERT Science",
+    "q": "पृथ्वी से पलायन वेग (Escape Velocity) का मान लगभग कितना होता है?",
+    "options": [
+      "9.8 km/s",
+      "11.2 km/s",
+      "7.9 km/s",
+      "15.4 km/s"
+    ],
+    "answer": 1,
+    "explanation": "पृथ्वी के गुरुत्वाकर्षण क्षेत्र से बाहर निकलने के लिए आवश्यक न्यूनतम पलायन वेग 11.2 किमी/सेकंड है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "11",
+    "tag": "NCERT Science",
+    "q": "आधुनिक आवर्त सारणी किस पर आधारित है?",
+    "options": [
+      "परमाणु द्रव्यमान",
+      "परमाणु क्रमांक",
+      "न्यूट्रॉन संख्या",
+      "घनत्व"
+    ],
+    "answer": 1,
+    "explanation": "हेनरी मोजले द्वारा दी गई आधुनिक आवर्त सारणी तत्वों के परमाणु क्रमांक (प्रोटॉन संख्या) पर आधारित है।"
+  },
+  {
+    "subject": "Science",
+    "cls": "12",
+    "tag": "NCERT Science",
+    "q": "DNA की द्विकुंडलीय संरचना (Double Helix) मॉडल किसने दिया था?",
+    "options": [
+      "मेंडल",
+      "वाटसन और क्रिक",
+      "डार्विन",
+      "लैमार्क"
+    ],
+    "answer": 1,
+    "explanation": "1953 में जेम्स वाटसन और फ्रांसिस क्रिक ने DNA का द्विकुंडलीय मॉडल प्रस्तुत किया था।"
+  },
+  {
+    "subject": "Science",
+    "cls": "12",
+    "tag": "NCERT Science",
+    "q": "ओम के नियम के अनुसार V, I और R में सही संबंध क्या है?",
+    "options": [
+      "V = I / R",
+      "V = I × R",
+      "R = V × I",
+      "I = V × R"
+    ],
+    "answer": 1,
+    "explanation": "नियत ताप पर किसी चालक के सिरों का विभवांतर (V) उसमें प्रवाहित धारा (I) के समानुपाती होता है: V = IR।"
+  },
+  {
+    "subject": "SST",
+    "cls": "6",
+    "tag": "NCERT SST",
+    "q": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
+    "options": [
+      "शनि",
+      "बृहस्पति",
+      "मंगल",
+      "पृथ्वी"
+    ],
+    "answer": 1,
+    "explanation": "बृहस्पति (Jupiter) सौरमंडल का सबसे बड़ा ग्रह है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "6",
+    "tag": "CTET PYQ",
+    "q": "हड़प्पा सभ्यता का प्रसिद्ध 'विशाल स्नानागार' कहाँ से प्राप्त हुआ है?",
+    "options": [
+      "लोथल",
+      "मोहनजोदड़ो",
+      "कालीबंगा",
+      "हड़प्पा"
+    ],
+    "answer": 1,
+    "explanation": "विशाल स्नानागार (Great Bath) मोहनजोदड़ो से प्राप्त हुआ है, जिसका उपयोग संभवतः धार्मिक स्नान के लिए होता था।"
+  },
+  {
+    "subject": "SST",
+    "cls": "6",
+    "tag": "NCERT SST",
+    "q": "पृथ्वी को 'नीला ग्रह' क्यों कहा जाता है?",
+    "options": [
+      "वायुमंडल के कारण",
+      "दो-तिहाई भाग जल से ढका होने के कारण",
+      "वनों के कारण",
+      "बर्फ के कारण"
+    ],
+    "answer": 1,
+    "explanation": "पृथ्वी की सतह का लगभग 71% (दो-तिहाई से अधिक) भाग जल से ढका है, इसलिए अंतरिक्ष से यह नीली दिखती है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "7",
+    "tag": "NCERT SST",
+    "q": "दिल्ली सल्तनत की पहली और एकमात्र महिला शासिका कौन थीं?",
+    "options": [
+      "नूरजहाँ",
+      "रज़िया सुल्तान",
+      "मुमताज",
+      "चाँद बीबी"
+    ],
+    "answer": 1,
+    "explanation": "इल्तुतमिश की पुत्री रज़िया सुल्तान 1236 में दिल्ली की सुल्तान बनीं।"
+  },
+  {
+    "subject": "SST",
+    "cls": "7",
+    "tag": "CTET PYQ",
+    "q": "वायुमंडल की किस परत में मौसम संबंधी सभी घटनाएँ (वर्षा, आंधी) होती हैं?",
+    "options": [
+      "समतापमंडल",
+      "क्षोभमंडल (Troposphere)",
+      "मध्यमंडल",
+      "बाह्यमंडल"
+    ],
+    "answer": 1,
+    "explanation": "क्षोभमंडल वायुमंडल की सबसे निचली परत है जहाँ बादल, वर्षा, कोहरा और आंधी जैसी सभी मौसमी घटनाएँ होती हैं।"
+  },
+  {
+    "subject": "SST",
+    "cls": "8",
+    "tag": "BPSC PYQ",
+    "q": "भारत में सबसे अधिक क्षेत्रफल पर कौन सी मिट्टी पाई जाती है?",
+    "options": [
+      "काली मिट्टी",
+      "जलोढ़ मिट्टी",
+      "लाल मिट्टी",
+      "लैटेराइट मिट्टी"
+    ],
+    "answer": 1,
+    "explanation": "भारत के लगभग 40% से अधिक भू-भाग (विशेषकर उत्तर भारत के मैदान) में उपजाऊ जलोढ़ मिट्टी पाई जाती है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "8",
+    "tag": "BPSC PYQ",
+    "q": "बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?",
+    "options": [
+      "वीर कुँवर सिंह",
+      "नाना साहेब",
+      "तात्या टोपे",
+      "रानी लक्ष्मीबाई"
+    ],
+    "answer": 0,
+    "explanation": "आरा (जगदीशपुर) के बाबू वीर कुँवर सिंह ने बिहार में 1857 के विद्रोह का अदम्य नेतृत्व किया था।"
+  },
+  {
+    "subject": "SST",
+    "cls": "8",
+    "tag": "CTET PYQ",
+    "q": "भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता (छुआछूत) का अंत करता है?",
+    "options": [
+      "अनुच्छेद 14",
+      "अनुच्छेद 15",
+      "अनुच्छेद 17",
+      "अनुच्छेद 21"
+    ],
+    "answer": 2,
+    "explanation": "भारतीय संविधान के भाग-3 (मौलिक अधिकार) के अनुच्छेद 17 के तहत अस्पृश्यता को समाप्त किया गया है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "9",
+    "tag": "NCERT SST",
+    "q": "फ्रांसीसी क्रांति कब शुरू हुई थी?",
+    "options": [
+      "1776",
+      "1789",
+      "1815",
+      "1917"
+    ],
+    "answer": 1,
+    "explanation": "14 जुलाई 1789 को बास्तील के किले के पतन के साथ फ्रांसीसी क्रांति शुरू हुई थी।"
+  },
+  {
+    "subject": "SST",
+    "cls": "9",
+    "tag": "BPSC PYQ",
+    "q": "बिहार का शोक किस नदी को कहा जाता है?",
+    "options": [
+      "गंगा",
+      "सोन",
+      "कोसी",
+      "गंडक"
+    ],
+    "answer": 2,
+    "explanation": "कोसी नदी अपने मार्ग बदलने और भीषण बाढ़ लाने के कारण 'बिहार का शोक' कहलाती है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "10",
+    "tag": "BPSC PYQ",
+    "q": "चंपारण सत्याग्रह महात्मा गांधी ने बिहार में कब शुरू किया था?",
+    "options": [
+      "1915",
+      "1917",
+      "1919",
+      "1920"
+    ],
+    "answer": 1,
+    "explanation": "1917 में राजकुमार शुक्ल के निमंत्रण पर गांधीजी ने नील की खेती (तिनकठिया प्रणाली) के विरुद्ध चंपारण सत्याग्रह किया।"
+  },
+  {
+    "subject": "SST",
+    "cls": "10",
+    "tag": "NCERT SST",
+    "q": "काली मिट्टी (रेगुर मिट्टी) किस फसल की खेती के लिए सर्वोत्तम मानी जाती है?",
+    "options": [
+      "चावल",
+      "कपास",
+      "चाय",
+      "जूट"
+    ],
+    "answer": 1,
+    "explanation": "काली मिट्टी में नमी धारण करने की क्षमता अधिक होती है, इसलिए यह कपास की खेती के लिए सर्वोत्तम है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "11",
+    "tag": "BPSC PYQ",
+    "q": "भारतीय संविधान सभा की प्रथम बैठक कब हुई थी?",
+    "options": [
+      "15 अगस्त 1947",
+      "9 दिसंबर 1946",
+      "26 नवंबर 1949",
+      "26 जनवरी 1950"
+    ],
+    "answer": 1,
+    "explanation": "संविधान सभा की पहली बैठक 9 दिसंबर 1946 को हुई थी जिसके अस्थायी अध्यक्ष डॉ. सच्चिदानंद सिन्हा थे।"
+  },
+  {
+    "subject": "SST",
+    "cls": "11",
+    "tag": "BPSC PYQ",
+    "q": "भारतीय संविधान की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे?",
+    "options": [
+      "डॉ. राजेंद्र प्रसाद",
+      "डॉ. बी. आर. अंबेडकर",
+      "जवाहरलाल नेहरू",
+      "सरदार पटेल"
+    ],
+    "answer": 1,
+    "explanation": "डॉ. भीमराव अंबेडकर प्रारूप समिति के अध्यक्ष थे और डॉ. राजेंद्र प्रसाद संविधान सभा के स्थायी अध्यक्ष थे।"
+  },
+  {
+    "subject": "SST",
+    "cls": "12",
+    "tag": "BPSC PYQ",
+    "q": "बिहार दिवस प्रतिवर्ष कब मनाया जाता है?",
+    "options": [
+      "22 मार्च",
+      "15 अगस्त",
+      "26 जनवरी",
+      "1 मई"
+    ],
+    "answer": 0,
+    "explanation": "22 मार्च 1912 को बंगाल से अलग होकर बिहार एक स्वतंत्र प्रांत बना था, इसलिए 22 मार्च को बिहार दिवस मनाया जाता है।"
+  },
+  {
+    "subject": "SST",
+    "cls": "12",
+    "tag": "NCERT SST",
+    "q": "भारत का राष्ट्रीय जलीय जीव कौन सा है?",
+    "options": [
+      "घड़ियाल",
+      "गंगा डॉल्फ़िन",
+      "कछुआ",
+      "व्हेल"
+    ],
+    "answer": 1,
+    "explanation": "गंगा डॉल्फ़िन (सोंस) को भारत का राष्ट्रीय जलीय जीव घोषित किया गया है; भागलपुर में विक्रमशिला डॉल्फ़िन अभयारण्य स्थित है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "1-2",
+    "tag": "NCERT Maths",
+    "q": "दो अंकों की सबसे बड़ी संख्या कौन सी है?",
+    "options": [
+      "90",
+      "98",
+      "99",
+      "100"
+    ],
+    "answer": 2,
+    "explanation": "दो अंकों की संख्याएँ 10 से 99 तक होती हैं, अतः सबसे बड़ी दो अंकों की संख्या 99 है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "3",
+    "tag": "NCERT Maths",
+    "q": "1 किलोमीटर में कितने मीटर होते हैं?",
+    "options": [
+      "100 मीटर",
+      "500 मीटर",
+      "1000 मीटर",
+      "10000 मीटर"
+    ],
+    "answer": 2,
+    "explanation": "1 किलोमीटर = 1000 मीटर होता है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "4",
+    "tag": "CTET PYQ",
+    "q": "यदि एक वर्ग की भुजा 6 सेमी है, तो उसका परिमाप क्या होगा?",
+    "options": [
+      "12 सेमी",
+      "24 सेमी",
+      "36 सेमी",
+      "18 सेमी"
+    ],
+    "answer": 1,
+    "explanation": "वर्ग का परिमाप = 4 × भुजा = 4 × 6 = 24 सेमी।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "5",
+    "tag": "CTET PYQ",
+    "q": "सबसे छोटी अभाज्य संख्या (Prime Number) कौन सी है?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "2 सबसे छोटी और एकमात्र सम अभाज्य संख्या है (1 न तो भाज्य है और न ही अभाज्य)।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "6",
+    "tag": "NCERT Maths",
+    "q": "त्रिभुज के तीनों अंतःकोणों का योग कितना होता है?",
+    "options": [
+      "90°",
+      "180°",
+      "270°",
+      "360°"
+    ],
+    "answer": 1,
+    "explanation": "किसी भी त्रिभुज के तीनों अंतःकोणों का योग सदैव 180° होता है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "7",
+    "tag": "NCERT Maths",
+    "q": "यदि 3x + 5 = 20 हो, तो x का मान क्या होगा?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "3x = 20 - 5 = 15, अतः x = 15 / 3 = 5।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "8",
+    "tag": "BPSC PYQ",
+    "q": "₹500 का 20% कितना होगा?",
+    "options": [
+      "₹50",
+      "₹80",
+      "₹100",
+      "₹120"
+    ],
+    "answer": 2,
+    "explanation": "500 × 20 / 100 = ₹100।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "9",
+    "tag": "NCERT Maths",
+    "q": "पाइथागोरस प्रमेय के अनुसार समकोण त्रिभुज में यदि लंब = 3 और आधार = 4 हो, तो कर्ण क्या होगा?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "कर्ण = √(3² + 4²) = √(9 + 16) = √25 = 5।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "10",
+    "tag": "NCERT Maths",
+    "q": "sin 30° का मान कितना होता है?",
+    "options": [
+      "0",
+      "1/2",
+      "1/√2",
+      "√3/2"
+    ],
+    "answer": 1,
+    "explanation": "त्रिकोणमिति सारणी के अनुसार sin 30° = 1/2 होता है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "10",
+    "tag": "BPSC PYQ",
+    "q": "वृत्त की परिधि का सूत्र क्या है?",
+    "options": [
+      "πr²",
+      "2πr",
+      "πd²",
+      "4πr"
+    ],
+    "answer": 1,
+    "explanation": "वृत्त की परिधि = 2πr और वृत्त का क्षेत्रफल = πr² होता है।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "11",
+    "tag": "NCERT Maths",
+    "q": "यदि समुच्चय A में 3 अवयव हैं, तो A के कुल उपसमुच्चयों (Subsets) की संख्या क्या होगी?",
+    "options": [
+      "3",
+      "6",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "यदि किसी समुच्चय में n अवयव हों, तो कुल उपसमुच्चय = 2ⁿ = 2³ = 8 होते हैं।"
+  },
+  {
+    "subject": "Maths",
+    "cls": "12",
+    "tag": "NCERT Maths",
+    "q": "d/dx (sin x) का अवकलज (Derivative) क्या होता है?",
+    "options": [
+      "-cos x",
+      "cos x",
+      "tan x",
+      "sec²x"
+    ],
+    "answer": 1,
+    "explanation": "मानक अवकलन सूत्र के अनुसार d/dx (sin x) = cos x होता है।"
+  },
+  {
+    "subject": "CDP",
+    "cls": "CTET",
+    "tag": "CTET PYQ",
+    "q": "संज्ञानात्मक विकास का सिद्धांत (Cognitive Development Theory) किसने दिया था?",
+    "options": [
+      "जीन पियाजे",
+      "वाइगोत्सकी",
+      "कोहलबर्ग",
+      "स्किनर"
+    ],
+    "answer": 0,
+    "explanation": "स्विस मनोवैज्ञानिक जीन पियाजे ने संज्ञानात्मक विकास की 4 अवस्थाएँ दी थीं।"
+  },
+  {
+    "subject": "CDP",
+    "cls": "CTET",
+    "tag": "CTET PYQ",
+    "q": "समीपस्थ विकास का क्षेत्र (ZPD) की अवधारणा किसने दी?",
+    "options": [
+      "पियाजे",
+      "लेव वाइगोत्सकी",
+      "पावलव",
+      "थार्नडाइक"
+    ],
+    "answer": 1,
+    "explanation": "लेव वाइगोत्सकी ने सामाजिक-सांस्कृतिक सिद्धांत के अंतर्गत ZPD और पाड़ (Scaffolding) की अवधारणा दी।"
+  },
+  {
+    "subject": "CDP",
+    "cls": "CTET",
+    "tag": "CTET PYQ",
+    "q": "NCF 2005 के अनुसार शिक्षक की भूमिका क्या है?",
+    "options": [
+      "तानाशाह",
+      "सुविधादाता (Facilitator)",
+      "केवल परीक्षक",
+      "नियंत्रक"
+    ],
+    "answer": 1,
+    "explanation": "राष्ट्रीय पाठ्यचर्या रूपरेखा (NCF) 2005 के अनुसार शिक्षक ज्ञान का 'सुविधादाता' (Facilitator) होता है।"
+  },
+  {
+    "subject": "CDP",
+    "cls": "CTET",
+    "tag": "CTET PYQ",
+    "q": "बहुबुद्धि सिद्धांत (Theory of Multiple Intelligences) के प्रतिपादक कौन हैं?",
+    "options": [
+      "हावर्ड गार्डनर",
+      "अल्फ्रेड बिने",
+      "स्पीयरमैन",
+      "स्टर्नबर्ग"
+    ],
+    "answer": 0,
+    "explanation": "हावर्ड गार्डनर ने बहुबुद्धि सिद्धांत दिया जिसमें 8 प्रकार की बुद्धियों का वर्णन किया गया है।"
+  }
+];
+    const QB_CLASSES = { EVS:['1-2','3','4','5'], Science:['6','7','8','9','10','11','12'], SST:['6','7','8','9','10','11','12'], Maths:['1-2','3','4','5','6','7','8','9','10','11','12'], CDP:['CTET'] };
+
+    // MINIMAL CLEAN STARTER DATA (TEACHER ADDS MORE FROM SEPARATE /admin.html!)
+    const DEFAULT_COURSES = [
+      {
+        id: 'c1', status: 'current', statusLabel: 'चल रहा है',
+        title: 'BPSC TRE 4 फाउंडेशन + टेस्ट सीरीज (Class 1–5)', fee: '₹400',
+        schedule: '22 दिसंबर 2026 से • दोपहर 2:30 बजे',
+        desc: 'संपूर्ण विषयवार वीडियो क्लासेस + प्रत्येक वीडियो से जुड़ी PDF नोट्स।',
+        poster: './bpsc_tre4_square.jpg',
+        folders: [
+          {
+            name: 'सामान्य अध्ययन एवं पर्यावरण (EVS)',
+            lessons: [
+              { title: 'ओरिएंटेशन व पाठ्यक्रम परिचय (फ्री डेमो)', videoUrl: YT_CHANNEL, pdfTitle: 'सिलेबस व रणनीति PDF', pdfUrl: '', isFree: true },
+              { title: 'अध्याय 1: NCERT पर्यावरण प्रमुख थीम', videoUrl: YT_CHANNEL, pdfTitle: 'अध्याय 1 क्लास नोट्स PDF', pdfUrl: '', isFree: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'c2', status: 'upcoming', statusLabel: 'नया बैच',
+        title: 'CTET JULY 2027 — न्यू फाउंडेशन बैच', fee: '₹599',
+        schedule: '2 फरवरी 2027 से प्रारंभ',
+        desc: 'पेपर-1 एवं पेपर-2 संपूर्ण तैयारी — फ्री डेमो क्लासेस उपलब्ध।',
+        poster: './ctet_2027_dark.jpg',
+        folders: [
+          {
+            name: 'बाल विकास (CDP) एवं NCERT EVS',
+            lessons: [
+              { title: 'CTET 2027 रणनीति व डेमो क्लास (फ्री)', videoUrl: YT_CHANNEL, pdfTitle: 'CTET डेमो नोट्स PDF', pdfUrl: '', isFree: true },
+              { title: 'जीन पियाजे व वाइगोत्सकी संपूर्ण क्लास', videoUrl: YT_CHANNEL, pdfTitle: 'CDP प्रिंट-रेडी PDF', pdfUrl: '', isFree: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_BUNDLES = [
+      {
+        id: 'b1', title: 'BPSC संपूर्ण बुक्स एवं नोट्स बंडल', price: '₹199',
+        books: [
+          { title: 'भारतीय संवैधानिक इतिहास (1600–1947) PDF', url: '' },
+          { title: 'भूगोल (Geography with Anand Arya) + 122 MCQ', url: '' },
+          { title: 'रसायन विज्ञान हस्तलिखित प्रिंट-रेडी नोट्स', url: '' }
+        ]
+      },
+      {
+        id: 'b2', title: 'CTET पेपर-1 + पेपर-2 संपूर्ण बुक्स बंडल', price: '₹149',
+        books: [
+          { title: 'NCERT पर्यावरण अध्ययन (कक्षा 3–5) बुक PDF', url: '' },
+          { title: 'NCERT विज्ञान व सामाजिक विज्ञान (6–8) बुक PDF', url: '' },
+          { title: 'बाल विकास एवं शिक्षाशास्त्र (CDP) संपूर्ण बुक', url: '' }
+        ]
+      }
+    ];
+
+    const DEFAULT_NOTES = [
+      { id: 'p1', examCat: 'CTET', paper: 'Paper 1', subject: 'PYQ पेपर', title: 'CTET Paper 1 पिछले वर्षों के हल प्रश्न-पत्र (2021–2025)', isFree: true, price: 'फ्री', pdfUrl: '' },
+      { id: 'p2', examCat: 'CTET', paper: 'Paper 2', subject: 'PYQ पेपर', title: 'CTET Paper 2 (SST + Science) PYQ हल पेपर', isFree: true, price: 'फ्री', pdfUrl: '' },
+      { id: 'p3', examCat: 'BPSC', paper: 'All', subject: 'PYQ पेपर', title: 'BPSC TRE 1.0, 2.0 व 3.0 हल प्रश्न-पत्र (PYQ PDF)', isFree: true, price: 'फ्री', pdfUrl: '' }
+    ];
+
+    const DEFAULT_TESTS = [
+      { id: 't1', folder: 'PYQ & मॉक टेस्ट', exam: 'BPSC & CTET PYQ', title: 'BPSC TRE व CTET पिछले वर्षों के प्रश्न (100% फ्री PYQ)', isFree: true, durationMin: 15, questions: CURATED_BANK.filter(x => x.tag.includes('PYQ')).slice(0, 10) }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      { id: 'v1', subject: 'Orientation', title: '🎯 CTET July 2027 & BPSC TRE 4 — संपूर्ण रणनीति एवं ओरिएंटेशन क्लास', teacher: 'Anand Arya & Hasan Sir', url: YT_CHANNEL }
+    ];
+
+    const DEFAULT_NOTICES = [
+      { id: 'n1', badge: 'ताज़ा सूचना', date: '22 दिसंबर 2026 से', title: 'BPSC TRE 4 टेस्ट सीरीज (Class 1 to 5) जारी', desc: 'प्रतिदिन दोपहर 2:30 बजे • शीतला मंदिर, लाल कोठी, भागलपुर।' }
+    ];
+
+    // SHARED STORAGE KEYS WITH /admin.html
+    let courses=[], bundles=[], notes=[], tests=[], videos=[], notices=[], feedbacks=[], students=[], unlockedIds=[], currentStudent=null;
+    let merchantUpi = '', activeCheckout = null;
+    let activeCourseFilter='all', activeTestFolder='all', activePdfCat='CTET', activeCtetPaper='Paper 1', activePdfSubject='all';
+    let activeQbSub='EVS', activeQbCls='3', currentLang='hi', deferredPrompt=null;
+    let currentTest=null, currentQIdx=0, userAnswers={}, testSubmitted=false, timerInterval=null, timeLeftSec=0;
+
+    function loadAll() {
+      try {
+        courses = JSON.parse(localStorage.getItem('pe_v4_courses')) || [...DEFAULT_COURSES];
+        bundles = JSON.parse(localStorage.getItem('pe_v4_bundles')) || [...DEFAULT_BUNDLES];
+        notes = JSON.parse(localStorage.getItem('pe_v4_notes')) || [...DEFAULT_NOTES];
+        tests = JSON.parse(localStorage.getItem('pe_v4_tests')) || [...DEFAULT_TESTS];
+        videos = JSON.parse(localStorage.getItem('pe_v4_videos')) || [...DEFAULT_VIDEOS];
+        notices = JSON.parse(localStorage.getItem('pe_v4_notices')) || [...DEFAULT_NOTICES];
+        feedbacks = JSON.parse(localStorage.getItem('pe_v4_feedbacks')) || [];
+        students = JSON.parse(localStorage.getItem('pe_v4_students')) || [];
+        unlockedIds = JSON.parse(localStorage.getItem('pe_v4_unlocked')) || [];
+        currentStudent = JSON.parse(localStorage.getItem('pe_v4_current_student')) || null;
+        merchantUpi = localStorage.getItem('pe_v4_upi') || '6202549337@ybl';
+      } catch(e) {
+        courses=[...DEFAULT_COURSES]; bundles=[...DEFAULT_BUNDLES]; notes=[...DEFAULT_NOTES]; tests=[...DEFAULT_TESTS]; videos=[...DEFAULT_VIDEOS]; notices=[...DEFAULT_NOTICES];
+      }
+    }
+
+    function saveStudentState() {
+      try {
+        localStorage.setItem('pe_v4_feedbacks', JSON.stringify(feedbacks));
+        localStorage.setItem('pe_v4_students', JSON.stringify(students));
+        localStorage.setItem('pe_v4_unlocked', JSON.stringify(unlockedIds));
+        if (currentStudent) localStorage.setItem('pe_v4_current_student', JSON.stringify(currentStudent));
+      } catch(e) {}
+    }
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'), 3000); }
+
+    function switchView(v) {
+      document.querySelectorAll('.app-view').forEach(x => x.classList.add('hidden'));
+      const el = document.getElementById('view-' + v); if (el) el.classList.remove('hidden');
+      document.querySelectorAll('.bottom-tab-btn').forEach(b => {
+        const act = b.getAttribute('data-view-target') === v;
+        b.className = act ? 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#061539] font-extrabold text-[10px] sm:text-[11px] border-t-2 border-[#061539]' : 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold text-[10px] sm:text-[11px] border-t-2 border-transparent';
+      });
+      document.getElementById('sideDrawerOverlay').classList.add('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function parseAmt(str) { const m = String(str||'').match(/\d+/); return m ? Number(m[0]) : 199; }
+
+    // 1-CLICK EASY PAYMENT & INSTANT UNLOCK
+    function openCheckout(itemId, title, priceStr, onUnlockCb) {
+      const amt = parseAmt(priceStr);
+      activeCheckout = { itemId, title, amt, onUnlockCb };
+      document.getElementById('ckItemTitle').textContent = title;
+      document.getElementById('ckAmountDisplay').textContent = '₹' + amt;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(merchantUpi)}&pn=${encodeURIComponent('Passion Education Bhagalpur')}&am=${amt}&cu=INR&tn=${encodeURIComponent(title.slice(0,35))}`;
+      document.getElementById('ckPhonePe').href = upiUrl;
+      document.getElementById('ckGPay').href = upiUrl;
+      document.getElementById('ckPaytm').href = upiUrl;
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function renderCarousel() {
+      const wrap = document.getElementById('courseCarousel');
+      wrap.innerHTML = courses.map(c => `
+        <button type="button" data-cid="${c.id}" class="car-btn slide-item shrink-0 w-[84%] sm:w-[46%] bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 text-left">
+          <div class="relative aspect-[16/10] bg-[#061539]"><img src="${c.poster || './full_logo.jpg'}" alt="${esc(c.title)}" class="w-full h-full object-contain" /><span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-400 text-[#061539]">${esc(c.statusLabel || 'कोर्स')}</span></div>
+          <div class="p-3"><p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${esc(c.title)}</p><div class="flex justify-between mt-1 text-[11px] font-bold"><span class="text-red-600">${esc(c.fee)}</span><span class="text-[#061539]">खोलें →</span></div></div>
+        </button>`).join('');
+      wrap.querySelectorAll('.car-btn').forEach(b => b.addEventListener('click', () => openCourseDetail(b.getAttribute('data-cid'))));
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('courseGrid');
+      const list = activeCourseFilter === 'enrolled' ? courses.filter(c => unlockedIds.includes(c.id)) : courses;
+      if (!list.length) { grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500">अभी कोई कोर्स नहीं खरीदा गया है।</div>'; return; }
+      grid.innerHTML = list.map(c => `
+        <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-xs">
+          <div class="relative aspect-[16/10] bg-[#061539] cursor-pointer" data-open-c="${c.id}"><img src="${c.poster || './full_logo.jpg'}" class="w-full h-full object-contain" />${unlockedIds.includes(c.id) ? '<span class="absolute top-2 right-2 bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">✓ अनलॉक</span>' : ''}</div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div><h3 class="font-extrabold text-[#061539] text-sm">${esc(c.title)}</h3><p class="text-[11px] text-red-600 font-bold mt-1">📅 ${esc(c.schedule)}</p></div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100"><span class="font-extrabold text-xs text-[#061539]">${esc(c.fee)}</span><button type="button" data-open-c="${c.id}" class="bg-[#061539] text-white text-xs font-bold px-3 py-1.5 rounded-lg">कोर्स खोलें</button></div>
+          </div>
+        </article>`).join('');
+      grid.querySelectorAll('[data-open-c]').forEach(el => el.addEventListener('click', () => openCourseDetail(el.getAttribute('data-open-c'))));
+    }
+
+    function openCourseDetail(cid) {
+      const c = courses.find(x => x.id === cid); if (!c) return;
+      const isUnlocked = unlockedIds.includes(c.id);
+      document.getElementById('cdTitle').textContent = c.title;
+      const foldersHtml = (c.folders || []).map(f => `
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="bg-slate-100 px-3.5 py-2 font-extrabold text-xs text-[#061539]">📁 ${esc(f.name)}</div>
+          <div class="divide-y divide-slate-100">
+            ${(f.lessons || []).map(l => {
+              const canAccess = l.isFree || isUnlocked;
+              return `<div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="min-w-0 flex-1">
+                  <p class="font-bold text-slate-800">${canAccess ? '🔓' : '🔒'} ${esc(l.title)}</p>
+                  ${l.pdfTitle ? `<p class="text-[11px] text-slate-500 mt-0.5">📄 अटैच PDF: ${esc(l.pdfTitle)}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${canAccess
+                    ? `<a href="${esc(l.videoUrl || YT_CHANNEL)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">▶ वीडियो</a>${l.pdfTitle ? `<button type="button" class="open-lesson-pdf bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]" data-pdf-url="${esc(l.pdfUrl||'')}" data-pdf-title="${esc(l.pdfTitle)}">📄 PDF</button>` : ''}`
+                    : `<button type="button" class="buy-course-trigger bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-lg text-[11px]">🔒 अनलॉक करें</button>`
+                  }
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('cdBody').innerHTML = `
+        <p class="text-xs text-slate-600">${esc(c.desc)}</p>
+        <div class="space-y-3">${foldersHtml}</div>
+        ${!isUnlocked ? `<button type="button" class="buy-course-trigger w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl">💳 पूरा कोर्स अनलॉक करें (${esc(c.fee)})</button>` : '<div class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold p-3 rounded-xl text-center">✓ यह कोर्स आपके अकाउंट में अनलॉक है!</div>'}`;
+
+      document.querySelectorAll('.buy-course-trigger').forEach(b => b.addEventListener('click', () => openCheckout(c.id, c.title, c.fee, () => openCourseDetail(c.id))));
+      document.querySelectorAll('.open-lesson-pdf').forEach(b => b.addEventListener('click', () => {
+        const u = b.getAttribute('data-pdf-url');
+        if (u) window.open(u, '_blank', 'noopener'); else toast('📄 ' + b.getAttribute('data-pdf-title') + ' तैयार है!');
+      }));
+      document.getElementById('courseDetailModal').classList.remove('hidden');
+    }
+
+    // CLEAN BOOK BUNDLES (ONLY TITLE OUTSIDE -> LOCKED BOOKS INSIDE!)
+    function renderBundles() {
+      const grid = document.getElementById('bundleGrid');
+      grid.innerHTML = bundles.map(b => {
+        const isUnl = unlockedIds.includes(b.id);
+        return `<button type="button" data-bid="${b.id}" class="open-bundle-btn text-left bg-gradient-to-br from-[#061539] to-[#132d6b] text-white rounded-2xl p-5 border border-yellow-400/40 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-yellow-400 text-[#061539] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">🎁 कंप्लीट बुक्स बंडल</span>
+            <span class="text-base font-extrabold text-yellow-300">${isUnl ? '✓ अनलॉक' : esc(b.price)}</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base leading-snug">${esc(b.title)}</h3>
+            <p class="text-xs text-slate-300 mt-1.5">अंदर की किताबें देखने के लिए क्लिक करें →</p>
+          </div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.open-bundle-btn').forEach(b => b.addEventListener('click', () => openBundleDetail(b.getAttribute('data-bid'))));
+    }
+
+    function openBundleDetail(bid) {
+      const b = bundles.find(x => x.id === bid); if (!b) return;
+      const isUnl = unlockedIds.includes(b.id);
+      document.getElementById('bdTitle').textContent = b.title;
+      document.getElementById('bdBody').innerHTML = `
+        <p class="text-xs text-slate-600">इस बंडल में शामिल सभी किताबें (${(b.books||[]).length}):</p>
+        <div class="space-y-2">
+          ${(b.books || []).map((bk, idx) => `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#061539]">${isUnl ? '🔓' : '🔒'} ${idx+1}. ${esc(bk.title)}</span>
+              ${isUnl
+                ? `<button type="button" data-bk-url="${esc(bk.url||'')}" class="open-bk-btn bg-emerald-600 text-white font-bold px-3 py-1 rounded-lg">पढ़ें</button>`
+                : `<button type="button" class="unlock-bundle-btn bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-lg">🔒 लॉक</button>`
+              }
+            </div>`).join('')}
+        </div>
+        ${!isUnl ? `<button type="button" class="unlock-bundle-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl">💳 बंडल खरीदें और सभी किताबें अनलॉक करें (${esc(b.price)})</button>` : '<div class="bg-emerald-50 text-emerald-800 text-xs font-extrabold p-3 rounded-xl text-center">✓ सभी किताबें अनलॉक हो चुकी हैं!</div>'}`;
+
+      document.querySelectorAll('.unlock-bundle-btn').forEach(btn => btn.addEventListener('click', () => openCheckout(b.id, b.title, b.price, () => openBundleDetail(b.id))));
+      document.querySelectorAll('.open-bk-btn').forEach(btn => btn.addEventListener('click', () => {
+        const u = btn.getAttribute('data-bk-url');
+        if (u) window.open(u, '_blank', 'noopener'); else toast('किताब खुल रही है!');
+      }));
+      document.getElementById('bundleDetailModal').classList.remove('hidden');
+    }
+
+    // CLEAN PDF SECTION (CTET Paper 1/2 -> Subjects, BPSC -> Subjects, Complete Books)
+    function renderPdfSection() {
+      const pBar = document.getElementById('ctetPaperBar'), sBar = document.getElementById('pdfSubjectFoldersBar'), nGrid = document.getElementById('notesGrid'), bWrap = document.getElementById('bundleGridWrap');
+      if (activePdfCat === 'BUNDLES') { pBar.classList.add('hidden'); sBar.classList.add('hidden'); nGrid.classList.add('hidden'); bWrap.classList.remove('hidden'); renderBundles(); return; }
+      bWrap.classList.add('hidden'); nGrid.classList.remove('hidden'); sBar.classList.remove('hidden');
+      pBar.classList.toggle('hidden', activePdfCat !== 'CTET');
+
+      const scoped = notes.filter(n => n.examCat === activePdfCat && (activePdfCat !== 'CTET' || n.paper === activeCtetPaper));
+      const subs = ['all', ...Array.from(new Set(scoped.map(n => n.subject || 'सामान्य')))];
+      if (!subs.includes(activePdfSubject)) activePdfSubject = 'all';
+      sBar.innerHTML = subs.map(s => `<button type="button" data-ps="${esc(s)}" class="ps-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${activePdfSubject === s ? 'bg-[#061539] text-yellow-300' : 'bg-white text-slate-700 border-slate-200'}">${s === 'all' ? '📂 सभी विषय' : '📁 ' + esc(s)}</button>`).join('');
+      sBar.querySelectorAll('.ps-btn').forEach(b => b.addEventListener('click', () => { activePdfSubject = b.getAttribute('data-ps'); renderPdfSection(); }));
+
+      const filtered = activePdfSubject === 'all' ? scoped : scoped.filter(n => (n.subject || 'सामान्य') === activePdfSubject);
+      nGrid.innerHTML = filtered.length ? filtered.map(n => {
+        const isUnl = n.isFree || unlockedIds.includes(n.id);
+        return `<article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex justify-between text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full ${isUnl ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isUnl ? '🔓 फ्री / अनलॉक' : '🔒 ' + esc(n.price || 'पेड')}</span><span class="text-slate-500">📁 ${esc(n.subject)}</span></div>
+            <h3 class="font-extrabold text-[#061539] text-sm mt-2">${esc(n.title)}</h3>
+          </div>
+          <button type="button" data-nid="${n.id}" class="pdf-open-btn w-full ${isUnl ? 'bg-emerald-600' : 'bg-[#061539]'} text-white font-bold text-xs py-2.5 rounded-xl">${isUnl ? '📄 PDF खोलें' : '🔒 अनलॉक करें (' + esc(n.price || '₹49') + ')'}</button>
+        </article>`;
+      }).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500">इस सेक्शन में अभी कोई PDF नहीं है।</div>';
+
+      nGrid.querySelectorAll('.pdf-open-btn').forEach(b => b.addEventListener('click', () => {
+        const n = notes.find(x => x.id === b.getAttribute('data-nid')); if (!n) return;
+        if (n.isFree || unlockedIds.includes(n.id)) { if (n.pdfUrl) window.open(n.pdfUrl, '_blank', 'noopener'); else toast('📄 PDF खुल रही है: ' + n.title); }
+        else openCheckout(n.id, n.title, n.price, () => renderPdfSection());
+      }));
+    }
+
+    // TESTS + UNLIMITED MATHS GENERATOR
+    function generateMathMcqs(cls, count = 8) {
+      const qs = [], rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+      for (let i = 0; i < count; i++) {
+        let q='', ans=0, exp='';
+        if (cls === '1-2' || cls === '3') { const a=rand(12,55), b=rand(7,35); ans=a+b; q=`${a} + ${b} कितना होगा?`; exp=`${a} + ${b} = ${ans}।`; }
+        else if (cls === '4' || cls === '5') { const s=rand(4,16); ans=4*s; q=`यदि वर्ग की भुजा ${s} सेमी है तो परिमाप क्या होगा?`; exp=`परिमाप = 4 × ${s} = ${ans} सेमी।`; }
+        else if (cls === '6' || cls === '7') { const x=rand(2,12), a=rand(2,5), b=rand(3,12), r=a*x+b; ans=x; q=`यदि ${a}x + ${b} = ${r}, तो x = ?`; exp=`${a}x = ${r-b} ⇒ x = ${x}।`; }
+        else { const base=rand(2,10)*100, p=[10,20,25][rand(0,2)]; ans=base*p/100; q=`₹${base} का ${p}% कितना होगा?`; exp=`${base} × ${p} / 100 = ₹${ans}।`; }
+        const opts = [ans, ans+rand(2,5), Math.max(1,ans-rand(1,3)), ans+rand(6,11)].map(String).sort(()=>Math.random()-0.5);
+        qs.push({ q, options: opts, answer: opts.indexOf(String(ans)), explanation: exp });
+      }
+      return qs;
+    }
+
+    function renderTests() {
+      const folders = ['all', ...Array.from(new Set(tests.map(t => t.folder || 'PYQ & मॉक टेस्ट')))];
+      const fb = document.getElementById('testFoldersBar');
+      fb.innerHTML = folders.map(f => `<button type="button" data-tf="${esc(f)}" class="tf-b shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${activeTestFolder===f?'bg-[#061539] text-yellow-300':'bg-white text-slate-700 border-slate-200'}">${f==='all'?'📂 सभी टेस्ट':'📁 '+esc(f)}</button>`).join('');
+      fb.querySelectorAll('.tf-b').forEach(b => b.addEventListener('click', () => { activeTestFolder=b.getAttribute('data-tf'); renderTests(); }));
+
+      const filtered = activeTestFolder === 'all' ? tests : tests.filter(t => (t.folder || 'PYQ & मॉक टेस्ट') === activeTestFolder);
+      document.getElementById('testGrid').innerHTML = filtered.map(t => `
+        <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex justify-between text-[10px] font-extrabold"><span class="bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">⚡ LIVE CBT • FREE</span><span class="text-slate-500">${esc(t.exam)}</span></div>
+            <h3 class="font-extrabold text-[#061539] text-sm mt-2">${esc(t.title)}</h3>
+          </div>
+          <button type="button" data-tid="${t.id}" class="start-t-btn w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs py-2.5 rounded-xl">Start Test Now →</button>
+        </article>`).join('');
+      document.querySelectorAll('.start-t-btn').forEach(b => b.addEventListener('click', () => {
+        const t = tests.find(x => x.id === b.getAttribute('data-tid')); if (t) launchCbt(t);
+      }));
+    }
+
+    function launchCbt(t) {
+      currentTest = t; currentQIdx = 0; userAnswers = {}; testSubmitted = false; timeLeftSec = (t.durationMin || 10) * 60;
+      if (timerInterval) clearInterval(timerInterval);
+      const upd = () => { const m=Math.floor(Math.max(0,timeLeftSec)/60), s=Math.max(0,timeLeftSec)%60; document.getElementById('tpTimer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; };
+      upd(); timerInterval = setInterval(() => { if(!testSubmitted){ timeLeftSec--; upd(); if(timeLeftSec<=0){ testSubmitted=true; clearInterval(timerInterval); renderCbtQ(); } } }, 1000);
+      document.getElementById('tpTitle').textContent = t.title;
+      document.getElementById('testPlayerModal').classList.remove('hidden');
+      renderCbtQ();
+    }
+
+    function renderCbtQ() {
+      const body = document.getElementById('tpBody'), footer = document.getElementById('tpFooter');
+      if (testSubmitted) {
+        let ok = 0; currentTest.questions.forEach((q,i) => { if(userAnswers[i]===q.answer) ok++; });
+        const tot = currentTest.questions.length, pct = Math.round((ok/tot)*100);
+        document.getElementById('tpSubtitle').textContent = `परिणाम: ${ok}/${tot} (${pct}%)`;
+        body.innerHTML = `<div class="bg-[#061539] text-white rounded-2xl p-4 text-center"><p class="text-xs text-yellow-300 font-bold">टेस्ट पूर्ण!</p><p class="text-3xl font-extrabold">${ok} / ${tot}</p><p class="text-xs">सटीकता: ${pct}%</p></div>` +
+          currentTest.questions.map((q,i) => `<div class="p-3 rounded-xl border text-xs space-y-1 ${userAnswers[i]===q.answer?'bg-emerald-50 border-emerald-200':'bg-red-50 border-red-200'}">${q.imageUrl?`<img src="${q.imageUrl}" class="max-h-36 rounded-lg mb-1" />`:''}<p class="font-bold">प्र.${i+1}: ${esc(q.q)}</p><p>सही उत्तर: <strong class="text-emerald-800">${esc(q.options[q.answer])}</strong></p><p class="bg-white/80 p-2 rounded-lg text-[11px]"><strong class="text-indigo-700">💡 हल:</strong> ${esc(q.explanation||'NCERT आधारित सही उत्तर।')}</p></div>`).join('');
+        footer.innerHTML = `<button id="tpCloseEnd" type="button" class="w-full bg-[#061539] text-white font-bold py-2 rounded-xl text-xs">बंद करें</button>`;
+        document.getElementById('tpCloseEnd').addEventListener('click', () => { clearInterval(timerInterval); document.getElementById('testPlayerModal').classList.add('hidden'); });
+        return;
+      }
+      const q = currentTest.questions[currentQIdx], tot = currentTest.questions.length;
+      document.getElementById('tpSubtitle').textContent = `प्रश्न ${currentQIdx+1} / ${tot}`;
+      const pal = `<div class="flex flex-wrap gap-1.5 pb-2 border-b">${currentTest.questions.map((_,i)=>`<button type="button" data-jq="${i}" class="jq-b w-8 h-8 rounded-lg text-xs font-extrabold ${i===currentQIdx?'bg-[#061539] text-yellow-300':userAnswers[i]!==undefined?'bg-teal-600 text-white':'bg-slate-100'}">${i+1}</button>`).join('')}</div>`;
+      body.innerHTML = pal + `<div class="bg-slate-50 border rounded-xl p-4 font-extrabold text-[#061539] text-sm">${q.imageUrl?`<img src="${q.imageUrl}" class="max-h-40 rounded-lg mb-2 mx-auto" />`:''}प्र.${currentQIdx+1}. ${esc(q.q)}</div>` +
+        `<div class="space-y-2">${q.options.map((o,idx)=>`<button type="button" data-op="${idx}" class="op-b w-full text-left px-4 py-2.5 rounded-xl border text-sm font-semibold ${userAnswers[currentQIdx]===idx?'bg-[#061539] text-white':'bg-white'}">${String.fromCharCode(65+idx)}. ${esc(o)}</button>`).join('')}</div>`;
+      body.querySelectorAll('.jq-b').forEach(b=>b.addEventListener('click',()=>{ currentQIdx=Number(b.getAttribute('data-jq')); renderCbtQ(); }));
+      body.querySelectorAll('.op-b').forEach(b=>b.addEventListener('click',()=>{ userAnswers[currentQIdx]=Number(b.getAttribute('data-op')); renderCbtQ(); }));
+      footer.innerHTML = `<button id="tpP" ${currentQIdx===0?'disabled':''} class="px-4 py-2 rounded-xl border text-xs font-bold disabled:opacity-40">← पिछला</button>` +
+        (currentQIdx < tot-1 ? `<button id="tpN" class="px-4 py-2 rounded-xl bg-[#061539] text-white text-xs font-bold">अगला →</button>` : `<button id="tpS" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">सबमिट करें</button>`);
+      document.getElementById('tpP').addEventListener('click',()=>{ if(currentQIdx>0){currentQIdx--;renderCbtQ();} });
+      const n=document.getElementById('tpN'); if(n) n.addEventListener('click',()=>{ currentQIdx++; renderCbtQ(); });
+      const s=document.getElementById('tpS'); if(s) s.addEventListener('click',()=>{ testSubmitted=true; clearInterval(timerInterval); renderCbtQ(); });
+    }
+
+    // AI DOUBT SOLVER (100% IN-APP — ZERO WHATSAPP!)
+    function addAiMsg(role, txt) {
+      const box = document.getElementById('aiChatMessages'), d = document.createElement('div');
+      d.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      d.innerHTML = role === 'user' ? `<div class="bg-[#061539] text-white px-3.5 py-2 rounded-2xl max-w-[85%]">${esc(txt)}</div>` : `<div class="bg-white border border-slate-200 text-slate-800 px-3.5 py-2.5 rounded-2xl max-w-[90%] whitespace-pre-line">${esc(txt)}</div>`;
+      box.appendChild(d); box.scrollTop = box.scrollHeight;
+    }
+    function solveInAppAi(q) {
+      const t = String(q||'').trim(), low = t.toLowerCase();
+      if (/^[0-9\s\+\-\*\/\(\)\.]+$/.test(t)) { try { const v = Function('"use strict";return ('+t+')')(); if (isFinite(v)) return `✅ गणित हल: ${t} = ${v}`; } catch(e){} }
+      const words = low.replace(/[?।,]/g,'').split(/\s+/).filter(w=>w.length>2);
+      let best=null, scMax=0;
+      for (const it of CURATED_BANK) { const hay=(it.q+' '+it.explanation+' '+it.options.join(' ')).toLowerCase(); let sc=0; for(const w of words) if(hay.includes(w)) sc++; if(sc>scMax){scMax=sc;best=it;} }
+      if (best && scMax >= 2) return `✅ सही उत्तर: ${best.options[best.answer]}\n\n💡 विस्तृत व्याख्या: ${best.explanation}`;
+      return `💡 "${t}" के सटीक अभ्यास के लिए टेस्ट सीरीज टैब में जाकर संबंधित कक्षा व विषय का फ्री NCERT/PYQ टेस्ट हल करें—हर प्रश्न की विस्तृत व्याख्या वहीं उपलब्ध है।`;
+    }
+
+    function renderOthers() {
+      document.getElementById('videoGrid').innerHTML = videos.map(v => `<article class="bg-white border rounded-2xl overflow-hidden shadow-xs"><div class="bg-[#061539] text-white p-5"><span class="bg-emerald-500 text-[10px] font-extrabold px-2 py-0.5 rounded">🎯 ${esc(v.subject)}</span><h3 class="font-extrabold text-sm mt-2">${esc(v.title)}</h3></div><div class="p-3.5 flex justify-between items-center text-xs"><span class="font-bold text-[#061539]">${esc(v.teacher)}</span><a href="${esc(v.url||YT_CHANNEL)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg">YouTube पर देखें →</a></div></article>`).join('');
+      document.getElementById('noticeList').innerHTML = notices.map(n => `<article class="bg-white border border-yellow-400 rounded-2xl p-4"><span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded-full">${esc(n.badge||'सूचना')}</span><h3 class="font-extrabold text-[#061539] text-sm mt-1.5">${esc(n.title)}</h3><p class="text-xs text-slate-600 mt-1">${esc(n.desc)}</p></article>`).join('');
+      if (notices[0]) document.getElementById('homeLatestNotice').textContent = notices[0].title + ' — ' + (notices[0].date || '');
+
+      document.getElementById('feedbackCount').textContent = feedbacks.length;
+      const homeCar = document.getElementById('homeFeedbackCarousel'), wall = document.getElementById('feedbackWall');
+      if (!feedbacks.length) {
+        homeCar.innerHTML = `<div class="slide-item shrink-0 w-full bg-[#061539] text-white rounded-2xl p-4 flex items-center justify-between gap-3"><p class="text-xs font-bold">🏆 अपनी सफलता की कहानी फोटो सहित साझा करें!</p><button type="button" id="emptyFbCta" class="bg-yellow-400 text-[#061539] font-extrabold text-xs px-3 py-2 rounded-xl shrink-0">+ लिखें</button></div>`;
+        wall.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500">अभी कोई सक्सेस स्टोरी नहीं है।</div>';
+        const c = document.getElementById('emptyFbCta'); if (c) c.addEventListener('click', () => document.getElementById('storyModal').classList.remove('hidden'));
+      } else {
+        const card = f => `<article class="slide-item shrink-0 w-[85%] sm:w-[46%] bg-white border border-slate-200 rounded-2xl p-4 space-y-2"><div class="flex items-center gap-3">${f.photo?`<img src="${f.photo}" class="w-12 h-12 rounded-full object-cover ring-2 ring-yellow-400" />`:`<div class="w-12 h-12 rounded-full bg-[#061539] text-yellow-400 font-extrabold flex items-center justify-center">${esc(f.name.charAt(0))}</div>`}<div><h4 class="font-extrabold text-sm text-[#061539]">${esc(f.name)}</h4><span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${esc(f.batch)}</span></div></div><p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl">“${esc(f.message)}”</p></article>`;
+        homeCar.innerHTML = feedbacks.map(card).join('');
+        wall.innerHTML = feedbacks.map(card).join('');
+      }
+    }
+
+    function updateProfileUI() {
+      const hBtn = document.getElementById('studentProfileBtn'), av = document.getElementById('bottomProfileAvatar'), lb = document.getElementById('bottomProfileLabel');
+      if (currentStudent && currentStudent.name) {
+        hBtn.classList.add('hidden');
+        av.textContent = currentStudent.name.charAt(0).toUpperCase();
+        lb.textContent = currentStudent.name.split(' ')[0];
+        document.getElementById('drawerStudentName').textContent = currentStudent.name;
+        document.getElementById('drawerStudentGoal').textContent = 'लक्ष्य: ' + currentStudent.targetExam;
+      } else { hBtn.classList.remove('hidden'); av.textContent = '👤'; lb.textContent = 'प्रोफाइल'; }
+    }
+
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAll(); renderCarousel(); renderCourses(); renderTests(); renderPdfSection(); renderOthers(); updateProfileUI();
+      if (window.lucide) lucide.createIcons();
+
+      document.querySelectorAll('.view-nav-trigger, .bottom-tab-btn, .drawer-nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.getAttribute('data-view-target'))));
+      document.getElementById('openDrawerBtn').addEventListener('click', () => document.getElementById('sideDrawerOverlay').classList.remove('hidden'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('sideDrawerOverlay').classList.add('hidden'));
+      document.getElementById('slidePrevBtn').addEventListener('click', () => document.getElementById('courseCarousel').scrollBy({left:-300,behavior:'smooth'}));
+      document.getElementById('slideNextBtn').addEventListener('click', () => document.getElementById('courseCarousel').scrollBy({left:300,behavior:'smooth'}));
+      document.getElementById('fbPrevBtn').addEventListener('click', () => document.getElementById('homeFeedbackCarousel').scrollBy({left:-300,behavior:'smooth'}));
+      document.getElementById('fbNextBtn').addEventListener('click', () => document.getElementById('homeFeedbackCarousel').scrollBy({left:300,behavior:'smooth'}));
+
+      // Course filter
+      document.querySelectorAll('.course-filter-btn').forEach(b => b.addEventListener('click', () => {
+        activeCourseFilter = b.getAttribute('data-filter');
+        document.querySelectorAll('.course-filter-btn').forEach(x => x.className = x===b ? 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white' : 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700');
+        renderCourses();
+      }));
+
+      // PDF Category & CTET Paper tabs
+      document.querySelectorAll('.pdf-cat-tab').forEach(b => b.addEventListener('click', () => {
+        activePdfCat = b.getAttribute('data-pdf-cat'); activePdfSubject = 'all';
+        document.querySelectorAll('.pdf-cat-tab').forEach(x => x.className = x===b ? 'pdf-cat-tab py-3 px-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-[#061539] text-yellow-300 shadow-sm' : 'pdf-cat-tab py-3 px-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-white border border-slate-200 text-[#061539]');
+        renderPdfSection();
+      }));
+      document.querySelectorAll('.ctet-paper-btn').forEach(b => b.addEventListener('click', () => {
+        activeCtetPaper = b.getAttribute('data-ctet-paper'); activePdfSubject = 'all';
+        document.querySelectorAll('.ctet-paper-btn').forEach(x => x.className = x===b ? 'ctet-paper-btn flex-1 py-2 rounded-xl text-xs font-extrabold bg-[#061539] text-white' : 'ctet-paper-btn flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700');
+        renderPdfSection();
+      }));
+
+      // Quiz Bank Class Selector
+      const drawQbCls = () => {
+        const clsList = QB_CLASSES[activeQbSub] || ['6']; if (!clsList.includes(activeQbCls)) activeQbCls = clsList[0];
+        const bar = document.getElementById('qbClassBar');
+        bar.innerHTML = clsList.map(c => `<button type="button" data-c="${c}" class="qbc px-3 py-1 rounded-lg text-xs font-extrabold ${activeQbCls===c?'bg-teal-400 text-[#061539]':'bg-white/10 text-white'}">${c==='CTET'?'CTET स्पेशल':'कक्षा '+c}</button>`).join('');
+        bar.querySelectorAll('.qbc').forEach(b => b.addEventListener('click', () => { activeQbCls = b.getAttribute('data-c'); drawQbCls(); }));
+      };
+      drawQbCls();
+      document.querySelectorAll('.qb-sub-btn').forEach(b => b.addEventListener('click', () => {
+        activeQbSub = b.getAttribute('data-qbs');
+        document.querySelectorAll('.qb-sub-btn').forEach(x => x.className = x===b ? 'qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-yellow-400 text-[#061539]' : 'qb-sub-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-white');
+        drawQbCls();
+      }));
+      document.getElementById('startQbTestBtn').addEventListener('click', () => {
+        let qs = CURATED_BANK.filter(x => x.subject === activeQbSub && x.cls === activeQbCls);
+        if (activeQbSub === 'Maths') qs = qs.concat(generateMathMcqs(activeQbCls, 8));
+        else if (qs.length < 3) qs = CURATED_BANK.filter(x => x.subject === activeQbSub);
+        launchCbt({ title: `फ्री NCERT ${activeQbSub} (कक्षा ${activeQbCls}) प्रैक्टिस`, durationMin: Math.max(10, qs.length*2), questions: qs });
+      });
+
+      // 1-Click Payment Completion -> Instant Auto Unlock!
+      document.getElementById('closeCheckoutModal').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
+      document.getElementById('ckInstantCompleteBtn').addEventListener('click', () => {
+        if (!activeCheckout) return;
+        if (!unlockedIds.includes(activeCheckout.itemId)) unlockedIds.push(activeCheckout.itemId);
+        saveStudentState();
+        document.getElementById('checkoutModal').classList.add('hidden');
+        renderCourses(); renderPdfSection();
+        toast('✓ पेमेंट सफल! आपका कोर्स / PDF तुरंत अनलॉक हो गया।');
+        if (activeCheckout.onUnlockCb) activeCheckout.onUnlockCb();
+      });
+
+      // Modals Close
+      document.getElementById('closeCourseDetailModal').addEventListener('click', () => document.getElementById('courseDetailModal').classList.add('hidden'));
+      document.getElementById('closeBundleDetailModal').addEventListener('click', () => document.getElementById('bundleDetailModal').classList.add('hidden'));
+      document.getElementById('closeTestPlayer').addEventListener('click', () => { clearInterval(timerInterval); document.getElementById('testPlayerModal').classList.add('hidden'); });
+
+      // Student Profile Modal
+      const openProf = () => { document.getElementById('sideDrawerOverlay').classList.add('hidden'); document.getElementById('studentAuthModal').classList.remove('hidden'); };
+      document.getElementById('studentProfileBtn').addEventListener('click', openProf);
+      document.getElementById('bottomProfileBtn').addEventListener('click', openProf);
+      document.getElementById('drawerProfileBtn').addEventListener('click', openProf);
+      document.getElementById('closeStudentAuthModal').addEventListener('click', () => document.getElementById('studentAuthModal').classList.add('hidden'));
+      if (!currentStudent) setTimeout(() => document.getElementById('studentAuthModal').classList.remove('hidden'), 600);
+      document.getElementById('studentAuthForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name=document.getElementById('stName').value.trim(), age=document.getElementById('stAge').value.trim(), mobile=document.getElementById('stMobile').value.trim(), email=document.getElementById('stEmail').value.trim();
+        const targetExam=document.querySelector('input[name="stExam"]:checked')?.value || 'CTET';
+        if (!mobile && !email) { const er=document.getElementById('stAuthError'); er.textContent='मोबाइल या ईमेल अनिवार्य है।'; er.classList.remove('hidden'); return; }
+        currentStudent = { name, age, mobile, email, targetExam, registeredAt: new Date().toLocaleDateString('hi-IN') };
+        students.unshift(currentStudent); saveStudentState(); updateProfileUI();
+        document.getElementById('studentAuthModal').classList.add('hidden');
+        toast('स्वागत है ' + name + '!');
+      });
+
+      // Story Modal
+      const openSt = () => document.getElementById('storyModal').classList.remove('hidden');
+      document.getElementById('openStoryModalBtn').addEventListener('click', openSt);
+      document.getElementById('openStoryFromViewBtn').addEventListener('click', openSt);
+      document.getElementById('closeStoryModal').addEventListener('click', () => document.getElementById('storyModal').classList.add('hidden'));
+      document.getElementById('smPhoto').addEventListener('change', e => {
+        if (e.target.files[0]) { const r=new FileReader(); r.onload=ev=>document.getElementById('smPhotoPreview').innerHTML=`<img src="${ev.target.result}" class="w-full h-full object-cover" />`; r.readAsDataURL(e.target.files[0]); }
+      });
+      document.getElementById('storyModalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const pushS = photo => { feedbacks.unshift({ name:document.getElementById('smName').value.trim(), batch:document.getElementById('smBatch').value, message:document.getElementById('smMessage').value.trim(), photo }); saveStudentState(); renderOthers(); e.target.reset(); document.getElementById('storyModal').classList.add('hidden'); toast('सक्सेस स्टोरी जुड़ गई!'); };
+        const f = document.getElementById('smPhoto').files[0];
+        if (f) { const r=new FileReader(); r.onload=ev=>pushS(ev.target.result); r.readAsDataURL(f); } else pushS('');
+      });
+
+      // AI Chatbot
+      document.getElementById('openAiChatBtn').addEventListener('click', () => {
+        document.getElementById('aiChatModal').classList.remove('hidden');
+        if (!document.getElementById('aiChatMessages').children.length) addAiMsg('ai', 'नमस्ते! मैं Passion Education का AI डाउट सॉल्वर हूँ। आप NCERT, CTET, BPSC या गणित का कोई भी सवाल पूछें!');
+      });
+      document.getElementById('closeAiChatModal').addEventListener('click', () => document.getElementById('aiChatModal').classList.add('hidden'));
+      document.getElementById('aiChatForm').addEventListener('submit', e => {
+        e.preventDefault(); const inp=document.getElementById('aiChatInput'), q=inp.value.trim(); if(!q) return;
+        addAiMsg('user', q); inp.value=''; setTimeout(() => addAiMsg('ai', solveInAppAi(q)), 250);
+      });
+
+      // PWA Install & Language
+      const doInst = async () => { document.getElementById('sideDrawerOverlay').classList.add('hidden'); if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt=null; } else document.getElementById('pwaModal').classList.remove('hidden'); };
+      document.getElementById('homeInstallBox').addEventListener('click', doInst);
+      document.getElementById('drawerInstallBtn').addEventListener('click', doInst);
+      document.getElementById('closePwaModal').addEventListener('click', () => document.getElementById('pwaModal').classList.add('hidden'));
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        currentLang = currentLang === 'hi' ? 'en' : 'hi';
+        document.getElementById('langBadgeText').textContent = currentLang === 'hi' ? 'EN' : 'हिंदी';
+        toast(currentLang === 'en' ? 'Language: English' : 'भाषा: हिंदी');
+      });
+    });
+  </script>
+</body>
+</html>
