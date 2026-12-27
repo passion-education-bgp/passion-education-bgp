@@ -1,0 +1,41 @@
+{
+  "updatedAt": 1798355103550,
+  "merchantUpi": "6202549337@ybl",
+  "courses": [
+    {
+      "id": "c1",
+      "featured": true,
+      "statusLabel": "चल रहा है",
+      "title": "BPSC TRE 4 फाउंडेशन + टेस्ट सीरीज (1–5)",
+      "fee": "₹400",
+      "schedule": "22 दिसंबर 2026 से • दोपहर 2:30 बजे",
+      "desc": "विषयवार वीडियो क्लासेस + प्रत्येक विषय की PDF।",
+      "poster": "./bpsc_tre4_square.jpg",
+      "folders": []
+    },
+    {
+      "id": "c2",
+      "featured": true,
+      "statusLabel": "नया बैच",
+      "title": "CTET JULY 2027 — न्यू फाउंडेशन बैच",
+      "fee": "₹599",
+      "schedule": "2 फरवरी 2027 से प्रारंभ",
+      "desc": "पेपर-1 एवं पेपर-2 संपूर्ण तैयारी।",
+      "poster": "./ctet_2027_dark.jpg",
+      "folders": []
+    }
+  ],
+  "bundles": [],
+  "notes": [],
+  "offlineSections": [],
+  "pdfCategories": [
+    "CTET",
+    "BPSC"
+  ],
+  "testCategories": [
+    "NCERT",
+    "CTET",
+    "BPSC"
+  ],
+  "pdfFoldersMap": {}
+}
