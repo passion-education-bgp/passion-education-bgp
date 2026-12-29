@@ -572,7 +572,7 @@
           
           <div class="lg:col-span-5 space-y-2 text-xs text-neutral-300">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">Contact Us</h3>
-            <p>📍 Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur • Naugachhia Branch</p>
+            <p>📍 Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur</p><p>📍 Branch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Nawgachia Bazar</p>
             <p>📞 <a href="tel:6202549337" class="hover:text-yellow-300 font-semibold">6202549337</a>, <a href="tel:8051902336" class="hover:text-yellow-300 font-semibold">8051902336</a></p>
             <p>✉️ <a href="mailto:Passioneducationtech@gmail.com" class="hover:text-yellow-300 font-semibold">Passioneducationtech@gmail.com</a></p>
             <a href="https://wa.me/916202549337?text=Hello%20Sir%2C%20I%20need%20admission%20or%20course%20enrollment%20details." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-3.5 py-2 rounded-lg mt-1">💬 Admission &amp; Payment Help (WhatsApp)</a>
@@ -2634,7 +2634,7 @@
       brandTitle: 'PASSION EDUCATION',
       brandSub: 'with Hasan Mathematics • Bhagalpur',
       tagline: 'Your Success, Our Promise. Delivering top results in Bhagalpur since 2022 for BPSC TRE, CTET, and NCERT preparation.',
-      address: 'Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur • Naugachhia Branch',
+      address: 'Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur\nBranch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Nawgachia Bazar',
       phone1: '6202549337',
       phone2: '8051902336',
       email: 'Passioneducationtech@gmail.com',
@@ -6759,7 +6759,7 @@
 
           <div class="lg:col-span-6 space-y-2 text-xs text-neutral-200">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">Contact Us</h3>
-            ${f.address ? `<p>📍 ${esc(f.address)}</p>` : ''}
+            ${f.address ? `<p style="white-space: pre-line">📍 ${esc(f.address)}</p>` : ''}
             ${(f.phone1 || f.phone2) ? `<p>📞 ${f.phone1 ? `<a href="tel:${esc(f.phone1)}" class="hover:text-yellow-300 font-semibold">${esc(f.phone1)}</a>` : ''}${f.phone1 && f.phone2 ? ', ' : ''}${f.phone2 ? `<a href="tel:${esc(f.phone2)}" class="hover:text-yellow-300 font-semibold">${esc(f.phone2)}</a>` : ''}</p>` : ''}
             ${f.email ? `<p>✉️ <a href="mailto:${esc(f.email)}" class="hover:text-yellow-300 font-semibold">${esc(f.email)}</a></p>` : ''}
             <a href="https://wa.me/${esc(waNum)}?text=Hello%20Sir%2C%20I%20need%20admission%20or%20course%20enrollment%20details." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-3.5 py-2 rounded-lg mt-1">💬 Admission &amp; Payment Help (WhatsApp)</a>
