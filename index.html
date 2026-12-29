@@ -572,7 +572,7 @@
           
           <div class="lg:col-span-5 space-y-2 text-xs text-neutral-300">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">Contact Us</h3>
-            <div class="space-y-2"><p class="flex items-start gap-1.5 leading-snug"><span class="shrink-0">📍</span><span>Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur</span></p><p class="flex items-start gap-1.5 leading-snug"><span class="shrink-0">📍</span><span>Branch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Nawgachia Bazar</span></p></div>
+            <div class="space-y-2"><p class="flex items-start gap-1.5 leading-snug"><span class="shrink-0">📍</span><span>Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur</span></p><p class="flex items-start gap-1.5 leading-snug"><span class="shrink-0">📍</span><span>Branch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Naugachhia Bazar</span></p></div>
             <p>📞 <a href="tel:6202549337" class="hover:text-yellow-300 font-semibold">6202549337</a>, <a href="tel:8051902336" class="hover:text-yellow-300 font-semibold">8051902336</a></p>
             <p>✉️ <a href="mailto:Passioneducationtech@gmail.com" class="hover:text-yellow-300 font-semibold">Passioneducationtech@gmail.com</a></p>
             <a href="https://wa.me/916202549337?text=Hello%20Sir%2C%20I%20need%20admission%20or%20course%20enrollment%20details." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-3.5 py-2 rounded-lg mt-1">💬 Admission &amp; Payment Help (WhatsApp)</a>
@@ -2634,7 +2634,7 @@
       brandTitle: 'PASSION EDUCATION',
       brandSub: 'with Hasan Mathematics • Bhagalpur',
       tagline: 'Your Success, Our Promise. Delivering top results in Bhagalpur since 2022 for BPSC TRE, CTET, and NCERT preparation.',
-      address: 'Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur\nBranch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Nawgachia Bazar',
+      address: 'Branch 1 (Bhagalpur): Sheetla Mandir, Lal Kothi, Asanandpur, Bhagalpur\nBranch 2 (Naugachhia): Gaushala Road, High School ke samne, Gauri Shankar Furniture ke upar, Naugachhia Bazar',
       phone1: '6202549337',
       phone2: '8051902336',
       email: 'Passioneducationtech@gmail.com',
@@ -2734,7 +2734,7 @@
     function getPurchasedItemsList() {
       const items = [];
       getAllTsFolders().filter(x => unlockedIds.includes(x.folder.id)).forEach(x => {
-        items.push({ kind: 'tsfolder', id: x.folder.id, secId: x.secId, title: `${x.secName} — ${x.folder.name}`, badge: '📝 Test Series Folder', sub: `${(x.folder.pdfs||[]).length} Printable PDFs Unlocked ✓` });
+        items.push({ kind: 'tsfolder', id: x.folder.id, secId: x.secId, title: `${x.secName} — ${x.folder.name}`, badge: '📝 Test Series Folder', sub: `${(x.folder.pdfs||[]).length} Printable ${(x.folder.pdfs||[]).length === 1 ? 'PDF' : 'PDFs'} Unlocked ✓` });
       });
       unlockedIds.filter(id => String(id).startsWith('tpack__')).forEach(pid => {
         const parts = String(pid).split('__');
@@ -4326,7 +4326,7 @@
                 <button id="tsBackToFoldersBtn" type="button" class="bg-slate-100 hover:bg-slate-200 text-[#061539] font-extrabold text-xs px-3 py-1.5 rounded-xl">← Back to Folders</button>
                 <div>
                   <h3 class="font-extrabold text-[#061539] text-sm sm:text-base">📁 ${esc(fld.name)}</h3>
-                  <p class="text-[11px] text-slate-500">${esc(curSec.name)} • ${pdfs.length} Protected Test PDFs</p>
+                  <p class="text-[11px] text-slate-500">${esc(curSec.name)} • ${pdfs.length} Protected Test ${pdfs.length === 1 ? 'PDF' : 'PDFs'}</p>
                 </div>
               </div>
               ${canEdit ? `<button id="addTsPdfBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl">+ Add Test PDF</button>` : ''}
@@ -4395,7 +4395,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${isUnl ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${isUnl ? (isPaid ? '🔓 Unlocked ✓' : '🔓 Free') : '🔒 Paid • ' + esc(fld.price || '₹199')}</span>
-                  <span class="text-[10px] font-bold text-slate-500">📄 ${pdfCount} PDFs</span>
+                  <span class="text-[10px] font-bold text-slate-500">📄 ${pdfCount} ${pdfCount === 1 ? 'PDF' : 'PDFs'}</span>
                 </div>
                 <div class="flex items-center gap-3">
                   <div class="w-11 h-11 rounded-2xl ${isPaid && !isUnl ? 'bg-red-50 text-red-700' : 'bg-amber-100 text-amber-800'} flex items-center justify-center text-xl shrink-0">${isPaid && !isUnl ? '🔒' : '📁'}</div>
@@ -4408,7 +4408,7 @@
               <div class="space-y-2">
                 <div class="flex items-center gap-1.5">
                   ${isUnl
-                    ? `<button type="button" data-open-tsf="${fld.id}" class="open-tsf-btn flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">📂 Open (${pdfCount} PDFs) →</button>`
+                    ? `<button type="button" data-open-tsf="${fld.id}" class="open-tsf-btn flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">📂 Open (${pdfCount} ${pdfCount === 1 ? 'PDF' : 'PDFs'}) →</button>`
                     : `<button type="button" data-buy-tsf="${fld.id}" class="buy-tsf-btn flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs py-2.5 rounded-xl">💳 Buy (${esc(fld.price || '₹199')})</button>`
                   }
                   <button type="button" data-share-tsf="${fld.id}" title="Share Test Series" class="share-tsf-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-xs px-3 py-2.5 rounded-xl shrink-0">🔗 Share</button>
