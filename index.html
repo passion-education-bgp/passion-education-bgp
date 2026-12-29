@@ -2650,7 +2650,7 @@
       devRole: 'Web Developer',
       devPhone: '9303315375',
       devEmail: 'rawatbrotherseducation2016@gmail.com',
-      devPhoto: '',
+      devPhoto: './pramod_dev.jpg',
       devInstagram: 'https://www.instagram.com/Pramod_0801/'
     };
     let footerCfg = (() => {
@@ -6770,7 +6770,7 @@
             const dName = f.devName || 'Pramod Singh';
             const dRole = f.devRole || 'Web Developer';
             const matchedEdu = (educators || []).find(e => (e.name || '').toLowerCase().includes(dName.toLowerCase().split(' ')[0]));
-            const dPhoto = f.devPhoto || (matchedEdu && matchedEdu.photo) || '';
+            const dPhoto = f.devPhoto || './pramod_dev.jpg';
             const dPhone = f.devPhone || '9303315375';
             const dIg = f.devInstagram || 'https://www.instagram.com/Pramod_0801/';
             const dIgHandle = dIg.replace(/\/+$/, '').split('/').pop() || 'Pramod_0801';
