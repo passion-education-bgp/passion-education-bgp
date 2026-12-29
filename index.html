@@ -358,7 +358,7 @@
         <h1 class="text-lg sm:text-2xl font-extrabold text-[#174636] tracking-tight leading-snug">Passion Education with Hasan Mathematics</h1>
       </div>
       <div class="bg-gradient-to-r from-[#E8F5EE] via-[#F4FAF6] to-[#E8F5EE] border border-[#CFE6D9] rounded-2xl p-3.5 space-y-1" style="animation: elaichiFloatUp 0.75s cubic-bezier(0.22,1,0.36,1) both;">
-        <p class="text-xs sm:text-sm font-extrabold text-[#1F5A45]">पैशन एजुकेशन विद हसन मैथमेटिक्स आपका स्वागत करता है</p>
+        <p class="text-xs sm:text-sm font-extrabold text-[#1F5A45]">Welcome to Passion Education with Hasan Mathematics</p>
         <p class="text-[11px] font-bold text-[#2E7D5E]">BPSC TRE • CTET • NCERT • Test Series</p>
       </div>
       <div class="w-full h-1.5 bg-[#E8F5EE] rounded-full overflow-hidden">
@@ -2656,7 +2656,7 @@
     let footerCfg = (() => {
       try {
         const v = JSON.parse(localStorage.getItem('pe_v43_footer'));
-        if (v && typeof v === 'object') { const out = Object.assign({}, DEFAULT_FOOTER_CFG, v); if (!out.devName || out.devName === 'Anand Arya') out.devName = 'Pramod Singh'; if (!out.devPhone) out.devPhone = '9303315375'; if (!out.devInstagram) out.devInstagram = 'https://www.instagram.com/Pramod_0801/'; return out; } return Object.assign({}, DEFAULT_FOOTER_CFG);
+        if (v && typeof v === 'object') { const out = Object.assign({}, DEFAULT_FOOTER_CFG, v); if (!out.address || !out.address.includes('Gaushala Road')) out.address = DEFAULT_FOOTER_CFG.address; if (!out.devName || out.devName === 'Anand Arya') out.devName = 'Pramod Singh'; if (!out.devPhone) out.devPhone = '9303315375'; if (!out.devInstagram) out.devInstagram = 'https://www.instagram.com/Pramod_0801/'; return out; } return Object.assign({}, DEFAULT_FOOTER_CFG);
       } catch(e) { return Object.assign({}, DEFAULT_FOOTER_CFG); }
     })();
     const DEFAULT_EDUCATORS = [
