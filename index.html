@@ -437,7 +437,7 @@
           <span id="langBadgeText" class="text-[11px] font-extrabold bg-[#061539] text-yellow-300 px-2 py-0.5 rounded-md">EN</span>
         </button>
         <button id="drawerShareAppBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#174636] font-extrabold text-sm border border-emerald-200 transition">🔗 Share App with Friends</button>
-        
+                <button id="drawerInstallAppBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#174636] font-extrabold text-sm border border-amber-300 transition">📲 Download &amp; Install App</button>
       </nav>
     </aside>
   </div>
@@ -6985,7 +6985,7 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
     try { navigator.clipboard?.writeText(appText + '\n👉 ' + appUrl); } catch(e) {}
     window.open('https://wa.me/?text=' + encodeURIComponent(appText + '\n👉 ' + appUrl), '_blank', 'noopener,noreferrer');
   }
-});
+});document.getElementById('drawerInstallAppBtn')?.addEventListener('click', async () => { document.getElementById('sideDrawerOverlay')?.classList.add('hidden'); if (typeof deferredPrompt !== 'undefined' && deferredPrompt) { try { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; return; } catch (e) {} } const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || ''); const pwaM = document.getElementById('pwaModal'); if (pwaM) { const bodyDiv = pwaM.querySelector('div > div:last-child'); if (bodyDiv) { if (isIos) { bodyDiv.innerHTML = '<div class="space-y-2.5 text-xs sm:text-sm text-slate-700"><p class="font-extrabold text-[#174636] text-sm">🍎 iPhone / iPad पर ऐप कैसे इंस्टॉल करें:</p><ol class="list-decimal pl-5 space-y-1.5"><li>यह वेबसाइट <strong>Safari</strong> ब्राउज़र में खोलें।</li><li>नीचे बीच में <strong>Share (⬆️)</strong> बटन दबाएँ।</li><li>नीचे स्क्रॉल करके <strong>"Add to Home Screen"</strong> चुनें।</li><li>ऊपर दाईं तरफ़ <strong>"Add"</strong> दबा दें — ऐप आइकॉन स्क्रीन पर आ जाएगा!</li></ol></div>'; } else { bodyDiv.innerHTML = '<div class="space-y-2.5 text-xs sm:text-sm text-slate-700"><p class="font-extrabold text-[#174636] text-sm">🤖 Android पर ऐप कैसे इंस्टॉल करें:</p><ol class="list-decimal pl-5 space-y-1.5"><li><strong>Chrome</strong> में ऊपर दाएँ <strong>3 डॉट्स (⋮)</strong> दबाएँ।</li><li><strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।</li><li><strong>Install</strong> दबा दें — ऐप सीधे होम स्क्रीन पर जुड़ जाएगा!</li></ol></div>'; } } pwaM.classList.remove('hidden'); } });
       document.querySelectorAll('.course-filter-btn').forEach(b => b.addEventListener('click', () => {
         activeCourseFilter = b.getAttribute('data-filter');
         document.querySelectorAll('.course-filter-btn').forEach(x => x.className = x===b ? 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white' : 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border text-slate-700');
