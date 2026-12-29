@@ -685,7 +685,7 @@
       <div class="flex items-center justify-between gap-2 mb-1">
         <button type="button" data-view-target="home" class="view-nav-trigger inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-[#061539] font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-xs transition">← Back to Home</button>
       </div>
-      <div class="flex items-center justify-between"><div class="flex items-center gap-2"><button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border"><i data-lucide="arrow-left" class="w-4 h-4"></i></button><h2 class="text-xl font-extrabold text-[#061539]">YouTube एवं ओरिएंटेशन</h2></div><button id="addVideoBtn" type="button" data-perm="notices" class="admin-only hidden bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">+ वीडियो जोड़ें</button></div>
+      <div class="flex items-center justify-between"><div class="flex items-center gap-2"><button type="button" data-view-target="home" class="view-nav-trigger p-2 rounded-xl bg-white border"><i data-lucide="arrow-left" class="w-4 h-4"></i></button><h2 class="text-xl font-extrabold text-[#061539]">YouTube एवं ओरिएंटेशन</h2></div><button id="addVideoBtn" type="button" data-perm="notices" class="admin-only hidden bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">+ Add Video</button></div>
       <div id="videoGrid" class="grid sm:grid-cols-2 gap-4"></div>
     </section>
 
@@ -775,7 +775,7 @@
             <label class="flex items-center gap-2"><input type="checkbox" name="perm" value="pdfs" /> PDF व बुक्स बंडल अपलोड करना</label>
             <label class="flex items-center gap-2"><input type="checkbox" name="perm" value="notices" /> वीडियो व सूचनाएँ अपडेट करना</label>
           </div>
-          <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">+ एक्सेस सेव करें</button>
+          <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">+ एक्सेस Save Course</button>
         </form>
         <div id="teamPermList" class="space-y-2 max-h-44 overflow-y-auto"></div>
       </div>
@@ -923,7 +923,7 @@
         <h3 id="pvTitle" class="font-extrabold text-xs sm:text-sm text-yellow-300 truncate">📄 PDF रीडर</h3>
         <div class="flex items-center gap-1.5 shrink-0">
           <a id="pvDlLink" href="#" download class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-lg">📥 डाउनलोड</a>
-          <a id="pvNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg">↗️ बाहर खोलें</a>
+          <a id="pvNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg">↗️ बाहर Open</a>
           <button id="closePdfViewerModal" type="button" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
@@ -1079,7 +1079,7 @@
             <button id="vpPortraitOpenPdfBtn" type="button" class="flex-1 min-w-[160px] bg-[#174636] hover:bg-[#1F5A45] text-yellow-300 font-extrabold text-sm py-3 px-4 rounded-xl shadow">📄 Open PDF Below Video</button>
             <button id="vpPortraitDlPdfBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3 px-4 rounded-xl shadow">📥 Download</button>
           </div>
-          <p id="vpPortraitNoPdfMsg" class="hidden text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3 text-center">इस लेक्चर के साथ अभी कोई Board PDF अटैच नहीं है। Admin इसे लेक्चर के "✏️ Edit" बटन से जोड़ सकते हैं।</p>
+          <p id="vpPortraitNoPdfMsg" class="hidden text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3 text-center">इस Lecture के साथ अभी कोई Board PDF अटैच नहीं है। Admin इसे Lecture के "✏️ Edit" बटन से जोड़ सकते हैं।</p>
         </div>
         <button id="vpPortraitBackLandBtn" type="button" class="w-full bg-white hover:bg-emerald-50 text-[#174636] border border-emerald-300 font-extrabold text-xs py-2.5 rounded-xl">🔄 Switch to Landscape Full-Screen Video</button>
       </div>
@@ -2763,7 +2763,7 @@
       const btnCls = it.kind === 'course' ? 'mp-op-c-btn' : (it.kind === 'bundle' ? 'mp-op-b-btn' : (it.kind === 'pfolder' ? 'mp-op-pf-btn' : 'mp-op-o-btn'));
       return `<article class="bg-white border border-emerald-300 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 shadow-xs">
         <div><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">${it.badge}</span><h4 class="font-extrabold text-[#061539] text-sm mt-1.5">${esc(it.title)}</h4><p class="text-[11px] text-slate-500 mt-0.5">${esc(it.sub)}</p></div>
-        <button type="button" data-mp-id="${it.id}" class="${btnCls} w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">📂 खोलें →</button>
+        <button type="button" data-mp-id="${it.id}" class="${btnCls} w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">📂 Open →</button>
       </article>`;
     }
 
@@ -2795,8 +2795,8 @@
       wrap.classList.remove('hidden');
       const latest = purchased[0];
       const openBtn = latest.kind === 'pdf'
-        ? `<button type="button" data-mp-op-pdf="${latest.id}" class="mp-op-pdf-btn bg-[#061539] text-yellow-300 font-extrabold text-[11px] px-3 py-1.5 rounded-lg shrink-0">📖 खोलें</button>`
-        : `<button type="button" data-mp-id="${latest.id}" class="${latest.kind==='course'?'mp-op-c-btn':(latest.kind==='bundle'?'mp-op-b-btn':(latest.kind==='pfolder'?'mp-op-pf-btn':'mp-op-o-btn'))} bg-[#061539] text-yellow-300 font-extrabold text-[11px] px-3 py-1.5 rounded-lg shrink-0">📂 खोलें</button>`;
+        ? `<button type="button" data-mp-op-pdf="${latest.id}" class="mp-op-pdf-btn bg-[#061539] text-yellow-300 font-extrabold text-[11px] px-3 py-1.5 rounded-lg shrink-0">📖 Open</button>`
+        : `<button type="button" data-mp-id="${latest.id}" class="${latest.kind==='course'?'mp-op-c-btn':(latest.kind==='bundle'?'mp-op-b-btn':(latest.kind==='pfolder'?'mp-op-pf-btn':'mp-op-o-btn'))} bg-[#061539] text-yellow-300 font-extrabold text-[11px] px-3 py-1.5 rounded-lg shrink-0">📂 Open</button>`;
       grid.innerHTML = `
         <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">🎒 खरीदा गया</span>
@@ -2870,7 +2870,7 @@
             <select id="lcFree" class="px-2.5 py-2 rounded-xl border bg-white font-bold"><option value="free" ${liveClassCfg.isFree!==false?'selected':''}>🔓 फ्री (सभी छात्र जुड़ें)</option><option value="paid" ${liveClassCfg.isFree===false?'selected':''}>🔒 केवल पेड कोर्स छात्र</option></select>
             <select id="lcCourse" class="px-2.5 py-2 rounded-xl border bg-white"><option value="">कोर्स चुनें (पेड होने पर)</option>${courses.map(c=>`<option value="${c.id}" ${liveClassCfg.courseId===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select>
           </div>
-          <button type="submit" class="w-full bg-red-600 text-white font-extrabold py-2.5 rounded-xl">लाइव सेटिंग सेव करें</button>
+          <button type="submit" class="w-full bg-red-600 text-white font-extrabold py-2.5 rounded-xl">लाइव सेटिंग Save Course</button>
         </form>`;
       document.getElementById('editorModal').classList.remove('hidden');
       document.getElementById('liveCfgFrm').addEventListener('submit', e => {
@@ -2912,7 +2912,7 @@
             <h4 class="font-extrabold text-[#061539] text-xs mt-1.5 line-clamp-1">${esc(it.title)}</h4>
             <p class="text-[10px] text-slate-500 mt-0.5 truncate">${esc(it.sub)}</p>
           </div>
-          <span class="text-[11px] font-extrabold ${isUnl?'text-emerald-700':'text-red-600'}">${isUnl ? 'खोलें →' : '💳 Buy Now (' + esc(it.price) + ') →'}</span>
+          <span class="text-[11px] font-extrabold ${isUnl?'text-emerald-700':'text-red-600'}">${isUnl ? 'Open →' : '💳 Buy Now (' + esc(it.price) + ') →'}</span>
         </article>`;
       }).join('');
       grid.querySelectorAll('.latest-item-card').forEach(el => el.addEventListener('click', () => {
@@ -3005,7 +3005,7 @@
         document.getElementById('edModalTitle').textContent = `⭐ फीचर स्लाइडर मैनेजर (${curFeatCount}/8 स्लाइड)`;
         document.getElementById('edModalBody').innerHTML = `
           <div class="space-y-3 text-xs">
-            <p class="text-slate-600">अधिकतम <strong>8 स्लाइड</strong> फीचर कर सकते हैं। किसी भी एक स्लाइड को <strong>📌 प्राइमरी लॉक</strong> करें—बंद करके दोबारा खोलने पर वही स्लाइड सबसे पहले दिखेगी।</p>
+            <p class="text-slate-600">अधिकतम <strong>8 स्लाइड</strong> फीचर कर सकते हैं। किसी भी एक स्लाइड को <strong>📌 प्राइमरी Locked</strong> करें—बंद करके दोबारा खोलने पर वही स्लाइड सबसे पहले दिखेगी।</p>
             <div class="space-y-2 max-h-[55vh] overflow-y-auto">
               ${rows.map(r => `
                 <div class="border ${r.id===pinnedFeaturedId?'border-yellow-400 bg-yellow-50/60':'border-slate-200 bg-white'} rounded-xl p-2.5 flex items-center justify-between gap-2">
@@ -3015,7 +3015,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" data-fm-kind="${r.kind}" data-fm-id="${r.id}" class="fm-tog-btn px-2.5 py-1 rounded-lg font-extrabold text-[11px] ${r.feat?'bg-emerald-600 text-white':'bg-slate-100 text-slate-600'}">${r.feat?'✓ फीचर्ड':'+ फीचर करें'}</button>
-                    ${r.feat ? `<button type="button" data-pin-id="${r.id}" class="fm-pin-btn px-2 py-1 rounded-lg font-extrabold text-[11px] ${r.id===pinnedFeaturedId?'bg-yellow-400 text-[#061539]':'bg-slate-100 text-slate-600'}" title="प्राइमरी स्लाइड लॉक करें">${r.id===pinnedFeaturedId?'📌 लॉक':'📌'}</button>` : ''}
+                    ${r.feat ? `<button type="button" data-pin-id="${r.id}" class="fm-pin-btn px-2 py-1 rounded-lg font-extrabold text-[11px] ${r.id===pinnedFeaturedId?'bg-yellow-400 text-[#061539]':'bg-slate-100 text-slate-600'}" title="प्राइमरी स्लाइड Locked करें">${r.id===pinnedFeaturedId?'📌 Locked':'📌'}</button>` : ''}
                   </div>
                 </div>`).join('')}
             </div>
@@ -3045,7 +3045,7 @@
           const id = b.getAttribute('data-pin-id');
           pinnedFeaturedId = (pinnedFeaturedId === id) ? '' : id;
           saveAll(); renderCourses(); renderBody();
-          toast(pinnedFeaturedId ? '📌 प्राइमरी स्लाइड लॉक हो गई!' : 'प्राइमरी लॉक हटाया गया।');
+          toast(pinnedFeaturedId ? '📌 प्राइमरी स्लाइड Locked हो गई!' : 'प्राइमरी Locked हटाया गया।');
         }));
       };
       renderBody();
@@ -3092,7 +3092,7 @@
               <p class="font-extrabold text-sm text-yellow-300 line-clamp-2">${esc(sl.title)}</p>
             </div>
             <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-              <div data-ftid="${sl.id}" class="open-ft-btn cursor-pointer"><p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${esc(sl.title)}</p><div class="flex justify-between mt-1 text-[11px] font-bold"><span class="text-teal-700">${esc(sl.fee)}</span><span class="text-[#061539]">टेस्ट खोलें →</span></div></div>
+              <div data-ftid="${sl.id}" class="open-ft-btn cursor-pointer"><p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${esc(sl.title)}</p><div class="flex justify-between mt-1 text-[11px] font-bold"><span class="text-teal-700">${esc(sl.fee)}</span><span class="text-[#061539]">टेस्ट Open →</span></div></div>
             </div>
           </div>`;
         }
@@ -3100,8 +3100,8 @@
         <div class="slide-item shrink-0 w-[84%] sm:w-[46%] bg-white rounded-2xl overflow-hidden shadow-sm border ${isPin?'border-yellow-400 ring-2 ring-yellow-300':'border-slate-200'} flex flex-col">
           <div data-cid="${sl.id}" class="open-c-btn relative aspect-[16/10] bg-[#061539] cursor-pointer"><img src="${sl.poster}" class="w-full h-full object-contain" /><span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-400 text-[#061539]">${isPin?'📌 प्राइमरी • ':''}${esc(sl.badge)}</span></div>
           <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1"><div data-cid="${sl.id}" class="open-c-btn cursor-pointer min-w-0 flex-1"><p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${esc(sl.title)}</p><div class="flex items-center gap-2 mt-1 text-[11px] font-bold"><span class="text-red-600">${esc(sl.fee)}</span><span class="text-[#061539]">खोलें →</span></div></div><button type="button" data-share-cid="${sl.id}" title="Share Course" class="share-course-btn shrink-0 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold px-2 py-1 rounded-lg">🔗</button></div>
-            ${canEdit ? `<div class="flex gap-1.5 pt-2 border-t"><button type="button" data-edit-c="${sl.id}" class="edit-c-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1 rounded-lg">✏️ एडिट</button><button type="button" data-del-c="${sl.id}" class="del-c-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1 rounded-lg">🗑️ रिमूव</button></div>` : ''}
+            <div class="flex items-center justify-between gap-1"><div data-cid="${sl.id}" class="open-c-btn cursor-pointer min-w-0 flex-1"><p class="font-extrabold text-[#061539] text-xs sm:text-sm truncate">${esc(sl.title)}</p><div class="flex items-center gap-2 mt-1 text-[11px] font-bold"><span class="text-red-600">${esc(sl.fee)}</span><span class="text-[#061539]">Open →</span></div></div><button type="button" data-share-cid="${sl.id}" title="Share Course" class="share-course-btn shrink-0 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold px-2 py-1 rounded-lg">🔗</button></div>
+            ${canEdit ? `<div class="flex gap-1.5 pt-2 border-t"><button type="button" data-edit-c="${sl.id}" class="edit-c-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1 rounded-lg">✏️ Edit</button><button type="button" data-del-c="${sl.id}" class="del-c-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1 rounded-lg">🗑️ Remove</button></div>` : ''}
           </div>
         </div>`;
       }).join('') : '<div class="w-full bg-white rounded-2xl p-5 text-center text-xs text-slate-500">No Featured slides yet.</div>';
@@ -3205,8 +3205,8 @@
             <div data-cid="${c.id}" class="open-c-btn relative aspect-[16/10] bg-[#061539] cursor-pointer"><img src="${c.poster || './full_logo.jpg'}" class="w-full h-full object-contain" />${c.featured!==false?'<span class="absolute top-2 left-2 bg-yellow-400 text-[#061539] text-[10px] font-extrabold px-2 py-0.5 rounded-full">⭐ Featured</span>':''}</div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-2">
               <div><h3 class="font-extrabold text-[#061539] text-sm">${esc(c.title)}</h3><p class="text-[11px] text-red-600 font-bold mt-1">📅 ${esc(c.schedule)}</p></div>
-              <div class="flex items-center justify-between gap-1.5 pt-2 border-t"><span class="font-extrabold text-xs text-[#061539]">${esc(c.fee)}</span><div class="flex items-center gap-1.5"><button type="button" data-share-cid="${c.id}" title="Share Course" class="share-course-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-2.5 py-1.5 rounded-lg">🔗 Share</button><button type="button" data-cid="${c.id}" class="open-c-btn bg-[#061539] text-white text-xs font-bold px-3 py-1.5 rounded-lg">खोलें</button></div></div>
-              ${canEdit ? `<div class="flex gap-1.5 pt-1"><button type="button" data-tfc-id="${c.id}" class="tog-feat-c-btn px-2 py-1 rounded-lg text-[11px] font-extrabold ${c.featured!==false?'bg-amber-500 text-white':'bg-amber-50 text-amber-900 border border-amber-200'}">${c.featured!==false?'⭐ Featured ✓':'☆ Add to Featured'}</button><button type="button" data-edit-c="${c.id}" class="edit-c-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1.5 rounded-lg">✏️ एडिट</button><button type="button" data-del-c="${c.id}" class="del-c-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1.5 rounded-lg">🗑️ रिमूव</button></div>` : ''}
+              <div class="flex items-center justify-between gap-1.5 pt-2 border-t"><span class="font-extrabold text-xs text-[#061539]">${esc(c.fee)}</span><div class="flex items-center gap-1.5"><button type="button" data-share-cid="${c.id}" title="Share Course" class="share-course-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-2.5 py-1.5 rounded-lg">🔗 Share</button><button type="button" data-cid="${c.id}" class="open-c-btn bg-[#061539] text-white text-xs font-bold px-3 py-1.5 rounded-lg">Open</button></div></div>
+              ${canEdit ? `<div class="flex gap-1.5 pt-1"><button type="button" data-tfc-id="${c.id}" class="tog-feat-c-btn px-2 py-1 rounded-lg text-[11px] font-extrabold ${c.featured!==false?'bg-amber-500 text-white':'bg-amber-50 text-amber-900 border border-amber-200'}">${c.featured!==false?'⭐ Featured ✓':'☆ Add to Featured'}</button><button type="button" data-edit-c="${c.id}" class="edit-c-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1.5 rounded-lg">✏️ Edit</button><button type="button" data-del-c="${c.id}" class="del-c-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1.5 rounded-lg">🗑️ Remove</button></div>` : ''}
             </div>
           </article>`).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500">आपके सभी खरीदे गए कोर्स "🎒 खरीदे गए" सेक्शन में हैं।</div>';
       }
@@ -3850,7 +3850,7 @@
         v.pause(); v.src = ''; v.classList.add('hidden');
         ytc.classList.remove('hidden');
         shield?.classList.add('hidden');
-        ytc.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center text-white p-6 text-center space-y-2"><p class="text-3xl">🎬</p><p class="font-extrabold text-sm text-yellow-300">Video Link Required</p><p class="text-xs text-slate-300 max-w-sm">Admin कृपया इस लेक्चर में YouTube वीडियो का सही लिंक (watch?v=... या youtu.be/...) या MP4 वीडियो अपलोड करें।</p></div>`;
+        ytc.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center text-white p-6 text-center space-y-2"><p class="text-3xl">🎬</p><p class="font-extrabold text-sm text-yellow-300">Video Link Required</p><p class="text-xs text-slate-300 max-w-sm">Admin कृपया इस Lecture में YouTube वीडियो का सही लिंक (watch?v=... या youtu.be/...) या MP4 वीडियो अपलोड करें।</p></div>`;
         return;
       }
 
@@ -4712,7 +4712,7 @@
               <h3 class="font-extrabold text-lg text-white">NCERT संपूर्ण बुक्स लाइब्रेरी (कक्षा 3 से 12)</h3>
               <p class="text-xs text-slate-200">कक्षा 3–5 EVS (हमारा अद्भुत संसार) • कक्षा 6–8 विज्ञान (जिज्ञासा) व सामाजिक विज्ञान (समाज का अध्ययन) • कक्षा 9–12 विज्ञान, इतिहास, भूगोल, राजनीति व अर्थशास्त्र के सभी PDF।</p>
             </div>
-            <button type="button" class="bg-yellow-400 hover:bg-yellow-300 text-[#061539] font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shrink-0">📂 NCERT बुक्स (3–12) खोलें →</button>
+            <button type="button" class="bg-yellow-400 hover:bg-yellow-300 text-[#061539] font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shrink-0">📂 NCERT बुक्स (3–12) Open →</button>
           </div>`;
         bGrid.innerHTML = ncertLibraryCard + bundles.map(b => `
           <div class="bg-gradient-to-br from-[#061539] to-[#132d6b] text-white rounded-2xl p-5 border border-yellow-400/40 flex flex-col justify-between gap-3">
@@ -4770,8 +4770,8 @@
               ${canEdit ? `
                 <div class="flex flex-wrap gap-1.5">
                   <button id="addPdfInFolderBtn" type="button" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl">+ नया PDF जोड़ें</button>
-                  <button id="renPdfFolderBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl">✏️ नाम बदलें</button>
-                  <button id="rmPdfFolderInsideBtn" type="button" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl">🗑️ फ़ोल्डर हटाएँ</button>
+                  <button id="renPdfFolderBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl">✏️ Rename</button>
+                  <button id="rmPdfFolderInsideBtn" type="button" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl">🗑️ Delete Folder</button>
                 </div>` : ''}
             </div>
 
@@ -4834,8 +4834,8 @@
         if (canEdit) {
           document.getElementById('addPdfInFolderBtn').addEventListener('click', () => openPdfEditor(activePdfCat, paperKey, curF, folderNotes.length + 1));
           document.getElementById('renPdfFolderBtn').addEventListener('click', () => {
-            document.getElementById('edModalTitle').textContent = '✏️ सब्जेक्ट फ़ोल्डर का नाम बदलें';
-            document.getElementById('edModalBody').innerHTML = `<form id="renPFrm" class="space-y-3"><input id="rpfName" required value="${esc(curF)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम सेव करें</button></form>`;
+            document.getElementById('edModalTitle').textContent = '✏️ सब्जेक्ट फ़ोल्डर का Rename';
+            document.getElementById('edModalBody').innerHTML = `<form id="renPFrm" class="space-y-3"><input id="rpfName" required value="${esc(curF)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम Save Course</button></form>`;
             document.getElementById('editorModal').classList.remove('hidden');
             document.getElementById('renPFrm').addEventListener('submit', e => {
               e.preventDefault();
@@ -4866,7 +4866,7 @@
             <p class="font-extrabold text-sm text-[#061539]">📂 ${esc(activePdfCat)}${activePdfCat==='CTET' ? ' (' + esc(activeCtetPaper) + ')' : ''} — सब्जेक्ट फ़ोल्डर</p>
             <p class="text-[11px] text-slate-500">फ्री फ़ोल्डर सीधे खुलेंगे और पेड फ़ोल्डर पेमेंट के बाद पूरी तरह अनलॉक होंगे।</p>
           </div>
-          ${canEdit ? `<button id="createPdfFolderBtn" type="button" class="bg-[#061539] hover:bg-indigo-900 text-yellow-300 font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0">+ नया सब्जेक्ट फ़ोल्डर बनाएँ</button>` : ''}
+          ${canEdit ? `<button id="createPdfFolderBtn" type="button" class="bg-[#061539] hover:bg-indigo-900 text-yellow-300 font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0">+ New Subject Folder बनाएँ</button>` : ''}
         </div>`;
 
       const foldersCardsHtml = foldersList.length ? foldersList.map(fname => {
@@ -4891,8 +4891,8 @@
           <div class="space-y-1.5">
             ${isUnl ? `
               <div class="flex items-center gap-1.5">
-                <button type="button" data-open-pf="${esc(fname)}" class="open-pf-btn flex-1 bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl">📂 फ़ोल्डर खोलें →</button>
-                ${canEdit ? `<button type="button" data-cfg-pf="${esc(fname)}" class="cfg-pf-btn bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs px-2.5 py-2 rounded-xl" title="कीमत/सेटिंग एडिट">✏️</button><button type="button" data-rm-pf="${esc(fname)}" class="rm-pf-btn bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs px-2.5 py-2 rounded-xl" title="फ़ोल्डर हटाएँ">🗑️</button>` : ''}
+                <button type="button" data-open-pf="${esc(fname)}" class="open-pf-btn flex-1 bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl">📂 फ़ोल्डर Open →</button>
+                ${canEdit ? `<button type="button" data-cfg-pf="${esc(fname)}" class="cfg-pf-btn bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs px-2.5 py-2 rounded-xl" title="कीमत/सेटिंग एडिट">✏️</button><button type="button" data-rm-pf="${esc(fname)}" class="rm-pf-btn bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs px-2.5 py-2 rounded-xl" title="Delete Folder">🗑️</button>` : ''}
               </div>` : (isPend ? `
               <div class="space-y-1">
                 <div class="w-full text-center bg-amber-100 text-amber-900 font-extrabold text-[11px] py-2 rounded-xl border border-amber-300">⏳ पेमेंट वेरिफिकेशन पेंडिंग</div>
@@ -4901,7 +4901,7 @@
               <button type="button" data-buy-pf="${esc(fid)}" data-buy-pf-name="${esc(fname)}" data-buy-pf-price="${esc(fmeta.price || '₹49')}" class="buy-pf-btn w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs py-2.5 rounded-xl">💳 Buy Now / Pay Now (${esc(fmeta.price || '₹49')}) →</button>`)}
           </div>
         </article>`;
-      }).join('') : `<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center text-xs text-slate-500">इस सेक्शन में अभी कोई सब्जेक्ट फ़ोल्डर नहीं है।${canEdit ? ' ऊपर "+ नया सब्जेक्ट फ़ोल्डर बनाएँ" बटन से फ़ोल्डर बनाएँ।' : ''}</div>`;
+      }).join('') : `<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center text-xs text-slate-500">इस सेक्शन में अभी कोई सब्जेक्ट फ़ोल्डर नहीं है।${canEdit ? ' ऊपर "+ New Subject Folder बनाएँ" बटन से फ़ोल्डर बनाएँ।' : ''}</div>`;
 
       nGrid.innerHTML = topBarHtml + foldersCardsHtml;
 
@@ -4930,7 +4930,7 @@
                 </select>
                 <input id="npfPrice" type="text" value="${esc(exMeta.isPaid ? (exMeta.price || '₹49') : '₹49')}" placeholder="फ़ोल्डर कीमत (₹49)" class="px-2.5 py-2 rounded-xl border text-xs ${exMeta.isPaid ? '' : 'opacity-50'}" />
               </div>
-              <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">${existingName ? 'सेटिंग सेव करें' : 'फ़ोल्डर बनाएँ व अंदर PDF जोड़ें →'}</button>
+              <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">${existingName ? 'सेटिंग Save Course' : 'फ़ोल्डर बनाएँ व अंदर PDF जोड़ें →'}</button>
             </form>`;
           document.getElementById('editorModal').classList.remove('hidden');
           document.getElementById('npfAccess').addEventListener('change', ev => {
@@ -4975,7 +4975,7 @@
 
     function openCourseEditor(editId = null) {
       const existing = editId ? courses.find(x => x.id === editId) : null;
-      document.getElementById('edModalTitle').textContent = existing ? '✏️ कोर्स एडिट करें' : '+ नया कोर्स / स्लाइड जोड़ें';
+      document.getElementById('edModalTitle').textContent = existing ? '✏️ Edit Course करें' : '+ Add New Course / Slide';
       document.getElementById('edModalBody').innerHTML = `
         <form id="edCourseForm" class="space-y-3">
           <input id="ecTitle" type="text" required value="${esc(existing?.title||'')}" placeholder="Course Name *" class="w-full px-3 py-2 rounded-xl border" />
@@ -4986,9 +4986,9 @@
           <div class="grid grid-cols-2 gap-2"><input id="ecFee" type="text" required value="${esc(existing?.fee||'₹499')}" placeholder="कीमत *" class="px-3 py-2 rounded-xl border" /><input id="ecSched" type="text" value="${esc(existing?.schedule||'नियमित बैच')}" placeholder="समय" class="px-3 py-2 rounded-xl border" /></div>
           <label class="flex items-center gap-2 text-xs font-bold bg-yellow-50 p-2 rounded-xl border border-yellow-200"><input id="ecFeat" type="checkbox" ${existing?.featured!==false?'checked':''} /> ⭐ होम पेज के टॉप स्लाइडर (Featured) में दिखाएँ</label>
           <div><label class="block text-xs font-bold mb-1">कोर्स पोस्टर इमेज डायरेक्ट अपलोड करें:</label><input id="ecPoster" type="file" accept="image/*" class="w-full text-xs" /></div>
-          <textarea id="ecDesc" rows="2" placeholder="कोर्स विवरण" class="w-full px-3 py-2 rounded-xl border">${esc(existing?.desc||'')}</textarea>
+          <textarea id="ecDesc" rows="2" placeholder="Course Description" class="w-full px-3 py-2 rounded-xl border">${esc(existing?.desc||'')}</textarea>
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
-            <p class="text-xs font-extrabold text-[#174636]">👨‍🏫 इस कोर्स में कौन-कौन से टीचर पढ़ाएंगे (Course Educators)</p>
+            <p class="text-xs font-extrabold text-[#174636]">👨‍🏫 Assign Educators for This Course (Course Educators)</p>
             <div id="ecEduPickerList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
               ${(educators || []).map((ed, idx) => {
                 const matched = (existing?.courseEducators || []).find(ce => ce.name === ed.name);
@@ -5006,7 +5006,7 @@
               <input id="ecCustomEduSubj" type="text" placeholder="विषय (जैसे Science / Hindi)" class="px-2 py-1.5 rounded-lg border bg-white text-[11px]" />
             </div>
           </div>
-          <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">सेव करें</button>
+          <button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">Save Course</button>
         </form>`;
       document.getElementById('editorModal').classList.remove('hidden');
       document.getElementById('edCourseForm').addEventListener('submit', e => {
@@ -5326,7 +5326,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="printInvoiceBtn" type="button" class="bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold py-2.5 rounded-xl">🖨️ प्रिंट / PDF सेव</button>
-          <a href="mailto:${encodeURIComponent(order.email || OWNER_EMAIL)}?cc=${encodeURIComponent(OWNER_EMAIL)}&subject=${encodeURIComponent('Passion Education Bill - ' + order.invoiceNo)}&body=${encodeURIComponent('Invoice: ' + order.invoiceNo + '\nStudent: ' + order.studentName + '\nMobile: ' + order.mobile + '\nItem: ' + order.title + '\nAmount: Rs.' + order.amount + '\nDate: ' + order.date + '\nStatus: PAID')}" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl">📧 ईमेल पर खोलें</a>
+          <a href="mailto:${encodeURIComponent(order.email || OWNER_EMAIL)}?cc=${encodeURIComponent(OWNER_EMAIL)}&subject=${encodeURIComponent('Passion Education Bill - ' + order.invoiceNo)}&body=${encodeURIComponent('Invoice: ' + order.invoiceNo + '\nStudent: ' + order.studentName + '\nMobile: ' + order.mobile + '\nItem: ' + order.title + '\nAmount: Rs.' + order.amount + '\nDate: ' + order.date + '\nStatus: PAID')}" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl">📧 ईमेल पर Open</a>
         </div>`;
       document.getElementById('printInvoiceBtn').addEventListener('click', () => {
         const w = window.open('', '_blank', 'width=680,height=780');
@@ -5429,7 +5429,7 @@
               method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-email': currentUser?.email || OWNER_EMAIL }, body: '{}'
             });
           } catch(e) {}
-          toast('❌ पेमेंट रिजेक्ट किया गया—सामग्री लॉक रहेगी।');
+          toast('❌ पेमेंट रिजेक्ट किया गया—सामग्री Locked रहेगी।');
           openAdminCrmModal('orders'); renderCourses(); renderPdfSection();
         });
       }));
@@ -5635,7 +5635,7 @@
             <button type="button" data-osec="${sec.id}" class="open-osec-btn w-full ${isUnl ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#061539] hover:bg-red-600'} text-white font-extrabold text-xs py-2.5 rounded-xl transition">
               ${isUnl ? '📥 सभी PDF डाउनलोड / प्रिंट करें →' : '💳 Buy Now (' + esc(sec.fee) + ') व PDF अनलॉक करें →'}
             </button>
-            ${canEdit ? `<div class="flex gap-1.5"><button type="button" data-ed-osec="${sec.id}" class="ed-osec-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1 rounded-lg">✏️ फीस/नाम एडिट</button><button type="button" data-rm-osec="${sec.id}" class="rm-osec-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1 rounded-lg">🗑️ रिमूव</button></div>` : ''}
+            ${canEdit ? `<div class="flex gap-1.5"><button type="button" data-ed-osec="${sec.id}" class="ed-osec-btn flex-1 bg-blue-50 text-blue-800 font-bold text-[11px] py-1 rounded-lg">✏️ फीस/नाम एडिट</button><button type="button" data-rm-osec="${sec.id}" class="rm-osec-btn flex-1 bg-red-50 text-red-700 font-bold text-[11px] py-1 rounded-lg">🗑️ Remove</button></div>` : ''}
           </div>
         </article>`;
       }).join('');
@@ -5663,7 +5663,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             ${isUnl
               ? `<button type="button" data-op-dl="${p.id}" class="op-dl-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg">📥 डाउनलोड</button><button type="button" data-op-pr="${p.id}" class="op-pr-btn bg-[#061539] text-yellow-300 font-bold px-2.5 py-1.5 rounded-lg">🖨️ प्रिंट</button>`
-              : `<button type="button" class="buy-osec-now bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-lg">🔒 लॉक</button>`
+              : `<button type="button" class="buy-osec-now bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-lg">🔒 Locked</button>`
             }
             ${canEdit ? `<button type="button" data-rm-op="${p.id}" class="rm-op-btn bg-red-50 text-red-700 font-bold px-2 py-1.5 rounded-lg">🗑️</button>` : ''}
           </div>
@@ -5735,7 +5735,7 @@
           <input id="eosName" required value="${esc(ex?.name||'')}" placeholder="सेक्शन नाम * (उदा. PRT 1–5 / 6–8 / दरोगा)" class="w-full px-3 py-2 rounded-xl border" />
           <input id="eosFee" required value="${esc(ex?.fee||'₹199')}" placeholder="इस सेक्शन की फीस * (उदा. ₹199)" class="w-full px-3 py-2 rounded-xl border" />
           <textarea id="eosDesc" rows="2" placeholder="संक्षिप्त विवरण" class="w-full px-3 py-2 rounded-xl border">${esc(ex?.desc||'')}</textarea>
-          <button type="submit" class="w-full bg-amber-500 text-white font-extrabold py-2.5 rounded-xl">सेक्शन सेव करें</button>
+          <button type="submit" class="w-full bg-amber-500 text-white font-extrabold py-2.5 rounded-xl">सेक्शन Save Course</button>
         </form>`;
       document.getElementById('editorModal').classList.remove('hidden');
       document.getElementById('edOsecFrm').addEventListener('submit', e => {
@@ -5760,10 +5760,10 @@
         <section class="bg-white border border-emerald-200 rounded-2xl p-4 space-y-3 shadow-xs">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h4 class="font-extrabold text-[#174636] text-sm">👨‍🏫 इस कोर्स के एजुकेटर (कौन क्या पढ़ाएगा)</h4>
+              <h4 class="font-extrabold text-[#174636] text-sm">👨‍🏫 Course Educators (Who Teaches What)</h4>
               <p class="text-[11px] text-slate-500">Know your expert teachers &amp; subjects before enrolling</p>
             </div>
-            ${canEdit ? `<button type="button" class="manage-course-edus-btn bg-emerald-50 hover:bg-emerald-100 text-[#174636] border border-emerald-300 font-extrabold text-[11px] px-3 py-1.5 rounded-xl">✏️ टीचर जोड़ें / बदलें</button>` : ''}
+            ${canEdit ? `<button type="button" class="manage-course-edus-btn bg-emerald-50 hover:bg-emerald-100 text-[#174636] border border-emerald-300 font-extrabold text-[11px] px-3 py-1.5 rounded-xl">✏️ Add / Edit Educators</button>` : ''}
           </div>
           ${assignedEdus.length ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -5775,7 +5775,7 @@
                     <span class="inline-block mt-0.5 bg-[#174636] text-yellow-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full truncate max-w-full">📚 ${esc(ed.subject || 'Subject Expert')}</span>
                   </div>
                 </div>`).join('')}
-            </div>` : `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">अभी इस कोर्स में कोई टीचर असाइन नहीं किया गया है। ऊपर "✏️ टीचर जोड़ें / बदलें" से टीचर और उनका विषय जोड़ें।</p>`}
+            </div>` : `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">अभी इस कोर्स में कोई टीचर असाइन नहीं किया गया है। ऊपर "✏️ Add / Edit Educators" से टीचर और उनका विषय जोड़ें।</p>`}
         </section>` : '';
       // STRICT 100% LOCKED COURSE OVERVIEW + PAYMENT GATE (v40 — AUTOMATIC FOR ALL EXISTING & FUTURE COURSES!)
       // Unpurchased students can SEE the course overview (subjects, video/PDF counts, lecture & PDF titles in locked text format)
@@ -5852,7 +5852,7 @@
           <div class="p-3.5 bg-white border border-slate-200 rounded-2xl flex flex-wrap justify-between items-center gap-2.5 text-xs shadow-xs">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="bg-[#174636] text-yellow-300 font-extrabold text-[10px] px-2 py-0.5 rounded-md shrink-0">लेक्चर ${li + 1}</span>
+                <span class="bg-[#174636] text-yellow-300 font-extrabold text-[10px] px-2 py-0.5 rounded-md shrink-0">Lecture ${li + 1}</span>
                 <p class="font-extrabold text-slate-800 truncate">${(l.isFree||isUnl)?'🔓':'🔒'} ${esc(l.title)}</p>
               </div>
               ${hasAttachedPdf ? `<p class="text-[11px] text-emerald-700 font-bold mt-1 truncate">📄 ${esc(l.pdfTitle || 'Board PDF / Class Notes')}</p>` : ''}
@@ -5860,12 +5860,12 @@
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               ${(l.isFree||isUnl)
                 ? `<button type="button" data-play-vli="${li}" class="play-course-vid-btn bg-red-600 hover:bg-red-700 text-white font-extrabold px-3 py-1.5 rounded-lg">▶ Play Video</button>${hasAttachedPdf ? `<button type="button" data-lec-pdf-view="${li}" class="lec-pdf-view-btn bg-[#174636] hover:bg-[#1F5A45] text-yellow-300 font-extrabold px-3 py-1.5 rounded-lg">📄 Open PDF</button><button type="button" data-lec-pdf-dl="${li}" title="Download Board PDF" class="lec-pdf-dl-btn bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-2.5 py-1.5 rounded-lg">📥</button>` : ''}`
-                : `<button type="button" class="buy-c bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded-lg">🔒 लॉक</button>`
+                : `<button type="button" class="buy-c bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded-lg">🔒 Locked</button>`
               }
               ${canEdit ? `<button type="button" data-ed-li="${li}" title="Edit / Replace Video & PDF" aria-label="Edit Video" class="ed-course-vid-btn w-8 h-8 inline-flex items-center justify-center bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold rounded-lg shrink-0">✏️</button><button type="button" data-rm-li="${li}" title="Delete Video" aria-label="Delete Video" class="rm-course-vid-btn w-8 h-8 inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold rounded-lg shrink-0">🗑️</button>` : ''}
             </div>
           </div>`;
-        }).join('') : '<p class="p-4 bg-slate-50 rounded-xl text-center text-xs text-slate-500">इस सब्जेक्ट फ़ोल्डर में अभी कोई वीडियो नहीं है। ऊपर "+ वीडियो जोड़ें" से लेक्चर 1, लेक्चर 2 (व उसका बोर्ड PDF) जोड़ें।</p>';
+        }).join('') : '<p class="p-4 bg-slate-50 rounded-xl text-center text-xs text-slate-500">इस सब्जेक्ट फ़ोल्डर में अभी कोई वीडियो नहीं है। ऊपर "+ Add Video" से Lecture 1, Lecture 2 (व उसका बोर्ड PDF) जोड़ें।</p>';
 
         const filesHtml = f.files.length ? f.files.map((fl, fli) => `
           <div class="p-3 bg-white border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-2 text-xs">
@@ -5876,7 +5876,7 @@
             <div class="flex items-center gap-1.5 shrink-0">
               ${(fl.isFree||isUnl)
                 ? `<button type="button" data-op-fli="${fli}" class="op-cfile-btn bg-[#174636] hover:bg-[#1F5A45] text-yellow-300 font-bold px-2.5 py-1.5 rounded-lg">👁️ View in App</button><button type="button" data-dl-fli="${fli}" class="dl-cfile-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg">📥 Download</button>`
-                : `<button type="button" class="buy-c bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded-lg">🔒 लॉक</button>`
+                : `<button type="button" class="buy-c bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded-lg">🔒 Locked</button>`
               }
               ${canEdit ? `<button type="button" data-ed-fli="${fli}" title="Replace / Edit PDF" aria-label="Replace PDF" class="ed-cfile-btn w-8 h-8 inline-flex items-center justify-center bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold rounded-lg shrink-0">✏️</button><button type="button" data-rm-fli="${fli}" title="Delete PDF" aria-label="Delete PDF" class="rm-cfile-btn w-8 h-8 inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold rounded-lg shrink-0">🗑️</button>` : ''}
             </div>
@@ -5884,25 +5884,25 @@
 
         document.getElementById('cdBody').innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-            <button id="backToFoldersBtn" type="button" class="bg-slate-100 hover:bg-slate-200 text-[#061539] font-extrabold text-xs px-3 py-1.5 rounded-xl">← सभी सब्जेक्ट फ़ोल्डर</button>
-            ${canEdit ? `<div class="flex items-center gap-1.5"><button id="renameActiveFolderBtn" type="button" class="bg-blue-50 text-blue-800 font-bold text-[11px] px-2.5 py-1.5 rounded-lg">✏️ नाम बदलें</button><button id="rmActiveFolderBtn" type="button" class="bg-red-50 text-red-700 font-bold text-[11px] px-2.5 py-1.5 rounded-lg">🗑️ फ़ोल्डर हटाएँ</button></div>` : ''}
+            <button id="backToFoldersBtn" type="button" class="bg-slate-100 hover:bg-slate-200 text-[#061539] font-extrabold text-xs px-3 py-1.5 rounded-xl">← All Subject Folders</button>
+            ${canEdit ? `<div class="flex items-center gap-1.5"><button id="renameActiveFolderBtn" type="button" class="bg-blue-50 text-blue-800 font-bold text-[11px] px-2.5 py-1.5 rounded-lg">✏️ Rename</button><button id="rmActiveFolderBtn" type="button" class="bg-red-50 text-red-700 font-bold text-[11px] px-2.5 py-1.5 rounded-lg">🗑️ Delete Folder</button></div>` : ''}
           </div>
 
           <div class="bg-[#061539] text-white rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-extrabold text-sm text-yellow-300">📁 ${esc(f.name)}</h4>
-              <p class="text-[11px] text-slate-200">🎬 ${f.lessons.length} वीडियो लेक्चर • 📄 ${f.files.length} स्टडी फ़ाइल</p>
+              <p class="text-[11px] text-slate-200">🎬 ${f.lessons.length} वीडियो Lecture • 📄 ${f.files.length} स्टडी फ़ाइल</p>
             </div>
-            ${canEdit ? `<div class="flex flex-wrap gap-1.5"><button id="addFolderVidBtn" type="button" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl">+ वीडियो जोड़ें</button><button id="addFolderFileBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl">+ फ़ाइल / PDF जोड़ें</button></div>` : ''}
+            ${canEdit ? `<div class="flex flex-wrap gap-1.5"><button id="addFolderVidBtn" type="button" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl">+ Add Video</button><button id="addFolderFileBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl">+ Add File / PDF</button></div>` : ''}
           </div>
 
           <div class="space-y-2">
-            <h5 class="font-extrabold text-xs text-[#061539]">🎬 वीडियो लेक्चर (Lecture-wise)</h5>
+            <h5 class="font-extrabold text-xs text-[#061539]">🎬 Video Lectures (Lecture-wise)</h5>
             <div class="space-y-2">${videosHtml}</div>
           </div>
 
           <div class="space-y-2 pt-2 border-t border-slate-100">
-            <h5 class="font-extrabold text-xs text-[#061539]">📄 स्टडी फ़ाइल / PDF नोट्स</h5>
+            <h5 class="font-extrabold text-xs text-[#061539]">📄 Study Files / PDF Notes</h5>
             <div class="space-y-2">${filesHtml}</div>
           </div>
 
@@ -5931,7 +5931,7 @@
           const openVidModal = (editLi = null) => {
             const exV = editLi !== null ? f.lessons[editLi] : null;
             const hasExPdf = Boolean(exV && (exV.pdfUrl || exV.pdfDataUrl || exV.pdfBackupDataUrl));
-            document.getElementById('edModalTitle').textContent = exV ? '✏️ वीडियो व बोर्ड PDF एडिट करें' : `+ "${f.name}" में वीडियो व बोर्ड PDF जोड़ें`;
+            document.getElementById('edModalTitle').textContent = exV ? '✏️ Edit Video & Board PDF' : `+ "${f.name}" में Add Video & Board PDF`;
             document.getElementById('edModalBody').innerHTML = `
               <form id="addCVidFrm" class="space-y-3 text-xs">
                 <input id="cvTitle" required value="${esc(exV?.title || '')}" placeholder="Video Lecture Title * (e.g. Lecture ${f.lessons.length + 1}: Number System)" class="w-full px-3 py-2 rounded-xl border" />
@@ -6021,14 +6021,14 @@
 
           const openCourseFileModal = (editFli = null) => {
             const exF = editFli !== null ? f.files[editFli] : null;
-            document.getElementById('edModalTitle').textContent = exF ? '✏️ PDF एडिट / Replace करें' : `+ "${f.name}" में फ़ाइल / PDF जोड़ें`;
+            document.getElementById('edModalTitle').textContent = exF ? '✏️ Edit / Replace PDF' : `+ "${f.name}" में Add File / PDF`;
             document.getElementById('edModalBody').innerHTML = `
               <form id="addCFileFrm" class="space-y-3 text-xs">
                 <input id="cfTitle" required value="${esc(exF?.title || '')}" placeholder="फ़ाइल / नोट्स का नाम * (उदा. क्लास 1 नोट्स PDF)" class="w-full px-3 py-2 rounded-xl border" />
                 ${exF ? `<p class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">✅ वर्तमान फ़ाइल: ${esc(exF.fileName || exF.title || 'Attached PDF')} — नीचे नई फ़ाइल या लिंक डालकर सीधे Replace करें।</p>` : ''}
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5"><label class="block text-xs font-extrabold text-[#174636]">Option 1: ${exF ? 'Replace with New PDF / File' : 'Upload PDF / File Directly'}</label><input id="cfFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="w-full text-xs" /></div>
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5"><label class="block text-xs font-extrabold text-[#174636]">Option 2: ${exF ? 'Replace with Google Drive / Direct PDF Link' : 'Paste Google Drive / Direct PDF Link'}</label><input id="cfUrl" type="url" value="${esc(exF?.fileUrl && !exF.fileUrl.startsWith('data:') ? exF.fileUrl : '')}" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-xl border bg-white text-xs" /></div>
-                <select id="cfFree" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold"><option value="locked" ${(!exF || !exF.isFree)?'selected':''}>🔒 पेड (कोर्स खरीदने पर अनलॉक)</option><option value="free" ${(exF && exF.isFree)?'selected':''}>🔓 फ्री डेमो फ़ाइल</option></select>
+                <select id="cfFree" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold"><option value="locked" ${(!exF || !exF.isFree)?'selected':''}>🔒 Paid (Unlocks after purchase)</option><option value="free" ${(exF && exF.isFree)?'selected':''}>🔓 Free Demo File</option></select>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl">${exF ? '✅ Submit & Save Replacement' : '✅ Submit & Add PDF'}</button>
               </form>`;
             document.getElementById('editorModal').classList.remove('hidden');
@@ -6083,8 +6083,8 @@
           }));
 
           document.getElementById('renameActiveFolderBtn').addEventListener('click', () => {
-            document.getElementById('edModalTitle').textContent = '✏️ सब्जेक्ट फ़ोल्डर का नाम बदलें';
-            document.getElementById('edModalBody').innerHTML = `<form id="renCFrm" class="space-y-3"><input id="rcfName" required value="${esc(f.name)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम सेव करें</button></form>`;
+            document.getElementById('edModalTitle').textContent = '✏️ सब्जेक्ट फ़ोल्डर का Rename';
+            document.getElementById('edModalBody').innerHTML = `<form id="renCFrm" class="space-y-3"><input id="rcfName" required value="${esc(f.name)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम Save Course</button></form>`;
             document.getElementById('editorModal').classList.remove('hidden');
             document.getElementById('renCFrm').addEventListener('submit', e => {
               e.preventDefault(); f.name = document.getElementById('rcfName').value.trim();
@@ -6112,10 +6112,10 @@
             </div>
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-open-fi="${fi}" class="open-course-folder-btn bg-[#061539] text-yellow-300 font-extrabold text-xs px-3 py-1.5 rounded-xl">खोलें ❯</button>
+            <button type="button" data-open-fi="${fi}" class="open-course-folder-btn bg-[#061539] text-yellow-300 font-extrabold text-xs px-3 py-1.5 rounded-xl">Open ❯</button>
             ${canEdit ? `<button type="button" data-rm-folder-fi="${fi}" class="rm-course-folder-btn bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs px-2.5 py-1.5 rounded-xl">🗑️</button>` : ''}
           </div>
-        </div>`).join('') : '<div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-5 text-center text-xs text-slate-500">इस कोर्स में अभी कोई सब्जेक्ट फ़ोल्डर नहीं है। ऊपर "+ नया सब्जेक्ट फ़ोल्डर" बटन से मैथ, विज्ञान आदि फ़ोल्डर बनाएँ।</div>';
+        </div>`).join('') : '<div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-5 text-center text-xs text-slate-500">इस कोर्स में अभी कोई सब्जेक्ट फ़ोल्डर नहीं है। ऊपर "+ New Subject Folder" बटन से मैथ, विज्ञान आदि फ़ोल्डर बनाएँ।</div>';
 
       document.getElementById('cdBody').innerHTML = `
         <div class="bg-gradient-to-r from-[#174636] to-[#2E7D5E] text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
@@ -6134,13 +6134,13 @@
         <div class="space-y-2">
           ${canEdit ? `
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <button id="addCourseFolderBtn" type="button" class="bg-[#061539] text-yellow-300 font-extrabold text-xs px-3 py-1.5 rounded-xl">+ नया सब्जेक्ट फ़ोल्डर</button>
-              <button id="editThisCourseBtn" type="button" class="bg-blue-50 text-blue-800 font-extrabold text-xs px-3 py-1.5 rounded-xl">✏️ कोर्स एडिट</button>
-              <button id="delThisCourseBtn" type="button" class="bg-red-50 text-red-700 font-extrabold text-xs px-3 py-1.5 rounded-xl">🗑️ कोर्स हटाएँ</button>
+              <button id="addCourseFolderBtn" type="button" class="bg-[#061539] text-yellow-300 font-extrabold text-xs px-3 py-1.5 rounded-xl">+ New Subject Folder</button>
+              <button id="editThisCourseBtn" type="button" class="bg-blue-50 text-blue-800 font-extrabold text-xs px-3 py-1.5 rounded-xl">✏️ Edit Course</button>
+              <button id="delThisCourseBtn" type="button" class="bg-red-50 text-red-700 font-extrabold text-xs px-3 py-1.5 rounded-xl">🗑️ Delete Course</button>
             </div>` : ''}
         </div>
         <div class="space-y-2.5">
-          <p class="text-[11px] font-extrabold text-slate-500 uppercase">📂 सब्जेक्ट फ़ोल्डर (खोलने के लिए क्लिक करें):</p>
+          <p class="text-[11px] font-extrabold text-slate-500 uppercase">📂 Subject Folders (Click to Open):</p>
           ${foldersHtml}
         </div>
         ${!isUnl ? `<button type="button" class="buy-c w-full bg-emerald-600 text-white font-extrabold py-3 rounded-xl">💳 Make Payment — Unlock Full Course (${esc(c.fee)})</button>` : ''}`;
@@ -6152,7 +6152,7 @@
 
       if (canEdit) {
         document.getElementById('addCourseFolderBtn').addEventListener('click', () => {
-          document.getElementById('edModalTitle').textContent = '+ नया सब्जेक्ट फ़ोल्डर बनाएँ';
+          document.getElementById('edModalTitle').textContent = '+ New Subject Folder बनाएँ';
           document.getElementById('edModalBody').innerHTML = `<form id="newCFrm" class="space-y-3"><input id="ncfName" required placeholder="सब्जेक्ट फ़ोल्डर का नाम * (उदा. गणित, विज्ञान, हिंदी)" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">सब्जेक्ट फ़ोल्डर बनाएँ</button></form>`;
           document.getElementById('editorModal').classList.remove('hidden');
           document.getElementById('newCFrm').addEventListener('submit', e => {
@@ -6227,8 +6227,8 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   ${isUnl
-                    ? `<button type="button" data-op-si="${si}" data-op-fi="${fi}" class="op-bf-btn bg-[#061539] text-yellow-300 font-bold px-2.5 py-1 rounded-lg">📖 खोलें</button><button type="button" data-dl-si="${si}" data-dl-fi="${fi}" class="dl-bf-btn bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg">📥 डाउनलोड</button>`
-                    : `<span class="text-amber-700 font-bold bg-amber-50 px-2 py-1 rounded-lg">🔒 लॉक</span>`
+                    ? `<button type="button" data-op-si="${si}" data-op-fi="${fi}" class="op-bf-btn bg-[#061539] text-yellow-300 font-bold px-2.5 py-1 rounded-lg">📖 Open</button><button type="button" data-dl-si="${si}" data-dl-fi="${fi}" class="dl-bf-btn bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg">📥 डाउनलोड</button>`
+                    : `<span class="text-amber-700 font-bold bg-amber-50 px-2 py-1 rounded-lg">🔒 Locked</span>`
                   }
                   ${canEdit ? `<button type="button" data-rm-bf-si="${si}" data-rm-bf-fi="${fi}" class="rm-bf-btn bg-red-50 hover:bg-red-100 text-red-700 font-bold px-2 py-1 rounded-lg">🗑️ हटाएँ</button>` : ''}
                 </div>
@@ -6323,8 +6323,8 @@
 
         document.querySelectorAll('.ren-bsec-btn').forEach(btn => btn.addEventListener('click', () => {
           const si = Number(btn.getAttribute('data-ren-bsec-si'));
-          document.getElementById('edModalTitle').textContent = '✏️ सेक्शन का नाम बदलें';
-          document.getElementById('edModalBody').innerHTML = `<form id="renBSecFrm" class="space-y-3"><input id="rbsName" required value="${esc(b.sections[si].name)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम सेव करें</button></form>`;
+          document.getElementById('edModalTitle').textContent = '✏️ सेक्शन का Rename';
+          document.getElementById('edModalBody').innerHTML = `<form id="renBSecFrm" class="space-y-3"><input id="rbsName" required value="${esc(b.sections[si].name)}" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full bg-[#061539] text-white font-extrabold py-2.5 rounded-xl">नाम Save Course</button></form>`;
           document.getElementById('editorModal').classList.remove('hidden');
           document.getElementById('renBSecFrm').addEventListener('submit', e => {
             e.preventDefault(); b.sections[si].name = document.getElementById('rbsName').value.trim();
@@ -6393,11 +6393,11 @@
           const listTxt = myItems.slice(0, 5).map((x, i) => `${i + 1}. ${x.badge}: ${x.title}`).join('\n');
           return {
             text: `🎒 आपके अकाउंट में ${myItems.length} अनलॉक आइटम हैं:\n${listTxt}`,
-            action: { label: '🎒 My Courses खोलें', openMyPurchased: true }
+            action: { label: '🎒 My Courses Open', openMyPurchased: true }
           };
         }
         return {
-          text: `🎒 अभी आपने कोई पेड कोर्स या PDF नहीं खरीदा है। कोर्स या PDF खरीदने पर वह तुरंत "माय कोर्स" बॉक्स में जुड़ जाएगा और सारे लेक्चर ऑटो-अनलॉक हो जाएँगे।`,
+          text: `🎒 अभी आपने कोई पेड कोर्स या PDF नहीं खरीदा है। कोर्स या PDF खरीदने पर वह तुरंत "माय कोर्स" बॉक्स में जुड़ जाएगा और सारे Lecture ऑटो-अनलॉक हो जाएँगे।`,
           action: { label: '🎓 Live Courses देखें', view: 'courses' }
         };
       }
@@ -6416,8 +6416,8 @@
         const list = (matched.length ? matched : courses).slice(0, 4);
         const lines = list.map((c, i) => `${i + 1}. ${c.title} (${c.fee || 'ऑफर'})`).join('\n');
         return {
-          text: `🎓 हमारे प्रमुख चल रहे कोर्स (${courses.length} कुल बैच):\n${lines}\n\nहर कोर्स में फ्री डेमो लेक्चर उपलब्ध हैं और कोर्स खरीदने पर सभी वीडियो व PDF अपने-आप अनलॉक हो जाते हैं।`,
-          action: { label: '🎓 सभी करंट कोर्स खोलें', view: 'courses' }
+          text: `🎓 हमारे प्रमुख चल रहे कोर्स (${courses.length} कुल बैच):\n${lines}\n\nहर कोर्स में फ्री डेमो Lecture उपलब्ध हैं और कोर्स खरीदने पर सभी वीडियो व PDF अपने-आप अनलॉक हो जाते हैं।`,
+          action: { label: '🎓 सभी करंट कोर्स Open', view: 'courses' }
         };
       }
 
@@ -6426,7 +6426,7 @@
         const freeTests = tests.filter(x => x.isFree);
         return {
           text: `📝 टेस्ट सीरीज़ में कुल ${tests.length} ऑनलाइन CBT टेस्ट उपलब्ध हैं (${freeTests.length} फ्री टेस्ट सहित)। हर टेस्ट के बाद तुरंत स्कोरकार्ड और सही व्याख्या मिलती है।`,
-          action: { label: '📝 टेस्ट सीरीज़ खोलें', view: 'tests' }
+          action: { label: '📝 टेस्ट सीरीज़ Open', view: 'tests' }
         };
       }
 
@@ -6434,7 +6434,7 @@
       if (/ncert|ई-बुक|ebook|book|बुक|pdf|पीडीएफ|नोट्स|notes/i.test(low)) {
         return {
           text: `📚 ई-बुक्स व PDF सेक्शन में उपलब्ध है:\n• 🎁 कक्षा 3 से 12 तक की 100% फ्री NCERT बुक्स लाइब्रेरी\n• 📂 CTET, BPSC व विषयवार PDF नोट्स फ़ोल्डर\n• 👁️ बिना डाउनलोड किए सीधे ऐप के अंदर PDF पढ़ने की सुविधा`,
-          action: { label: '📚 ई-बुक्स व NCERT खोलें', view: 'pdfs' }
+          action: { label: '📚 ई-बुक्स व NCERT Open', view: 'pdfs' }
         };
       }
 
@@ -6878,7 +6878,7 @@
       renderEducators();
       renderFooter();
       const canN = hasPerm('notices');
-      document.getElementById('videoGrid').innerHTML = videos.map(v=>`<article class="bg-white border rounded-2xl overflow-hidden"><div class="bg-[#061539] text-white p-4"><span class="bg-emerald-500 text-[10px] font-extrabold px-2 py-0.5 rounded">${esc(v.subject)}</span><h3 class="font-extrabold text-sm mt-1.5">${esc(v.title)}</h3></div><div class="p-3 flex justify-between items-center text-xs"><a href="${esc(v.url||YT_CHANNEL)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg">YouTube पर देखें</a>${canN?`<button type="button" data-del-v="${v.id}" class="del-v-btn text-red-600 font-bold">🗑️ रिमूव</button>`:''}</div></article>`).join('');
+      document.getElementById('videoGrid').innerHTML = videos.map(v=>`<article class="bg-white border rounded-2xl overflow-hidden"><div class="bg-[#061539] text-white p-4"><span class="bg-emerald-500 text-[10px] font-extrabold px-2 py-0.5 rounded">${esc(v.subject)}</span><h3 class="font-extrabold text-sm mt-1.5">${esc(v.title)}</h3></div><div class="p-3 flex justify-between items-center text-xs"><a href="${esc(v.url||YT_CHANNEL)}" target="_blank" rel="noopener noreferrer" class="bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg">YouTube पर देखें</a>${canN?`<button type="button" data-del-v="${v.id}" class="del-v-btn text-red-600 font-bold">🗑️ Remove</button>`:''}</div></article>`).join('');
       document.getElementById('noticeList').innerHTML = notices.map(n=>`<article class="bg-white border border-yellow-400 rounded-2xl p-4 flex justify-between gap-2"><div><h3 class="font-extrabold text-[#061539] text-sm">${esc(n.title)}</h3><p class="text-xs text-slate-600 mt-1">${esc(n.desc)}</p></div>${canN?`<button type="button" data-del-n="${n.id}" class="del-n-btn text-red-600 font-bold text-xs shrink-0">🗑️</button>`:''}</article>`).join('');
       if(notices[0]) if(document.getElementById('homeLatestNotice')) document.getElementById('homeLatestNotice').textContent = notices[0].title;
       document.querySelectorAll('.del-v-btn').forEach(b=>b.addEventListener('click',()=>askRemove('वीडियो', ()=>{ videos=videos.filter(x=>x.id!==b.getAttribute('data-del-v')); saveAll(); renderOthers(); })));
@@ -7007,7 +7007,7 @@
       document.getElementById('openUpiCfgBtn')?.addEventListener('click', () => {
         document.getElementById('edModalTitle').textContent = '💳 पेमेंट, UPI व बैंक खाता सेटअप';
         document.getElementById('edModalBody').innerHTML = `<form id="upiCfgFrm" class="space-y-2.5 text-xs">
-          <p class="text-slate-600">यहाँ अपनी UPI ID और बैंक विवरण सेव करें—ये सीधे चेकआउट के QR और बैंक ट्रांसफर टैब में दिखेंगे।</p>
+          <p class="text-slate-600">यहाँ अपनी UPI ID और बैंक विवरण Save Course—ये सीधे चेकआउट के QR और बैंक ट्रांसफर टैब में दिखेंगे।</p>
           <input id="upiCfgInp" required value="${esc(merchantUpi)}" placeholder="UPI ID * (उदा. 6202549337@ybl)" class="w-full px-3 py-2 rounded-xl border" />
           <input id="bkHolderInp" value="${esc(bankDetails.holder||'')}" placeholder="खाताधारक का नाम (Account Holder)" class="w-full px-3 py-2 rounded-xl border" />
           <input id="bkNameInp" value="${esc(bankDetails.bankName||'')}" placeholder="बैंक का नाम (उदा. State Bank of India)" class="w-full px-3 py-2 rounded-xl border" />
@@ -7032,7 +7032,7 @@
             } else if (cfg.razorpayEnabled) {
               lbl.innerHTML = '🟡 <strong>Active (Temporary Disk)</strong> (' + esc(cfg.razorpayKeyId) + ') — बार-बार न डालना पड़े इसके लिए एक बार <a href="https://dashboard.render.com/web/srv-dcoct8u8bjmc738cqg0g/env" target="_blank" rel="noopener" class="underline text-blue-700 font-extrabold">Render Environment Variables</a> में RAZORPAY_KEY_ID व RAZORPAY_KEY_SECRET सेव कर दें।';
             } else {
-              lbl.innerHTML = '🔴 <strong>Razorpay Not Active</strong> — नीचे Key ID व Secret सेव करें (स्थायी लॉक के लिए <a href="https://dashboard.render.com/web/srv-dcoct8u8bjmc738cqg0g/env" target="_blank" rel="noopener" class="underline text-blue-700 font-extrabold">Render Env</a> में जोड़ें)।';
+              lbl.innerHTML = '🔴 <strong>Razorpay Not Active</strong> — नीचे Key ID व Secret Save Course (स्थायी Locked के लिए <a href="https://dashboard.render.com/web/srv-dcoct8u8bjmc738cqg0g/env" target="_blank" rel="noopener" class="underline text-blue-700 font-extrabold">Render Env</a> में जोड़ें)।';
             }
           }
           if (cfg.razorpayKeyId && document.getElementById('rzpKeyIdInp')) document.getElementById('rzpKeyIdInp').value = cfg.razorpayKeyId;
@@ -7725,7 +7725,7 @@
             <p>📲 <strong>${appLabel} / UPI</strong> पेमेंट रिक्वेस्ट तैयार है (Order: <b>${order.invoiceNo}</b>)।</p>
             <p class="text-[11px] font-normal">यदि ऐप अपने-आप नहीं खुला (या आप लैपटॉप पर हैं), तो <b>📷 QR कोड</b> या <b>🏦 बैंक खाता</b> टैब से पेमेंट करें और स्क्रीनशॉट अपलोड करें। UPI ID: <b class="select-all">${esc(merchantUpi)}</b></p>
             <div class="flex flex-wrap gap-1.5">
-              <a href="${esc(upiUniversalUrl)}" class="inline-block bg-[#1F5A45] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg">📱 UPI ऐप खोलें</a>
+              <a href="${esc(upiUniversalUrl)}" class="inline-block bg-[#1F5A45] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg">📱 UPI ऐप Open</a>
               <button type="button" id="ckSwitchToQrBtn" class="bg-white border border-amber-400 text-[#174636] text-[11px] font-extrabold px-3 py-1.5 rounded-lg">📷 QR कोड दिखाएँ</button>
             </div>
           </div>`;
