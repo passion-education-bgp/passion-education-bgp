@@ -436,6 +436,8 @@
           <span class="flex items-center gap-2.5"><i data-lucide="languages" class="w-4 h-4 text-indigo-600"></i> भाषा बदलें</span>
           <span id="langBadgeText" class="text-[11px] font-extrabold bg-[#061539] text-yellow-300 px-2 py-0.5 rounded-md">EN</span>
         </button>
+        <button id="drawerShareAppBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#174636] font-extrabold text-sm border border-emerald-200 transition">🔗 Share App with Friends</button>
+        
       </nav>
     </aside>
   </div>
@@ -6973,7 +6975,17 @@
       document.getElementById('slideNextBtn')?.addEventListener('click', () => document.getElementById('courseCarousel').scrollBy({left:300,behavior:'smooth'}));
       document.getElementById('fbPrevBtn')?.addEventListener('click', () => document.getElementById('homeFeedbackCarousel').scrollBy({left:-300,behavior:'smooth'}));
       document.getElementById('fbNextBtn')?.addEventListener('click', () => document.getElementById('homeFeedbackCarousel').scrollBy({left:300,behavior:'smooth'}));
-
+document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
+  document.getElementById('sideDrawerOverlay')?.classList.add('hidden');
+  const appUrl = 'https://passion-education-bhagalpur.onrender.com/';
+  const appText = '🎓 Join Passion Education with Hasan Mathematics (Bhagalpur) — Live Courses, Test Series, E-Books & Free NCERT Books!';
+  if (navigator.share) {
+    navigator.share({ title: 'Passion Education with Hasan Mathematics', text: appText, url: appUrl }).catch(() => {});
+  } else {
+    try { navigator.clipboard?.writeText(appText + '\n👉 ' + appUrl); } catch(e) {}
+    window.open('https://wa.me/?text=' + encodeURIComponent(appText + '\n👉 ' + appUrl), '_blank', 'noopener,noreferrer');
+  }
+});
       document.querySelectorAll('.course-filter-btn').forEach(b => b.addEventListener('click', () => {
         activeCourseFilter = b.getAttribute('data-filter');
         document.querySelectorAll('.course-filter-btn').forEach(x => x.className = x===b ? 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#061539] text-white' : 'course-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border text-slate-700');
