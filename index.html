@@ -7938,10 +7938,10 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
         <div id="ncertPdfTitle" class="text-xs sm:text-sm font-extrabold truncate">अध्याय लोड हो रहा है...</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="ncertModeGview" class="bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg">तेज़ व्यूअर</button>
+        <button type="button" id="ncertModeGview" class="bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg">ऐप व्यूअर</button>
         <button type="button" id="ncertModeDirect" class="bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">डायरेक्ट</button>
         <a id="ncertExtLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">↗</a>
-        <button type="button" id="ncertCloseBtn" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-lg">✕</button>
+        <button type="button" id="ncertCloseBtn" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-lg">✕ बंद</button>
       </div>
     </div>
     <div class="relative flex-1 bg-slate-900">
@@ -7971,20 +7971,21 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
       let slowTimer = null;
 
       function setModeUi(mode) {
-        if (btnGview) btnGview.className = mode === 'gview' ? 'bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg' : 'bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg';
+        if (btnGview) btnGview.className = mode === 'proxy' ? 'bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg' : 'bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg';
         if (btnDirect) btnDirect.className = mode === 'direct' ? 'bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg' : 'bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg';
       }
 
-      function loadPdf(url, mode) {
+      function loadPdf(url, mode = 'proxy') {
         curUrl = url;
         setModeUi(mode);
         if (loader) loader.classList.remove('hidden');
         if (slowTip) slowTip.classList.add('hidden');
         clearTimeout(slowTimer);
         slowTimer = setTimeout(() => { if (slowTip) slowTip.classList.remove('hidden'); }, 4500);
+        const fileName = url.split('/').pop();
         frame.src = mode === 'direct'
           ? url
-          : ('https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url));
+          : ('/api/ncert-pdf?file=' + encodeURIComponent(fileName));
       }
 
       function closeModal() {
@@ -8013,10 +8014,10 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
         if (extEl) extEl.href = url;
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        loadPdf(url, 'gview');
+        loadPdf(url, 'proxy');
       });
 
-      btnGview?.addEventListener('click', () => { if (curUrl) loadPdf(curUrl, 'gview'); });
+      btnGview?.addEventListener('click', () => { if (curUrl) loadPdf(curUrl, 'proxy'); });
       btnDirect?.addEventListener('click', () => { if (curUrl) loadPdf(curUrl, 'direct'); });
       btnClose?.addEventListener('click', closeModal);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
