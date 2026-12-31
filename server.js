@@ -729,6 +729,34 @@ app.get('/api/crm', (req, res) => {
   res.json(readCrm());
 });
 
+// Fast cached NCERT PDF proxy (strictly whitelisted official ncert.nic.in textbook PDFs)
+const NCERT_PDF_CACHE_DIR = path.join(__dirname, 'uploads', 'ncert_cache');
+try { fs.mkdirSync(NCERT_PDF_CACHE_DIR, { recursive: true }); } catch (e) {}
+app.get('/api/ncert-pdf', async (req, res) => {
+  try {
+    const file = String(req.query.file || '').trim();
+    if (!/^[a-z0-9_-]{4,24}\.pdf$/i.test(file)) {
+      return res.status(400).send('Invalid NCERT file name');
+    }
+    const localPath = path.join(NCERT_PDF_CACHE_DIR, file);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${file}"`);
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    if (fs.existsSync(localPath) && fs.statSync(localPath).size > 1000) {
+      return res.sendFile(localPath);
+    }
+    const upstreamUrl = `https://ncert.nic.in/textbook/pdf/${file}`;
+    const r = await fetch(upstreamUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!r.ok) return res.status(r.status).send('NCERT PDF unavailable');
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length < 1000) return res.status(502).send('Invalid PDF response');
+    try { fs.writeFileSync(localPath, buf); } catch (e) {}
+    return res.send(buf);
+  } catch (err) {
+    return res.status(502).send('Failed to fetch NCERT PDF');
+  }
+});
+
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
