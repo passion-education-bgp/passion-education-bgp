@@ -4666,8 +4666,8 @@
                   <h4 class="font-extrabold text-[#061539] text-sm mt-2">${esc(ch.title)}</h4>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
-                  <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="text-center bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl">📖 PDF पढ़ें</a>
-                  <a href="${ch.url}" download target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">📥 डाउनलोड</a>
+                  <a href="https://docs.google.com/gview?embedded=true&amp;url=${encodeURIComponent(ch.url)}" target="_blank" rel="noopener noreferrer" class="text-center bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl">📖 PDF पढ़ें</a>
+                  <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">🔗 डायरेक्ट PDF</a>
                 </div>
               </article>`).join('')}
           </div>
