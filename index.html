@@ -4675,9 +4675,9 @@
                   </div>
                   <h4 class="font-extrabold text-[#061539] text-sm mt-2">${esc(ch.title)}</h4>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" data-ncert-open="1" data-ncert-url="${esc(ch.url)}" data-ncert-title="${esc(ch.title)}" data-ncert-no="${esc(ch.no)}" class="ncert-open-btn text-center bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl cursor-pointer">📖 ऐप में पढ़ें</button>
-                  <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">↗ बाहर खोलें</a>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-ncert-open="1" data-ncert-url="${esc(ch.url)}" data-ncert-title="${esc(ch.title)}" data-ncert-no="${esc(ch.no)}" class="ncert-open-btn text-center bg-[#061539] hover:bg-indigo-800 text-yellow-300 font-extrabold text-xs py-2 rounded-xl cursor-pointer">👁 View</button>
+                  <a href="/api/ncert-pdf?file=${encodeURIComponent(ch.url.split('/').pop())}&amp;download=1" class="text-center bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs py-2 rounded-xl">⬇ Download</a> <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">↗ Browser</a>
                 </div>
               </article>`).join('')}
           </div>
@@ -7935,20 +7935,20 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
     <div class="bg-[#061539] text-white px-3 py-2.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
       <div class="min-w-0">
         <div id="ncertPdfNo" class="text-[10px] font-bold text-yellow-300 leading-none">NCERT PDF</div>
-        <div id="ncertPdfTitle" class="text-xs sm:text-sm font-extrabold truncate">अध्याय लोड हो रहा है...</div>
+        <div id="ncertPdfTitle" class="text-xs sm:text-sm font-extrabold truncate">Loading chapter...</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="ncertModeGview" class="bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg">ऐप व्यूअर</button>
-        <button type="button" id="ncertModeDirect" class="bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">डायरेक्ट</button>
-        <a id="ncertExtLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">↗</a>
-        <button type="button" id="ncertCloseBtn" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-lg">✕ बंद</button>
+        <button type="button" id="ncertModeGview" class="bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">Proxy</button>
+        <button type="button" id="ncertModeDirect" class="bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg">Direct</button>
+        <a id="ncertDlLink" href="#" class="bg-sky-600 hover:bg-sky-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">⬇ Download</a> <a id="ncertExtLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg">↗ Browser</a>
+        <button type="button" id="ncertCloseBtn" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-lg">X Close</button>
       </div>
     </div>
     <div class="relative flex-1 bg-slate-900">
       <div id="ncertPdfLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-white p-4 text-center z-10">
         <div class="w-9 h-9 border-4 border-yellow-300 border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p class="font-extrabold text-sm">PDF तुरंत खुल रही है...</p>
-        <p id="ncertSlowTip" class="hidden text-xs text-yellow-200 mt-2 max-w-xs">अगर समय लग रहा है तो ऊपर <b>डायरेक्ट</b> या <b>↗ बाहर खोलें</b> बटन दबाएँ।</p>
+        <p class="font-extrabold text-sm">Opening PDF...</p>
+        <p id="ncertSlowTip" class="hidden text-xs text-yellow-200 mt-2 max-w-xs">Taking long? Tap Download or Browser above.</p>
       </div>
       <iframe id="ncertPdfFrame" src="about:blank" class="w-full h-full border-0 bg-white" allowfullscreen></iframe>
     </div>
@@ -7975,7 +7975,7 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
         if (btnDirect) btnDirect.className = mode === 'direct' ? 'bg-yellow-400 text-[#061539] text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg' : 'bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-lg';
       }
 
-      function loadPdf(url, mode = 'proxy') {
+      function loadPdf(url, mode = 'direct') {
         curUrl = url;
         setModeUi(mode);
         if (loader) loader.classList.remove('hidden');
@@ -8011,10 +8011,10 @@ document.getElementById('drawerShareAppBtn')?.addEventListener('click', () => {
         if (!url) return;
         if (noEl) noEl.textContent = no;
         if (titleEl) titleEl.textContent = title;
-        if (extEl) extEl.href = url;
+        if (extEl) extEl.href = url; const _dl = document.getElementById('ncertDlLink'); if (_dl) _dl.href = '/api/ncert-pdf?file=' + encodeURIComponent(url.split('/').pop()) + '&download=1';
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        loadPdf(url, 'proxy');
+     loadPdf(url, 'direct');
       });
 
       btnGview?.addEventListener('click', () => { if (curUrl) loadPdf(curUrl, 'proxy'); });
