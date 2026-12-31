@@ -739,21 +739,21 @@ app.get('/api/ncert-pdf', async (req, res) => {
       return res.status(400).send('Invalid NCERT file name');
     }
     const localPath = path.join(NCERT_PDF_CACHE_DIR, file);
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `inline; filename="${file}"`);
-    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    const upstreamUrl = `https://ncert.nic.in/textbook/pdf/${file}`; const isDl = req.query.download === '1'; const disp = isDl ? `attachment; filename="${file}"` : `inline; filename="${file}"`;
+
+
     if (fs.existsSync(localPath) && fs.statSync(localPath).size > 1000) {
-      return res.sendFile(localPath);
+      const cBuf = fs.readFileSync(localPath); if (cBuf.length > 1000 && cBuf.subarray(0, 5).toString() === '%PDF-') { res.setHeader('Content-Type', 'application/pdf'); res.setHeader('Content-Disposition', disp); res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); return res.send(cBuf); } try { fs.unlinkSync(localPath); } catch (e) {}
     }
-    const upstreamUrl = `https://ncert.nic.in/textbook/pdf/${file}`;
+
     const r = await fetch(upstreamUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-    if (!r.ok) return res.status(r.status).send('NCERT PDF unavailable');
+    if (!r.ok) return res.redirect(302, upstreamUrl);
     const buf = Buffer.from(await r.arrayBuffer());
-    if (buf.length < 1000) return res.status(502).send('Invalid PDF response');
+    if (buf.length < 1000 || buf.subarray(0, 5).toString() !== '%PDF-') return res.redirect(302, upstreamUrl); res.setHeader('Content-Type', 'application/pdf'); res.setHeader('Content-Disposition', disp); res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     try { fs.writeFileSync(localPath, buf); } catch (e) {}
     return res.send(buf);
   } catch (err) {
-    return res.status(502).send('Failed to fetch NCERT PDF');
+    return res.redirect(302, `https://ncert.nic.in/textbook/pdf/${encodeURIComponent(String(req.query.file || '').trim())}`);
   }
 });
 
