@@ -14,6 +14,16 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://docs.google.com" />
+  <link rel="preconnect" href="https://docs.google.com" crossorigin />
+  <link rel="dns-prefetch" href="https://ncert.nic.in" />
+  <link rel="preconnect" href="https://ncert.nic.in" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; padding-bottom: 80px; }
@@ -6928,7 +6938,7 @@
       document.querySelectorAll('.rm-tm-btn').forEach(b=>b.addEventListener('click',()=>{ teamPerms=teamPerms.filter(x=>x.email!==b.getAttribute('data-rm-tm')); saveAll(); renderTeamPerms(); }));
     }
 
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=68').then(r => { try { r.update(); } catch(e){} }).catch(()=>{})); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=69').then(r => { try { r.update(); } catch(e){} }).catch(()=>{})); }
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
 
     document.addEventListener('DOMContentLoaded', () => {
